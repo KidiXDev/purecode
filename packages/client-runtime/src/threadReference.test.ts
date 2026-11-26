@@ -108,8 +108,10 @@ describe("resolveThreadReferenceCopyTarget", () => {
 
   it("links through the build's hosted app", () => {
     expect(
-      resolveThreadReferenceCopyTarget({ ...thread, hostedAppUrl: "https://preview.purecode.codes" })
-        ?.value,
+      resolveThreadReferenceCopyTarget({
+        ...thread,
+        hostedAppUrl: "https://preview.purecode.codes",
+      })?.value,
     ).toBe("https://preview.purecode.codes/threads/env-1/thread-1");
   });
 });

@@ -13,7 +13,11 @@ test(
   async ({ purecode, app, browser, screen }) => {
     await holdImageCompression(browser);
     const project = await purecode.project("demo");
-    const source = await purecode.thread({ project, title: "Screenshot work", messages: ["first"] });
+    const source = await purecode.thread({
+      project,
+      title: "Screenshot work",
+      messages: ["first"],
+    });
     await purecode.thread({ project, title: "Other work", messages: ["first"] });
     await purecode.open(source);
     await expect(screen.getByText("first fixture turn complete", { exact: false })).toBeVisible();

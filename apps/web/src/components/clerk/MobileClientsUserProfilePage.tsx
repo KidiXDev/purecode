@@ -107,8 +107,8 @@ function EmptyMobileClients() {
         </EmptyTitle>
         <EmptyDescription>
           <T>
-            Install PureCode on your phone and sign in to PureCode Connect to get push notifications and
-            Live Activities.
+            Install PureCode on your phone and sign in to PureCode Connect to get push notifications
+            and Live Activities.
           </T>
         </EmptyDescription>
       </EmptyHeader>

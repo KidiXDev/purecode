@@ -28,8 +28,8 @@ installer or the desktop app did not create is already there, it leaves that
 one alone and stops. Set `PURECODE_CHANNEL=nightly` to install the nightly train, or
 `PURECODE_VERSION` to pin an exact version.
 
-| Task                                  | Command                                                                 |
-| ------------------------------------- | ----------------------------------------------------------------------- |
+| Task                                  | Command                                                                       |
+| ------------------------------------- | ----------------------------------------------------------------------------- |
 | Start the server and open the web app | `purecode`                                                                    |
 | Start the server without a browser    | `purecode serve`                                                              |
 | Use it from your other devices        | `purecode up` ([details](./remote-access.md))                                 |
@@ -74,12 +74,12 @@ update it with `git pull` and a rebuild.
 Download a release from [GitHub Releases](https://github.com/KidiXDev/purecode/releases),
 or use a package manager:
 
-| Platform           | Install                                                      |
-| ------------------ | ------------------------------------------------------------ |
-| Windows            | `winget install KidiXDev.PureCode`                              |
+| Platform           | Install                                                        |
+| ------------------ | -------------------------------------------------------------- |
+| Windows            | `winget install KidiXDev.PureCode`                             |
 | Windows (Scoop)    | `scoop install extras/purecode`                                |
-| macOS              | `brew install --cask purecode`                                |
-| Debian, Ubuntu     | `sudo apt install ./PureCode-Code-*.deb`                           |
+| macOS              | `brew install --cask purecode`                                 |
+| Debian, Ubuntu     | `sudo apt install ./PureCode-Code-*.deb`                       |
 | Arch Linux         | `yay -S purecode-bin`                                          |
 | Arch Linux nightly | `yay -S purecode-nightly-bin`                                  |
 | Nix                | `nix profile add github:NixOS/nixpkgs/nixos-unstable#purecode` |
@@ -182,7 +182,7 @@ computer.
 | Grok Build          | Install [Grok Build CLI](https://x.ai/cli), then run `grok login`.                                                                                        |
 | Kiro                | Install [Kiro CLI](https://kiro.dev/docs/cli/), then run `kiro-cli login`.                                                                                |
 | OpenCode            | Install [OpenCode](https://opencode.ai), then run `opencode auth login`.                                                                                  |
-| Antigravity         | Install and sign in with Google from PureCode's provider settings.                                                                                         |
+| Antigravity         | Install and sign in with Google from PureCode's provider settings.                                                                                        |
 | Pi                  | Install [Pi](./providers-pi.md#set-up-pi) with Node.js 22.19 or newer, then run `pi` and `/login`.                                                        |
 | Muse Code           | Install [Muse Code](https://dev.meta.ai/docs/muse-code) on the server, run `muse login`, then enable it in Settings → Providers.                          |
 | fx                  | Install [fx](https://fx.sh) with `curl -fsSL https://fx.sh/setup.sh \| bash`, then run `fx login`.                                                        |
@@ -251,8 +251,8 @@ default is already longer keeps its default. Providers with several phases can
 take longer than one deadline in total. Values must be whole milliseconds no
 greater than 2147483647; unset or invalid values keep the defaults.
 
-| Provider            | Environment variable                   |
-| ------------------- | -------------------------------------- |
+| Provider            | Environment variable                     |
+| ------------------- | ---------------------------------------- |
 | Codex               | `PURECODE_CODEX_PROBE_TIMEOUT_MS`        |
 | Claude              | `PURECODE_CLAUDE_PROBE_TIMEOUT_MS`       |
 | Cursor              | `PURECODE_CURSOR_PROBE_TIMEOUT_MS`       |

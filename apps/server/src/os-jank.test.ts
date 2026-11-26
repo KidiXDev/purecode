@@ -54,7 +54,9 @@ effectIt.effect("hydrates PATH when the desktop handoff is absent", () =>
     Effect.sync(() =>
       vi
         .spyOn(NodeChildProcess, "execFileSync")
-        .mockReturnValue("__PURECODE_ENV_PATH_START__\n/opt/tools/bin\n__PURECODE_ENV_PATH_END__\n"),
+        .mockReturnValue(
+          "__PURECODE_ENV_PATH_START__\n/opt/tools/bin\n__PURECODE_ENV_PATH_END__\n",
+        ),
     ),
     (probe) =>
       Effect.gen(function* () {

@@ -20,8 +20,14 @@ test(
         return null;
       });
 
-    const project = await purecode.project("demo", { [FILE]: "static void Main() {}\nProgram body\n" });
-    const thread = await purecode.thread({ project, title: "Mention", messages: ["Show me around"] });
+    const project = await purecode.project("demo", {
+      [FILE]: "static void Main() {}\nProgram body\n",
+    });
+    const thread = await purecode.thread({
+      project,
+      title: "Mention",
+      messages: ["Show me around"],
+    });
     await purecode.open(thread);
 
     const composer = screen.getByRole("textbox");

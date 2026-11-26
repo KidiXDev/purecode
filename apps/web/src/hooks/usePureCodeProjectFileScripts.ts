@@ -21,7 +21,12 @@ export function usePureCodeProjectFileState(
   environmentId: EnvironmentId,
   cwd: string | null,
 ): PureCodeProjectFileState {
-  const query = useProjectFileQuery(environmentId, cwd ?? "", PureCode_PROJECT_FILE_NAME, cwd !== null);
+  const query = useProjectFileQuery(
+    environmentId,
+    cwd ?? "",
+    PureCode_PROJECT_FILE_NAME,
+    cwd !== null,
+  );
   const contents = query.data && !query.data.truncated ? query.data.contents : null;
   const isPending = query.isPending;
   const refresh = query.refresh;

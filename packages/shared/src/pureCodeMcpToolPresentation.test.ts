@@ -35,9 +35,12 @@ describe("resolvePureCodeMcpToolPresentation", () => {
 
   it("matches OpenCode 2's per-thread server names, whose thread ids hold underscores", () => {
     expect(
-      resolvePureCodeMcpToolPresentation("purecode-thread_opencode2-adapter_delegate_task")?.displayName,
+      resolvePureCodeMcpToolPresentation("purecode-thread_opencode2-adapter_delegate_task")
+        ?.displayName,
     ).toBe("Delegate a child task");
-    expect(resolvePureCodeMcpToolPresentation("purecode-thread_opencode2-adapter_not_a_tool")).toBeNull();
+    expect(
+      resolvePureCodeMcpToolPresentation("purecode-thread_opencode2-adapter_not_a_tool"),
+    ).toBeNull();
   });
 });
 
@@ -46,9 +49,9 @@ describe("resolvePureCodeMcpToolDefinition", () => {
     expect(
       resolvePureCodeMcpToolDefinition("mcp__purecode__preview_act", { action: "type" })?.labels,
     ).toEqual(resolvePureCodeMcpToolDefinition("preview_type")?.labels);
-    expect(resolvePureCodeMcpToolDefinition("purecode_thread_transfer", { action: "fork" })?.displayName).toBe(
-      resolvePureCodeMcpToolDefinition("purecode_thread_fork")?.displayName,
-    );
+    expect(
+      resolvePureCodeMcpToolDefinition("purecode_thread_transfer", { action: "fork" })?.displayName,
+    ).toBe(resolvePureCodeMcpToolDefinition("purecode_thread_fork")?.displayName);
     expect(resolvePureCodeMcpToolDefinition("preview_act", { action: "unknown" })?.labels[2]).toBe(
       "Used",
     );

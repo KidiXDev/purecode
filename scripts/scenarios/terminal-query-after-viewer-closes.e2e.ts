@@ -39,7 +39,11 @@ test(
   async ({ purecode, app, browser, screen }) => {
     await browser.emulateMedia({ colorScheme: "dark" });
     const project = await purecode.project("demo", { "cursor-probe.mjs": PROBE });
-    const thread = await purecode.thread({ project, title: "Shared terminal", messages: ["hello"] });
+    const thread = await purecode.thread({
+      project,
+      title: "Shared terminal",
+      messages: ["hello"],
+    });
     const read = (name: string) =>
       runPromise(
         Effect.gen(function* () {

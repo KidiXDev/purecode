@@ -1052,7 +1052,9 @@ describe("DesktopBackendConfiguration", () => {
             ),
           ),
         ),
-        Layer.provideMerge(layerEnvironment("/tmp/purecode-wsl-isavailable", { platform: "win32" })),
+        Layer.provideMerge(
+          layerEnvironment("/tmp/purecode-wsl-isavailable", { platform: "win32" }),
+        ),
         Layer.provide(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
       ),
     );

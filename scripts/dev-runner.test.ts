@@ -191,26 +191,28 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
       }),
     );
 
-    it.effect("drops an inherited PURECODE_HOST and PURECODE_LAN from a parent PureCode server", () =>
-      Effect.gen(function* () {
-        const env = yield* createDevRunnerEnv({
-          mode: "dev",
-          baseEnv: { PURECODE_PORT: "3773", PURECODE_HOST: "0.0.0.0", PURECODE_LAN: "true" },
-          serverOffset: 0,
-          webOffset: 0,
-          t3Home: undefined,
-          browser: undefined,
-          autoBootstrapProjectFromCwd: undefined,
-          logWebSocketEvents: undefined,
-          host: undefined,
-          port: undefined,
-          devUrl: undefined,
-        });
+    it.effect(
+      "drops an inherited PURECODE_HOST and PURECODE_LAN from a parent PureCode server",
+      () =>
+        Effect.gen(function* () {
+          const env = yield* createDevRunnerEnv({
+            mode: "dev",
+            baseEnv: { PURECODE_PORT: "3773", PURECODE_HOST: "0.0.0.0", PURECODE_LAN: "true" },
+            serverOffset: 0,
+            webOffset: 0,
+            t3Home: undefined,
+            browser: undefined,
+            autoBootstrapProjectFromCwd: undefined,
+            logWebSocketEvents: undefined,
+            host: undefined,
+            port: undefined,
+            devUrl: undefined,
+          });
 
-        assert.equal(env.PURECODE_PORT, "13773");
-        assert.equal(env.PURECODE_HOST, undefined);
-        assert.equal(env.PURECODE_LAN, undefined);
-      }),
+          assert.equal(env.PURECODE_PORT, "13773");
+          assert.equal(env.PURECODE_HOST, undefined);
+          assert.equal(env.PURECODE_LAN, undefined);
+        }),
     );
   });
 
@@ -546,8 +548,14 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         assert.equal(yield* homeFor("~"), "/home/dev");
         assert.equal(yield* homeFor("~\\purecode-dev"), path.join("/home/dev", "purecode-dev"));
         assert.equal(yield* homeFor("  ~/purecode-dev  "), path.join("/home/dev", "purecode-dev"));
-        assert.equal(yield* homeFor("~someone/purecode-dev"), path.resolve("~someone/purecode-dev"));
-        assert.equal(yield* homeFor("relative/purecode-dev"), path.resolve("relative/purecode-dev"));
+        assert.equal(
+          yield* homeFor("~someone/purecode-dev"),
+          path.resolve("~someone/purecode-dev"),
+        );
+        assert.equal(
+          yield* homeFor("relative/purecode-dev"),
+          path.resolve("relative/purecode-dev"),
+        );
         assert.equal(yield* homeFor("/tmp/purecode-dev"), path.resolve("/tmp/purecode-dev"));
         // An explicit ~/.purecode would put state in the live userdata; leaving it implicit selects ~/.purecode/dev.
         assert.equal(yield* homeFor("~/.purecode"), undefined);
@@ -881,7 +889,10 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
 
           assert.deepStrictEqual(yield* spawnedArgs(false), []);
           const [seedArgs] = yield* spawnedArgs(undefined);
-          assert.includeMembers([...(seedArgs ?? [])], ["--base-dir", path.join(root, ".purecode")]);
+          assert.includeMembers(
+            [...(seedArgs ?? [])],
+            ["--base-dir", path.join(root, ".purecode")],
+          );
 
           // Either database means the worktree already has data.
           for (const name of ["state.sqlite", "statev2.sqlite"]) {

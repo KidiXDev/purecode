@@ -33,7 +33,9 @@ describe("connectAuth", () => {
       readConnectAuthorizeRequest(new URL("http://127.0.0.1:3773/connect#state=abc&port=34338")),
     ).toBeNull();
     expect(
-      readConnectAuthorizeRequest(new URL("http://127.0.0.1:3773/connect#challenge=abc&port=34338")),
+      readConnectAuthorizeRequest(
+        new URL("http://127.0.0.1:3773/connect#challenge=abc&port=34338"),
+      ),
     ).toBeNull();
     expect(
       readConnectAuthorizeRequest(new URL("http://127.0.0.1:3773/connect#state=abc&challenge=abc")),

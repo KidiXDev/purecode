@@ -227,7 +227,10 @@ const PureCode_MCP_TOOLS: Readonly<Record<string, PureCodeMcpToolDefinition>> = 
   ),
   request_secret: tool(["Ask for", "Asking for", "Asked for", "a secret"], "secret-request"),
   create_threads: tool(["Create", "Creating", "Created", "PureCode threads"], "thread-create"),
-  purecode_thread_start: tool(["Start", "Starting", "Started", "a PureCode thread"], "thread-create"),
+  purecode_thread_start: tool(
+    ["Start", "Starting", "Started", "a PureCode thread"],
+    "thread-create",
+  ),
   purecode_thread_list: tool(["List", "Listing", "Listed", "PureCode threads"], "thread-list"),
   purecode_thread_read: tool(["Read", "Reading", "Read", "a PureCode thread"], "thread-read"),
   purecode_thread_send: tool(["Send", "Sending", "Sent", "to a PureCode thread"], "thread-send"),
@@ -248,7 +251,10 @@ const PureCode_MCP_TOOLS: Readonly<Record<string, PureCodeMcpToolDefinition>> = 
     ["Hand off", "Handing off", "Handed off", "thread to a git worktree"],
     "worktree-handoff",
   ),
-  purecode_worktree_status: tool(["Get", "Getting", "Got", "thread worktree status"], "worktree-status"),
+  purecode_worktree_status: tool(
+    ["Get", "Getting", "Got", "thread worktree status"],
+    "worktree-status",
+  ),
   preview_status: tool(["Get", "Getting", "Got", "preview browser status"], "browser", "browser"),
   preview_open: tool(
     ["Open", "Opening", "Opened", "a page in the preview browser"],
@@ -368,7 +374,10 @@ const PureCode_MCP_TOOLS: Readonly<Record<string, PureCodeMcpToolDefinition>> = 
     ["Cancel", "Canceling", "Requested cancellation of", "a queued run"],
     "queue-cancel",
   ),
-  purecode_queue_reorder: tool(["Reorder", "Reordering", "Reordered", "a queued run"], "queue-reorder"),
+  purecode_queue_reorder: tool(
+    ["Reorder", "Reordering", "Reordered", "a queued run"],
+    "queue-reorder",
+  ),
   purecode_queue_promote_to_steer: tool(
     ["Steer with", "Steering with", "Requested steering with", "a queued message"],
     "queue-steer",
@@ -377,7 +386,10 @@ const PureCode_MCP_TOOLS: Readonly<Record<string, PureCodeMcpToolDefinition>> = 
     ["List", "Listing", "Listed", "pending questions"],
     "question-list",
   ),
-  purecode_pending_request_read: tool(["Read", "Reading", "Read", "pending questions"], "question-read"),
+  purecode_pending_request_read: tool(
+    ["Read", "Reading", "Read", "pending questions"],
+    "question-read",
+  ),
   purecode_pending_request_respond: tool(
     ["Answer", "Answering", "Answered", "pending questions"],
     "question-respond",
@@ -386,20 +398,45 @@ const PureCode_MCP_TOOLS: Readonly<Record<string, PureCodeMcpToolDefinition>> = 
     ["Read", "Reading", "Read", "thread configuration"],
     "thread-configuration",
   ),
-  purecode_thread_configure: tool(["Use", "Using", "Used", "thread model settings"], "thread-configure"),
+  purecode_thread_configure: tool(
+    ["Use", "Using", "Used", "thread model settings"],
+    "thread-configure",
+  ),
   purecode_thread_transfer: tool(["Use", "Using", "Used", "thread transfers"], "thread-fork"),
-  purecode_thread_fork: tool(["Fork", "Forking", "Requested a fork of", "this thread"], "thread-fork"),
+  purecode_thread_fork: tool(
+    ["Fork", "Forking", "Requested a fork of", "this thread"],
+    "thread-fork",
+  ),
   purecode_thread_merge_back: tool(
     ["Merge", "Merging", "Requested a merge of", "thread context"],
     "thread-merge",
   ),
-  purecode_thread_search: tool(["Search", "Searching", "Searched", "thread content"], "thread-search"),
-  purecode_thread_transfers: tool(["Read", "Reading", "Read", "thread transfers"], "thread-transfers"),
-  purecode_thread_organize: tool(["Organize", "Organizing", "Organized", "a thread"], "thread-organize"),
-  purecode_thread_update: tool(["Update", "Updating", "Updated", "PureCode thread metadata"], "thread-update"),
-  purecode_worktree_list: tool(["List", "Listing", "Listed", "workspace branches"], "worktree-list"),
+  purecode_thread_search: tool(
+    ["Search", "Searching", "Searched", "thread content"],
+    "thread-search",
+  ),
+  purecode_thread_transfers: tool(
+    ["Read", "Reading", "Read", "thread transfers"],
+    "thread-transfers",
+  ),
+  purecode_thread_organize: tool(
+    ["Organize", "Organizing", "Organized", "a thread"],
+    "thread-organize",
+  ),
+  purecode_thread_update: tool(
+    ["Update", "Updating", "Updated", "PureCode thread metadata"],
+    "thread-update",
+  ),
+  purecode_worktree_list: tool(
+    ["List", "Listing", "Listed", "workspace branches"],
+    "worktree-list",
+  ),
   purecode_preview_list: tool(["List", "Listing", "Listed", "preview tabs"], "browser", "browser"),
-  purecode_preview_close: tool(["Close", "Closing", "Closed", "a preview tab"], "browser", "browser"),
+  purecode_preview_close: tool(
+    ["Close", "Closing", "Closed", "a preview tab"],
+    "browser",
+    "browser",
+  ),
   purecode_environment_read: tool(
     ["Read", "Reading", "Read", "environment preferences"],
     "environment-read",
@@ -422,10 +459,16 @@ const PureCode_MCP_TOOLS: Readonly<Record<string, PureCodeMcpToolDefinition>> = 
   ),
   purecode_theme_read: tool(["Read", "Reading", "Read", "themes"], "theme-read"),
   purecode_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
-  purecode_thread_launch: tool(["Launch", "Launching", "Launched", "a project thread"], "thread-create"),
+  purecode_thread_launch: tool(
+    ["Launch", "Launching", "Launched", "a project thread"],
+    "thread-create",
+  ),
   purecode_project_list: tool(["List", "Listing", "Listed", "projects"], "project-list"),
   purecode_project_read: tool(["Read", "Reading", "Read", "a project"], "project-read"),
-  purecode_project_create: tool(["Register", "Registering", "Registered", "a project"], "project-create"),
+  purecode_project_create: tool(
+    ["Register", "Registering", "Registered", "a project"],
+    "project-create",
+  ),
   purecode_project_update: tool(["Update", "Updating", "Updated", "a project"], "project-update"),
   purecode_project_delete: tool(["Delete", "Deleting", "Deleted", "a project"], "project-delete"),
   purecode_project_clone: tool(["Clone", "Cloning", "Cloned", "a repository"], "project-clone"),
@@ -437,13 +480,18 @@ const PureCode_MCP_TOOLS: Readonly<Record<string, PureCodeMcpToolDefinition>> = 
     ["Discard", "Discarding", "Discarded", "a pending attachment"],
     "attachment-discard",
   ),
-  purecode_thread_send_attachments: tool(["Send", "Sending", "Sent", "attachments"], "attachment-send"),
+  purecode_thread_send_attachments: tool(
+    ["Send", "Sending", "Sent", "attachments"],
+    "attachment-send",
+  ),
   html_preview: tool(["Preview", "Previewing", "Previewed", "an HTML page"], "html-preview"),
   html_render: tool(["Render", "Rendering", "Rendered", "an HTML page"], "html-render"),
   send_to_user: tool(["Send", "Sending", "Sent", "a message"], "send-to-user"),
 };
 
-export const PureCode_MCP_TOOL_NAMES: ReadonlySet<string> = new Set(Object.keys(PureCode_MCP_TOOLS));
+export const PureCode_MCP_TOOL_NAMES: ReadonlySet<string> = new Set(
+  Object.keys(PureCode_MCP_TOOLS),
+);
 
 function normalizePureCodeMcpToolLabel(value: string): string {
   return value.replace(/\s+(?:complete|completed)\s*$/i, "").trim();
@@ -514,9 +562,11 @@ const ACTION_TOOLS: Readonly<Record<string, (action: string) => string | undefin
   purecode_queue: (action) => `purecode_queue_${action}`,
   purecode_pending_request: (action) => `purecode_pending_request_${action}`,
   purecode_thread_transfer: (action) =>
-    ({ fork: "purecode_thread_fork", merge_back: "purecode_thread_merge_back", status: "purecode_thread_transfers" })[
-      action
-    ],
+    ({
+      fork: "purecode_thread_fork",
+      merge_back: "purecode_thread_merge_back",
+      status: "purecode_thread_transfers",
+    })[action],
 };
 
 /** Pass the call's input so an action tool resolves to the labels and summary of its action. */

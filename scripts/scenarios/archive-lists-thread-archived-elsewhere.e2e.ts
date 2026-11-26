@@ -97,7 +97,11 @@ test(
     try {
       await runPromise(settings.apply);
       const project = await purecode.project("demo");
-      const thread = await purecode.thread({ project, title: "Archived elsewhere", messages: ["first"] });
+      const thread = await purecode.thread({
+        project,
+        title: "Archived elsewhere",
+        messages: ["first"],
+      });
       await purecode.open("/settings/archived");
       await expect(screen.getByText("No archived threads")).toBeVisible();
 

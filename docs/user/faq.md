@@ -31,8 +31,6 @@ Nothing. There's no way to pay us to use PureCode. You bring your own sub. The s
 
 Yes, for the source code. The [MIT License](../../LICENSE) applies only to the source code, not to the PureCode name, wordmark, logos, or branding. If you publish a fork or custom build, you must replace PureCode's branding with your own and make it unmistakably clear that your project is unofficial and not affiliated with PureCode Using the PureCode name, wordmark, logo, or branding without being explicitly clear that your project is unofficial, or indicating that an unofficial project is an official version of PureCode, is unlawful and will be pursued to the full extent of the law. See [TRADEMARK.md](../../TRADEMARK.md).
 
-
-
 ## Why is my Claude 5-hour limit draining so fast?
 
 It shouldn't anymore. PureCode drives Claude through Anthropic's Agent SDK, and Anthropic's 5h meter used to charge Agent SDK usage about 1.7x more than using Claude Code directly. Weekly limits were never affected. Since v0.1.7, Claude in PureCode drains your 5h limit at the same rate as Claude Code. Still seeing it? [Update PureCode](./updating.md) on the machine that runs your agents. [My post on it](https://x.com/theo/status/2114166439813017873) · [Tracking issue](https://github.com/KidiXDev/purecode/issues/24649)

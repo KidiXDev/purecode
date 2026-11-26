@@ -85,13 +85,14 @@ export const make = Effect.gen(function* () {
     const target = normalizeProjectPathForComparison(path);
     let cursor: number | null = 0;
     while (cursor !== null) {
-      const page: Schema.Schema.Type<typeof ProjectToolkit.tools.purecode_project_list.successSchema> =
-        yield* call(
-          environment,
-          "purecode_project_list",
-          ProjectToolkit.tools.purecode_project_list.successSchema,
-          { cursor, limit: 100 },
-        );
+      const page: Schema.Schema.Type<
+        typeof ProjectToolkit.tools.purecode_project_list.successSchema
+      > = yield* call(
+        environment,
+        "purecode_project_list",
+        ProjectToolkit.tools.purecode_project_list.successSchema,
+        { cursor, limit: 100 },
+      );
       const found = page.projects.find(
         (project) => normalizeProjectPathForComparison(project.workspaceRoot) === target,
       );
@@ -133,12 +134,17 @@ export const make = Effect.gen(function* () {
     let last: OrchestratorMcpThreadReadResult["items"][number] | undefined;
     let cursor: { beforePosition?: number; afterPosition?: number } = {};
     while (true) {
-      const read = yield* call(environment, "purecode_thread_read", OrchestratorMcpThreadReadResult, {
-        threadId: turn.threadId,
-        view: "messages",
-        limit: 100,
-        ...cursor,
-      });
+      const read = yield* call(
+        environment,
+        "purecode_thread_read",
+        OrchestratorMcpThreadReadResult,
+        {
+          threadId: turn.threadId,
+          view: "messages",
+          limit: 100,
+          ...cursor,
+        },
+      );
       last =
         read.items.findLast(
           (item) => item.type === "assistant_message" && item.runId === turn.turnId,
@@ -163,12 +169,17 @@ export const make = Effect.gen(function* () {
     let text = last.text ?? "";
     let textOffset = last.textTruncated ? (last.nextTextOffset ?? null) : null;
     while (textOffset !== null) {
-      const rest = yield* call(environment, "purecode_thread_read", OrchestratorMcpThreadReadResult, {
-        threadId: turn.threadId,
-        itemId: last.itemId,
-        textOffset,
-        maxCharsPerItem: 50_000,
-      });
+      const rest = yield* call(
+        environment,
+        "purecode_thread_read",
+        OrchestratorMcpThreadReadResult,
+        {
+          threadId: turn.threadId,
+          itemId: last.itemId,
+          textOffset,
+          maxCharsPerItem: 50_000,
+        },
+      );
       const part = rest.items[0];
       if (part === undefined) break;
       text += part.text ?? "";
@@ -193,13 +204,18 @@ export const make = Effect.gen(function* () {
       input.outputSchema === undefined ? {} : { outputSchema: input.outputSchema };
     if (input.thread !== undefined) {
       if (input.launch !== undefined) return yield* launchOnContinue;
-      const sent = yield* call(environment, "purecode_thread_send", OrchestratorMcpThreadSendResult, {
-        threadId: input.thread,
-        message: input.prompt,
-        mode: "queue",
-        ...outputSchema,
-        clientRequestId: requestId,
-      });
+      const sent = yield* call(
+        environment,
+        "purecode_thread_send",
+        OrchestratorMcpThreadSendResult,
+        {
+          threadId: input.thread,
+          message: input.prompt,
+          mode: "queue",
+          ...outputSchema,
+          clientRequestId: requestId,
+        },
+      );
       return { threadId: sent.threadId, turnId: sent.runId, environment };
     }
     if (input.project === undefined) {
@@ -255,22 +271,32 @@ export const make = Effect.gen(function* () {
       let counted = turn.turnId;
       while (true) {
         const piece = Math.min(left, Duration.toMillis(WAIT_PIECE));
-        const waited = yield* call(environment, "purecode_thread_wait", OrchestratorMcpThreadWaitResult, {
-          threadId: turn.threadId,
-          runId: turn.turnId,
-          untilOutput: true,
-          timeoutMs: piece,
-        });
+        const waited = yield* call(
+          environment,
+          "purecode_thread_wait",
+          OrchestratorMcpThreadWaitResult,
+          {
+            threadId: turn.threadId,
+            runId: turn.turnId,
+            untilOutput: true,
+            timeoutMs: piece,
+          },
+        );
         if (waited.output !== undefined) return Option.some(waited.output);
         // An environment that does not know `untilOutput` answers at once: nothing to wait on.
         if (!waited.timedOut) return Option.none<Schema.Json>();
         left -= piece;
         if (left > 0) continue;
-        const read = yield* call(environment, "purecode_thread_read", OrchestratorMcpThreadReadResult, {
-          threadId: turn.threadId,
-          limit: 1,
-          runLimit: 1,
-        });
+        const read = yield* call(
+          environment,
+          "purecode_thread_read",
+          OrchestratorMcpThreadReadResult,
+          {
+            threadId: turn.threadId,
+            limit: 1,
+            runLimit: 1,
+          },
+        );
         const latest = read.recentRuns[0];
         if (latest === undefined || latest.runId === counted) return Option.none<Schema.Json>();
         // Quiet is counted from the thread's last turn: one under way, or one not yet counted.
@@ -279,17 +305,27 @@ export const make = Effect.gen(function* () {
       }
     });
     while (true) {
-      const waited = yield* call(environment, "purecode_thread_wait", OrchestratorMcpThreadWaitResult, {
-        threadId: turn.threadId,
-        runId: turn.turnId,
-        timeoutMs: Duration.toMillis(WAIT_PIECE),
-      });
+      const waited = yield* call(
+        environment,
+        "purecode_thread_wait",
+        OrchestratorMcpThreadWaitResult,
+        {
+          threadId: turn.threadId,
+          runId: turn.turnId,
+          timeoutMs: Duration.toMillis(WAIT_PIECE),
+        },
+      );
       if (waited.timedOut) continue;
-      const read = yield* call(environment, "purecode_thread_read", OrchestratorMcpThreadReadResult, {
-        threadId: turn.threadId,
-        limit: 1,
-        runLimit: 50,
-      });
+      const read = yield* call(
+        environment,
+        "purecode_thread_read",
+        OrchestratorMcpThreadReadResult,
+        {
+          threadId: turn.threadId,
+          limit: 1,
+          runLimit: 50,
+        },
+      );
       const status = read.recentRuns.find((run) => run.runId === turn.turnId)?.status;
       if (status === undefined) {
         return yield* new WorkflowAgentError({

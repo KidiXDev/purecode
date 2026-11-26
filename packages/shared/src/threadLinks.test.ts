@@ -94,7 +94,9 @@ describe("thread links", () => {
         local,
         title,
       ),
-    ).toBe("[Decoded](purecode-thread://v1/thread:project:1) [Literal](purecode-thread://v1/provider%3A1)");
+    ).toBe(
+      "[Decoded](purecode-thread://v1/thread:project:1) [Literal](purecode-thread://v1/provider%3A1)",
+    );
     const untitled = titlesIn({ local: { "a%3A1": "", "a:1": "Other" } });
     expect(relabelThreadLinks("[Kept](purecode-thread://v1/a%3A1)", local, untitled)).toBe(
       "[Kept](purecode-thread://v1/a%3A1)",
@@ -124,7 +126,9 @@ describe("thread links", () => {
     expect(
       relabelThreadLinks("[Kept label](<purecode-thread://v2/local/t1>)", local, () => undefined),
     ).toBe("Kept label");
-    expect(threadLinkRefs("[a](<purecode-thread://v2/there/t2>)", local)).toEqual([ref("there", "t2")]);
+    expect(threadLinkRefs("[a](<purecode-thread://v2/there/t2>)", local)).toEqual([
+      ref("there", "t2"),
+    ]);
     for (const threadId of ["mcp:launch:qa(1)", "mcp:launch:qa)"]) {
       const thread = ref("there", threadId);
       const link = formatThreadLink(thread, "Original");
@@ -148,9 +152,9 @@ describe("thread links", () => {
     expect(relabelThreadLinks("[Old](purecode-thread://v1/t1)", local, () => undefined)).toBe(
       "[Old](purecode-thread://v1/t1)",
     );
-    expect(relabelThreadLinks("See <purecode-thread://v1/gone>", local, () => undefined, japanese)).toBe(
-      "See スレッドは利用できなくなりました",
-    );
+    expect(
+      relabelThreadLinks("See <purecode-thread://v1/gone>", local, () => undefined, japanese),
+    ).toBe("See スレッドは利用できなくなりました");
   });
 
   it("leaves links inside code spans and fences as written", () => {
@@ -192,9 +196,9 @@ describe("thread links", () => {
         return match;
       });
     });
-    expect(threadLinkRefs("<purecode-thread://v2/local/t1> [a](purecode-thread://v2/there/t2)", local)).toEqual(
-      [ref("local", "t1"), ref("there", "t2")],
-    );
+    expect(
+      threadLinkRefs("<purecode-thread://v2/local/t1> [a](purecode-thread://v2/there/t2)", local),
+    ).toEqual([ref("local", "t1"), ref("there", "t2")]);
   });
 
   it("writes a titleless autolink that opens that exact thread", () => {
@@ -228,7 +232,9 @@ describe("hosted thread links", () => {
     expect(parseThreadLinkHref("http://127.0.0.1:3773/threads/env-1/thread-1")).toEqual(
       ref("env-1", "thread-1"),
     );
-    expect(parseThreadLinkHref("http://127.0.0.1:3773/threads/env-1/thread-1?prompt=go")).toBeNull();
+    expect(
+      parseThreadLinkHref("http://127.0.0.1:3773/threads/env-1/thread-1?prompt=go"),
+    ).toBeNull();
     expect(parseThreadLinkHref("http://127.0.0.1:3773/threads/env-1/thread-1/extra")).toBeNull();
     expect(parseThreadLinkHref("http://127.0.0.1:3773/threads/env-1")).toBeNull();
     expect(parseThreadLinkHref("http://127.0.0.1:3773/env-1/thread-1")).toBeNull();

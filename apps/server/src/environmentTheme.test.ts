@@ -367,7 +367,9 @@ describe("environment theme", () => {
             const { environmentThemesDir } = yield* ServerConfig.ServerConfig;
             const fs = yield* FileSystem.FileSystem;
             const path = yield* Path.Path;
-            const fixture = yield* fs.makeTempDirectoryScoped({ prefix: "purecode-linked-themes-" });
+            const fixture = yield* fs.makeTempDirectoryScoped({
+              prefix: "purecode-linked-themes-",
+            });
             const active = path.join(fixture, "active");
             const previous = path.join(fixture, "previous");
             const target = path.join(active, "shared", "themes");
@@ -444,7 +446,9 @@ describe("environment theme", () => {
             const { environmentThemesDir } = yield* ServerConfig.ServerConfig;
             const fs = yield* FileSystem.FileSystem;
             const path = yield* Path.Path;
-            const fixture = yield* fs.makeTempDirectoryScoped({ prefix: "purecode-linked-themes-" });
+            const fixture = yield* fs.makeTempDirectoryScoped({
+              prefix: "purecode-linked-themes-",
+            });
             const active = path.join(fixture, "active");
             const previous = path.join(fixture, "previous");
             const target = path.join(active, "shared", "themes");

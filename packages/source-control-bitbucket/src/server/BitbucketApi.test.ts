@@ -311,7 +311,10 @@ it.effect.each([false, true])(
       response: () =>
         Response.json({
           ...bitbucketPullRequest,
-          source: { ...bitbucketPullRequest.source, repository: { full_name: "KidiXDev/purecode" } },
+          source: {
+            ...bitbucketPullRequest.source,
+            repository: { full_name: "KidiXDev/purecode" },
+          },
         }),
     });
     return Effect.gen(function* () {

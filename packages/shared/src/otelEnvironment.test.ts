@@ -26,7 +26,12 @@ describe("OtelEnvironment", () => {
       disabled: false,
       warnings: [specIgnored("1")],
     },
-    { name: "purecode 1", env: { PURECODE_OTEL_SDK_DISABLED: "1" }, disabled: true, warnings: [PureCode_OFF] },
+    {
+      name: "purecode 1",
+      env: { PURECODE_OTEL_SDK_DISABLED: "1" },
+      disabled: true,
+      warnings: [PureCode_OFF],
+    },
     {
       name: "purecode false overrides spec true",
       env: { PURECODE_OTEL_SDK_DISABLED: "false", OTEL_SDK_DISABLED: "true" },

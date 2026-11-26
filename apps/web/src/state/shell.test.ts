@@ -4,7 +4,10 @@ import {
   PrimaryConnectionTarget,
 } from "@purecode/client-runtime/connection";
 import type { EnvironmentCatalogState } from "@purecode/client-runtime/state/connections";
-import { EMPTY_SHELL_STATE, type EnvironmentShellState } from "@purecode/client-runtime/state/shell";
+import {
+  EMPTY_SHELL_STATE,
+  type EnvironmentShellState,
+} from "@purecode/client-runtime/state/shell";
 import { EnvironmentId } from "@purecode/contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";

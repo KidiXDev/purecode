@@ -756,7 +756,9 @@ export const migrateDevDbCommand = Command.make(
     ),
     baseDir: Flag.String("base-dir").pipe(
       Flag.optional,
-      Flag.withDescription("Isolated .purecode directory. Defaults to the current worktree's .purecode."),
+      Flag.withDescription(
+        "Isolated .purecode directory. Defaults to the current worktree's .purecode.",
+      ),
     ),
     source: Flag.String("source").pipe(
       Flag.optional,

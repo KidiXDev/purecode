@@ -322,21 +322,16 @@ it("Escape cancels a column resize without closing the panel sheet", async () =>
   const bytes = await archive.generateAsync({ type: "arraybuffer" });
   const onCloseSheet = vi.fn();
   await using _screen = await render(
-    createElement(RightPanelSheet, {
-      animationDurationMs: 0,
-      open: true,
-      onClose: onCloseSheet,
-      children: createElement(
-        "div",
-        { style: { display: "flex", width: "300px", height: "300px" } },
-        createElement(Spreadsheet, {
-          bytes,
-          view: { hiddenGridlines: [], themeFonts: { major: "Calibri Light", minor: "Calibri" } },
-          onDetails: vi.fn(),
-          onError: vi.fn(),
-        }),
-      ),
-    }),
+    <RightPanelSheet animationDurationMs={0} open onClose={onCloseSheet}>
+      <div style={{ display: "flex", width: "300px", height: "300px" }}>
+        <Spreadsheet
+          bytes={bytes}
+          view={{ hiddenGridlines: [], themeFonts: { major: "Calibri Light", minor: "Calibri" } }}
+          onDetails={vi.fn()}
+          onError={vi.fn()}
+        />
+      </div>
+    </RightPanelSheet>,
   );
   const grid = page.getByRole("grid", { name: "Sample" });
   await expect.element(grid).toBeVisible();

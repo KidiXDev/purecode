@@ -207,7 +207,9 @@ const command = Command.make(
     surface: Argument.Literals("surface", ["web"]).pipe(
       Argument.withDescription("Start the server and Vite."),
     ),
-    home: Argument.String("purecode-home").pipe(Argument.withDescription("PureCode home to recreate.")),
+    home: Argument.String("purecode-home").pipe(
+      Argument.withDescription("PureCode home to recreate."),
+    ),
     ports: Argument.String("port").pipe(
       Argument.withDescription("<host> <web-port>"),
       Argument.variadic(),

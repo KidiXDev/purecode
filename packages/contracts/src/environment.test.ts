@@ -28,7 +28,11 @@ describe("ExecutionEnvironmentDescriptor", () => {
         }).capabilities.serverInstallation,
       ).toEqual(installation);
     }
-    const spaced = { kind: "purecode-launcher", launcher: "/opt/bin/purecode ", baseDir: " /data/purecode " };
+    const spaced = {
+      kind: "purecode-launcher",
+      launcher: "/opt/bin/purecode ",
+      baseDir: " /data/purecode ",
+    };
     expect(
       decodeDescriptor({
         ...descriptor,

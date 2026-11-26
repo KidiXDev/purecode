@@ -12,7 +12,9 @@ export const FEEDBACK_TRACE_TURNS = 5;
 
 const reportFields = {
   kind: AgentFeedbackKind,
-  subject: Schema.String.annotate({ description: "PureCode tool name, `purecode` command, or `general`." }),
+  subject: Schema.String.annotate({
+    description: "PureCode tool name, `purecode` command, or `general`.",
+  }),
   expected: FeedbackText,
   actual: FeedbackText,
   workaround: FeedbackText.annotate({ description: "What you did instead, or empty." }),
@@ -215,7 +217,8 @@ export const FEEDBACK_SUBJECT_MESSAGE =
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
 // Codex also registers `purecode-direct` for PureCode tools it keeps out of Code Mode.
-const PureCode_PREFIX = /^(?:mcp__t3[-_]?code(?:[-_]direct)?__|purecode[-_]?code(?:[-_]direct)?[.:/])/iu;
+const PureCode_PREFIX =
+  /^(?:mcp__t3[-_]?code(?:[-_]direct)?__|purecode[-_]?code(?:[-_]direct)?[.:/])/iu;
 
 /** The bare name of a registered PureCode tool however a provider prefixed it, else undefined. */
 export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>) => {

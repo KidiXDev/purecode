@@ -2609,7 +2609,10 @@ it.effect("a withdrawn question ends unanswered, and its run goes on and can ask
         );
         // Already gone, so nothing to withdraw; a question that is still open is withdrawn once.
         assert.equal((yield* withdrawer("x2", "wanted"))[0], "not_open");
-        assert.equal(yield* workflows.withdraw(runId, "again", { by: "purecode CLI" }), "withdrawn");
+        assert.equal(
+          yield* workflows.withdraw(runId, "again", { by: "purecode CLI" }),
+          "withdrawn",
+        );
         assert.equal(yield* workflows.withdraw(runId, "again", { by: "purecode CLI" }), "not_open");
         const done = yield* workflows.waitFor(runId, status("completed"));
         assert.equal(done.result, "never");
@@ -3023,7 +3026,10 @@ it.effect(
           yield* agents.started(runId, "land/0");
           const { steps } = yield* workflows.get(runId);
           const { answeredAt, ...answer } = mergeAnswer(steps);
-          assert.deepStrictEqual(answer, { choice: "Merge", answeredBy: "purecode workflow signal" });
+          assert.deepStrictEqual(answer, {
+            choice: "Merge",
+            answeredBy: "purecode workflow signal",
+          });
           assert.notEqual(answeredAt, claimed.answeredAt);
         }),
       );

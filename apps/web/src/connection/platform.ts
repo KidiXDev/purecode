@@ -22,7 +22,10 @@ import {
 } from "@purecode/client-runtime/connection";
 import { bootstrapRemoteBearerSession } from "@purecode/client-runtime/authorization";
 import { fetchRemoteEnvironmentDescriptor } from "@purecode/client-runtime/environment";
-import { managedRelayAccountChanges, managedRelaySessionAtom } from "@purecode/client-runtime/relay";
+import {
+  managedRelayAccountChanges,
+  managedRelaySessionAtom,
+} from "@purecode/client-runtime/relay";
 import { EnvironmentRpcRequestObserver } from "@purecode/client-runtime/rpc";
 import {
   AuthStandardClientScopes,

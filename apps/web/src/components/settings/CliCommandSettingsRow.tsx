@@ -62,9 +62,12 @@ export function CliCommandSettingsRow() {
   const installed = state.installedPath !== null;
   const description = state.shadowedBy
     ? resolve(
-        msg("Another purecode at {path} runs first in a new terminal. Remove it to use PureCode's.", {
-          path: state.shadowedBy,
-        }),
+        msg(
+          "Another purecode at {path} runs first in a new terminal. Remove it to use PureCode's.",
+          {
+            path: state.shadowedBy,
+          },
+        ),
       )
     : !installed
       ? resolve(msg("Run PureCode's CLI as `purecode` from any terminal."))

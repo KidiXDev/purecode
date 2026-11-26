@@ -23,8 +23,16 @@ test(
       const origin = `http://${host}`;
       const project = await purecode.project("demo");
       const first = await purecode.thread({ project, title: "First browser", messages: ["first"] });
-      const second = await purecode.thread({ project, title: "Second browser", messages: ["second"] });
-      const history = await purecode.thread({ project, title: "History check", messages: ["third"] });
+      const second = await purecode.thread({
+        project,
+        title: "Second browser",
+        messages: ["second"],
+      });
+      const history = await purecode.thread({
+        project,
+        title: "History check",
+        messages: ["third"],
+      });
       await purecode.open(first);
 
       // Load the second app before either visit, with an independent store and shared storage.

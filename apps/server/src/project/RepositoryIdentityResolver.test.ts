@@ -165,7 +165,9 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
 
       expect(shorthandIdentity?.canonicalKey).toBe("github.com/t3tools/purecode");
       expect(shorthandIdentity?.provider).toBe("github");
-      expect(shorthandIdentity?.locator.remoteUrl).toBe("https://github.com/PureCodeTools/purecode.git");
+      expect(shorthandIdentity?.locator.remoteUrl).toBe(
+        "https://github.com/PureCodeTools/purecode.git",
+      );
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
 
@@ -202,7 +204,13 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
 
       yield* git(cwd, ["init"]);
       yield* git(cwd, ["remote", "add", "origin", "git@github.com:PureCodeTools/purecode.git"]);
-      yield* git(cwd, ["remote", "set-url", "--push", "origin", "git@github.com:PureCodeTools/push.git"]);
+      yield* git(cwd, [
+        "remote",
+        "set-url",
+        "--push",
+        "origin",
+        "git@github.com:PureCodeTools/push.git",
+      ]);
       yield* git(cwd, ["config", "remote.origin.promisor", "true"]);
       yield* git(cwd, ["config", "remote.origin.partialclonefilter", "blob:none"]);
 
@@ -277,7 +285,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
 
         yield* fileSystem.makeDirectory(nestedWorkspace, { recursive: true });
         yield* git(repoRoot, ["init"]);
-        yield* git(repoRoot, ["remote", "add", "origin", "git@github.com:PureCodeTools/purecode.git"]);
+        yield* git(repoRoot, [
+          "remote",
+          "add",
+          "origin",
+          "git@github.com:PureCodeTools/purecode.git",
+        ]);
 
         const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
         const identity = yield* resolver.resolve(nestedWorkspace);
@@ -310,7 +323,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         const bareGitDir = layout === "dot-bare" ? path.join(root, ".bare") : root;
 
         yield* git(checkout, ["init"]);
-        yield* git(checkout, ["remote", "add", "origin", "git@github.com:PureCodeTools/purecode.git"]);
+        yield* git(checkout, [
+          "remote",
+          "add",
+          "origin",
+          "git@github.com:PureCodeTools/purecode.git",
+        ]);
         yield* git(root, ["init", "--bare", bareGitDir]);
         if (layout === "dot-bare") {
           yield* fileSystem.writeFileString(path.join(root, ".git"), "gitdir: ./.bare\n");
@@ -404,7 +422,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       yield* git(localOnlyDir, ["remote", "add", "archive", "file:///srv/git/repo.git"]);
       yield* git(mixedDir, ["init"]);
       yield* git(mixedDir, ["remote", "add", "gb-local", "."]);
-      yield* git(mixedDir, ["remote", "add", "mirror", "git@github.com:PureCodeTools/purecode.git"]);
+      yield* git(mixedDir, [
+        "remote",
+        "add",
+        "mirror",
+        "git@github.com:PureCodeTools/purecode.git",
+      ]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       expect(yield* resolver.resolve(localOnlyDir)).toBeNull();
@@ -427,7 +450,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         yield* git(cwd, ["init"]);
         yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/purecode.git"]);
         if (change === "replace") {
-          yield* git(cwd, ["remote", "add", "upstream", "git@github.com:PureCodeTools/previous.git"]);
+          yield* git(cwd, [
+            "remote",
+            "add",
+            "upstream",
+            "git@github.com:PureCodeTools/previous.git",
+          ]);
         }
 
         const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
@@ -574,7 +602,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@gitlab.com:PureCodeTools/platform/purecode.git"]);
+      yield* git(cwd, [
+        "remote",
+        "add",
+        "origin",
+        "git@gitlab.com:PureCodeTools/platform/purecode.git",
+      ]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);

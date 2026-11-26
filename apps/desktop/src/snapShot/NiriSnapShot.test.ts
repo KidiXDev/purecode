@@ -146,7 +146,9 @@ it("waits for the restored PureCode window to map instead of polling", async () 
     await original(request, socket);
     if (request === "EventStream")
       send(socket, {
-        WindowOpenedOrChanged: { window: { ...window, id: 4, pid: process.pid, title: "PureCode" } },
+        WindowOpenedOrChanged: {
+          window: { ...window, id: 4, pid: process.pid, title: "PureCode" },
+        },
       });
   };
   await snapshot.feedback!.activate("PureCode");
@@ -195,7 +197,9 @@ it("rejects compositor errors and cleans up its temporary image", async () => {
       send(socket, { Err: "window disappeared" });
     } else await original(request, socket);
   };
-  await expect(captureLinuxWindow("io.github.kidixdev.purecode")).rejects.toThrow("window disappeared");
+  await expect(captureLinuxWindow("io.github.kidixdev.purecode")).rejects.toThrow(
+    "window disappeared",
+  );
   expect(await NodeFSP.stat(NodePath.dirname(capturePath!)).catch(() => undefined)).toBeUndefined();
 });
 

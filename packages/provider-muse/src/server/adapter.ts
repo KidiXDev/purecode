@@ -1957,7 +1957,7 @@ export const makeMuseAdapterV2 = Effect.fn("makeMuseAdapterV2")(function* (
             ? {
                 mcpServers: {
                   // Muse's required default fails runs if PureCode tools are unreachable; make them optional.
-                  "purecode": {
+                  purecode: {
                     transport: "streamableHttp",
                     mode: "optional",
                     url: mcpSession.endpoint,

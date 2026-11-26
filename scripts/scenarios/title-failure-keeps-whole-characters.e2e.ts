@@ -25,7 +25,9 @@ test(
         return {
           fakeCodex: path.join(PureCode_HOME, "bin/fake-codex"),
           settingsPath: path.join(PureCode_HOME, "userdata/settings.json"),
-          originalSettings: yield* fs.readFileString(path.join(PureCode_HOME, "userdata/settings.json")),
+          originalSettings: yield* fs.readFileString(
+            path.join(PureCode_HOME, "userdata/settings.json"),
+          ),
         };
       }),
     );

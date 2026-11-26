@@ -21,7 +21,11 @@ test(
   WEB,
   async ({ purecode, app, screen, browser }) => {
     const project = await purecode.project("demo", { "decisions.odt": await repeatedTableOdt() });
-    const thread = await purecode.thread({ project, title: "Review decisions", messages: ["Start"] });
+    const thread = await purecode.thread({
+      project,
+      title: "Review decisions",
+      messages: ["Start"],
+    });
     await purecode.open(thread);
     await expect(screen.getByText("fixture turn complete", { exact: false })).toBeVisible();
 

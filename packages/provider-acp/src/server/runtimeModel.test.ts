@@ -1862,7 +1862,11 @@ describe("extractMcpToolCallIdentity", () => {
       kind: "other",
       title: "unrelated display title",
       status: "pending",
-      _meta: { toolName: "mcp::purecode::purecode_thread_send", serverId: "purecode", provenance: "mcp" },
+      _meta: {
+        toolName: "mcp::purecode::purecode_thread_send",
+        serverId: "purecode",
+        provenance: "mcp",
+      },
     });
 
     expect(extractMcpToolCallIdentity(toolCall)).toEqual({

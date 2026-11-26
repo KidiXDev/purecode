@@ -1,4 +1,8 @@
-import type { PullRequestListEntry, PullRequestSummary, ScopedThreadRef } from "@purecode/contracts";
+import type {
+  PullRequestListEntry,
+  PullRequestSummary,
+  ScopedThreadRef,
+} from "@purecode/contracts";
 import {
   ArrowLeftIcon,
   ChevronRightIcon,

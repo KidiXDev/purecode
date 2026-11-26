@@ -14,7 +14,10 @@ export function t3ToolSentence(labels: ReadonlyArray<string>): PureCodeToolSente
   return PureCode_TOOL_SENTENCES.get(labels.join("\n"));
 }
 
-const PureCode_TOOL_SENTENCES: ReadonlyMap<string, PureCodeToolSentence> = new Map<string, PureCodeToolSentence>([
+const PureCode_TOOL_SENTENCES: ReadonlyMap<string, PureCodeToolSentence> = new Map<
+  string,
+  PureCodeToolSentence
+>([
   [
     "Link\nLinking\nLinked\na pull request",
     {

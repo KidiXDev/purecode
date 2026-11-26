@@ -14,7 +14,11 @@ import * as McpToolAccessTestkit from "../../McpToolAccess.testkit.ts";
 import * as WorkflowHandlers from "./handlers.ts";
 import { WorkflowToolkit } from "./tools.ts";
 
-const fullAccess = { sessionId: "session-1", label: "purecode CLI", access: "full-access" } as const;
+const fullAccess = {
+  sessionId: "session-1",
+  label: "purecode CLI",
+  access: "full-access",
+} as const;
 const supervised = { sessionId: "session-2", label: "Bot", access: "approval-required" } as const;
 
 const handlersWith = (
@@ -375,7 +379,9 @@ it.effect("withdraw names the caller who withdrew the question and says whether 
         }),
       ),
     );
-    expect(calls).toEqual([["run-1", "wanted", { by: "purecode CLI", reason: "settled elsewhere" }]]);
+    expect(calls).toEqual([
+      ["run-1", "wanted", { by: "purecode CLI", reason: "settled elsewhere" }],
+    ]);
     expect(result).toEqual({ withdrawal: "not_open", steps: [], references: [] });
   }),
 );

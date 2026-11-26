@@ -707,7 +707,11 @@ describe("withMessageSenderNote", () => {
     senderThreadId: ThreadId.make("t"),
   } as const;
   it.each([
-    [thread, "Hi", '[PureCode: the agent in PureCode thread "t" sent this message, not the user.]\n\nHi'],
+    [
+      thread,
+      "Hi",
+      '[PureCode: the agent in PureCode thread "t" sent this message, not the user.]\n\nHi',
+    ],
     [thread, "", '[PureCode: the agent in PureCode thread "t" sent this message, not the user.]'],
     [thread, " /git/review staged", " /git/review staged"],
     [thread, "$deploy ship it", "$deploy ship it"],

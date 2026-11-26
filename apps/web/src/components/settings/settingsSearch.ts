@@ -1330,7 +1330,9 @@ export const SETTINGS_SEARCH_ITEMS = [
     id: "project-actions",
     title: msg("Actions"),
     to: "/settings/projects",
-    searchTerms: [msg("commands scripts setup run dev server checkout worktree purecode.json import")],
+    searchTerms: [
+      msg("commands scripts setup run dev server checkout worktree purecode.json import"),
+    ],
   },
   {
     id: "project-repositories",

@@ -7,7 +7,8 @@ import type { ProjectScopedServerSettingKey, ServerSettings } from "./settings.t
 
 export const PureCode_PROJECT_FILE_NAME = "purecode.json";
 
-export const PureCode_PROJECT_FILE_SCHEMA_URL = "https://raw.githubusercontent.com/KidiXDev/purecode/main/docs/user/schema/purecode.json";
+export const PureCode_PROJECT_FILE_SCHEMA_URL =
+  "https://raw.githubusercontent.com/KidiXDev/purecode/main/docs/user/schema/purecode.json";
 
 const PureCode_PROJECT_FILE_PATH_MAX_LENGTH = 512;
 const PureCode_PROJECT_FILE_COMMAND_MAX_LENGTH = 4096;

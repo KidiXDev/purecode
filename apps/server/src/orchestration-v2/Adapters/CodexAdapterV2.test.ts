@@ -263,7 +263,9 @@ describe("CodexAdapterV2 runtime policy", () => {
       assert.deepEqual((yield* build("approval-required")).sandboxPolicy, { type: "readOnly" });
       assert.deepEqual((yield* build("full-access")).sandboxPolicy, { type: "dangerFullAccess" });
       // The folder list reaches the model without PureCode's MCP tools.
-      assert.deepEqual(Object.keys(autoAcceptEdits.additionalContext ?? {}), ["purecode_workspace"]);
+      assert.deepEqual(Object.keys(autoAcceptEdits.additionalContext ?? {}), [
+        "purecode_workspace",
+      ]);
       assert.include(
         autoAcceptEdits.additionalContext?.["purecode_workspace"]?.value,
         "- api (Git repository): /work/api",
@@ -366,7 +368,9 @@ describe("CodexAdapterV2 native protocol logging", () => {
             payload: {
               id: requestId,
               method: "thread/start",
-              params: { config: { "shell_environment_policy.set.PURECODE_THREAD_ID": appThreadId } },
+              params: {
+                config: { "shell_environment_policy.set.PURECODE_THREAD_ID": appThreadId },
+              },
             },
           });
           yield* protocolLogger({
@@ -607,7 +611,8 @@ const CODEX_TEST_RUNTIME_POLICY = ProviderAdapter.ProviderAdapterV2RuntimePolicy
 });
 const PureCode_THREAD_ENV_KEY = "shell_environment_policy.set.PURECODE_THREAD_ID";
 const threadEnvOf = (params: unknown) =>
-  Predicate.hasProperty(params, "config") && Predicate.hasProperty(params.config, PureCode_THREAD_ENV_KEY)
+  Predicate.hasProperty(params, "config") &&
+  Predicate.hasProperty(params.config, PureCode_THREAD_ENV_KEY)
     ? params.config[PureCode_THREAD_ENV_KEY]
     : undefined;
 
@@ -3127,7 +3132,7 @@ describe("CodexAdapterV2 post-settle continuation", () => {
         "mcp_servers.extra.command": "cat",
       };
       for (const recordedMcp of [
-        { mcp_servers: { "purecode": recordedServer } },
+        { mcp_servers: { purecode: recordedServer } },
         { "mcp_servers.purecode": recordedServer, "mcp_servers.extra.command": "echo" },
       ]) {
         const entries = codexReplayPreamble({
@@ -8181,7 +8186,9 @@ describe("CodexAdapterV2 post-settle continuation", () => {
   it.effect("records a command's late result after its run stopped listening", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const cwd = yield* fs.makeTempDirectoryScoped({ prefix: "purecode-bg-late-result-workspace-" });
+      const cwd = yield* fs.makeTempDirectoryScoped({
+        prefix: "purecode-bg-late-result-workspace-",
+      });
       const transcript = makeCodexReplayTranscript({
         scenario: "codex-bg-late-result",
         entries: [

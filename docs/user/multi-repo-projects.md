@@ -115,8 +115,8 @@ create the folder with its own command. Add this to the `purecode.json` in the p
 `create` runs in the project folder and must leave the thread's copy of the project folder in
 place. It receives these environment variables:
 
-| Variable                   | Value                                                      |
-| -------------------------- | ---------------------------------------------------------- |
+| Variable                         | Value                                                      |
+| -------------------------------- | ---------------------------------------------------------- |
 | `PureCode_PROJECT_ROOT`          | The project folder.                                        |
 | `PureCode_WORKTREE_ROOT`         | The empty folder to fill for this thread.                  |
 | `PureCode_WORKTREE_PROJECT_PATH` | Where the project folder goes inside it.                   |

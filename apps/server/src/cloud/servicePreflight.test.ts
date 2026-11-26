@@ -27,7 +27,9 @@ it.each([1])("blocks legacy launcher protocol %i with exact recovery steps", (la
   const reason = result.status === "blocked" ? result.reason : "";
   expect(reason).toMatch(new RegExp(`\\b${launcherProtocol}\\b`));
   expect(reason).toMatch(new RegExp(`\\b${SERVICE_LAUNCHER_PROTOCOL}\\b`));
-  expect(reason).toContain("curl -fsSL https://raw.githubusercontent.com/KidiXDev/purecode/main/scripts/install.sh | PURECODE_VERSION=9.8.7 sh");
+  expect(reason).toContain(
+    "curl -fsSL https://raw.githubusercontent.com/KidiXDev/purecode/main/scripts/install.sh | PURECODE_VERSION=9.8.7 sh",
+  );
   expect(reason).toContain("~/.local/bin/purecode service install");
   expect(reason).toContain("purecode --version");
   expect(reason).toContain("which -a purecode");

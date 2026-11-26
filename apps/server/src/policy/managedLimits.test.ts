@@ -331,7 +331,9 @@ it.effect(
           },
           Services: {
             "svc:purecode": {
-              Web: { "purecode:443": { Handlers: { "/purecode": { Proxy: "http://127.0.0.1:3773" } } } },
+              Web: {
+                "purecode:443": { Handlers: { "/purecode": { Proxy: "http://127.0.0.1:3773" } } },
+              },
             },
           },
         }),

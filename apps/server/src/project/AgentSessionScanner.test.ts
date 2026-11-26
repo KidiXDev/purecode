@@ -1219,7 +1219,10 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
 
           const input = { claudeHomePath, codexHomePath, configBaseDir };
           const result = yield* runScan(input);
-          const git = { remoteKey: "github.com/KidiXDev/purecode", repository: "KidiXDev/purecode" };
+          const git = {
+            remoteKey: "github.com/KidiXDev/purecode",
+            repository: "KidiXDev/purecode",
+          };
           expect(
             result.candidates.map((candidate) => ({ path: candidate.path, git: candidate.git })),
           ).toEqual([
@@ -1298,26 +1301,28 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
       }),
     );
 
-    it.effect("excludes sandboxes under the configured worktrees dir without .purecode in the path", () =>
-      Effect.gen(function* () {
-        const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("purecode-claude-home-");
-        const codexHomePath = yield* makeTempDir("purecode-codex-home-");
-        const configBaseDir = yield* makeTempDir("purecode-scanner-base-");
-        const fileSystem = yield* FileSystem.FileSystem;
+    it.effect(
+      "excludes sandboxes under the configured worktrees dir without .purecode in the path",
+      () =>
+        Effect.gen(function* () {
+          const path = yield* Path.Path;
+          const claudeHomePath = yield* makeTempDir("purecode-claude-home-");
+          const codexHomePath = yield* makeTempDir("purecode-codex-home-");
+          const configBaseDir = yield* makeTempDir("purecode-scanner-base-");
+          const fileSystem = yield* FileSystem.FileSystem;
 
-        const worktreeCwd = path.join(configBaseDir, "worktrees", "purecode", "wt-2");
-        yield* fileSystem.makeDirectory(worktreeCwd, { recursive: true });
-        yield* writeTranscript({
-          filePath: path.join(claudeHomePath, "projects", "-slug", "a.jsonl"),
-          contents: claudeSessionLine(worktreeCwd),
-          mtimeMs: Date.parse("2026-01-01T00:00:00.000Z"),
-        });
+          const worktreeCwd = path.join(configBaseDir, "worktrees", "purecode", "wt-2");
+          yield* fileSystem.makeDirectory(worktreeCwd, { recursive: true });
+          yield* writeTranscript({
+            filePath: path.join(claudeHomePath, "projects", "-slug", "a.jsonl"),
+            contents: claudeSessionLine(worktreeCwd),
+            mtimeMs: Date.parse("2026-01-01T00:00:00.000Z"),
+          });
 
-        const result = yield* runScan({ claudeHomePath, codexHomePath, configBaseDir });
+          const result = yield* runScan({ claudeHomePath, codexHomePath, configBaseDir });
 
-        expect(result.candidates).toEqual([]);
-      }),
+          expect(result.candidates).toEqual([]);
+        }),
     );
 
     it.effect("excludes sandboxes reached through a symlink into the worktrees dir", () =>
@@ -1351,7 +1356,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const fileSystem = yield* FileSystem.FileSystem;
         const claudeHomePath = yield* makeTempDir("purecode-claude-home-");
         const codexHomePath = yield* makeTempDir("purecode-codex-home-");
-        const realBaseDir = yield* fileSystem.realPath(yield* makeTempDir("purecode-scanner-base-"));
+        const realBaseDir = yield* fileSystem.realPath(
+          yield* makeTempDir("purecode-scanner-base-"),
+        );
         const linkParent = yield* makeTempDir("purecode-scanner-links-");
         const configBaseDir = path.join(linkParent, "purecode-home");
         yield* fileSystem.symlink(realBaseDir, configBaseDir);
@@ -1379,7 +1386,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const projectDir = yield* fileSystem.realPath(
           yield* makeTempDir("purecode-scanner-project-"),
         );
-        const realBaseDir = yield* fileSystem.realPath(yield* makeTempDir("purecode-scanner-base-"));
+        const realBaseDir = yield* fileSystem.realPath(
+          yield* makeTempDir("purecode-scanner-base-"),
+        );
         const linkParent = yield* makeTempDir("purecode-scanner-links-");
         const configBaseDir = path.join(linkParent, "purecode-home");
         yield* fileSystem.symlink(realBaseDir, configBaseDir);

@@ -122,7 +122,9 @@ it.effect(
   "adds, renames, and removes projects, and tracks folders on add, through the V2 project CLI domain",
   () =>
     Effect.gen(function* () {
-      const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "purecode-v2-project-cli-"));
+      const baseDir = NodeFS.mkdtempSync(
+        NodePath.join(NodeOS.tmpdir(), "purecode-v2-project-cli-"),
+      );
       const workspaceRoot = NodeFS.mkdtempSync(
         NodePath.join(NodeOS.tmpdir(), "purecode-v2-project-workspace-"),
       );
@@ -139,12 +141,18 @@ it.effect(
       assert.deepEqual((yield* readProjects(baseDir)).projects, []);
 
       // Repositories inside the folder are found; `--track` adds one from outside it.
-      const shared = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "purecode-v2-project-shared-"));
-      const homeShared = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "purecode-v2-project-home-"));
+      const shared = NodeFS.mkdtempSync(
+        NodePath.join(NodeOS.tmpdir(), "purecode-v2-project-shared-"),
+      );
+      const homeShared = NodeFS.mkdtempSync(
+        NodePath.join(NodeOS.tmpdir(), "purecode-v2-project-home-"),
+      );
       NodeFS.mkdirSync(NodePath.join(workspaceRoot, "api", ".git"), { recursive: true });
       NodeFS.mkdirSync(NodePath.join(workspaceRoot, "notes"));
       // Names are cut to 128 UTF-16 units, never between the halves of an emoji.
-      const named = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "purecode-v2-project-names-"));
+      const named = NodeFS.mkdtempSync(
+        NodePath.join(NodeOS.tmpdir(), "purecode-v2-project-names-"),
+      );
       const straddling = NodePath.join(named, `${"a".repeat(127)}🚀`);
       const fitting = NodePath.join(named, `${"b".repeat(126)}🚀`);
       const padded = NodePath.join(named, `${" ".repeat(127)}🚀`);

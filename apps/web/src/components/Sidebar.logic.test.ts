@@ -1662,7 +1662,9 @@ describe("sidebarFolderExpansionKeys", () => {
   it("honors a collapse the legacy sidebar saved under a member's cwd", () => {
     const keys = sidebarFolderExpansionKeys({
       projectKey: "github.com/KidiXDev/purecode",
-      memberProjects: [{ physicalProjectKey: "local:/code/purecode", workspaceRoot: "/code/purecode" }],
+      memberProjects: [
+        { physicalProjectKey: "local:/code/purecode", workspaceRoot: "/code/purecode" },
+      ],
     });
     const cwdKey = keys.at(-1)!;
 

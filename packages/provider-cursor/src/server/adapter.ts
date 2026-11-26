@@ -220,7 +220,7 @@ export function cursorMcpServers(
     return undefined;
   }
   return {
-    "purecode": {
+    purecode: {
       type: "http",
       url: session.endpoint,
       headers: {

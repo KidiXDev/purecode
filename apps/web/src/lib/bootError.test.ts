@@ -1,4 +1,8 @@
-import type { DesktopBridge, DesktopCliCommandState, DesktopUpdateState } from "@purecode/contracts";
+import type {
+  DesktopBridge,
+  DesktopCliCommandState,
+  DesktopUpdateState,
+} from "@purecode/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {
@@ -21,7 +25,9 @@ const notOnPath = (launcherPath: string | null): DesktopCliCommandState => ({
 describe("resolveTriageCommand", () => {
   it("prefers purecode on PATH, then the desktop launcher", async () => {
     const onPath = { ...notOnPath("/home/me/.purecode/bin/purecode"), onPath: true };
-    await expect(resolveTriageCommand(desktopWith(async () => onPath))).resolves.toBe("purecode triage");
+    await expect(resolveTriageCommand(desktopWith(async () => onPath))).resolves.toBe(
+      "purecode triage",
+    );
     await expect(
       resolveTriageCommand(desktopWith(async () => notOnPath("/home/me/.purecode/bin/purecode"))),
     ).resolves.toBe("/home/me/.purecode/bin/purecode triage");
@@ -29,10 +35,14 @@ describe("resolveTriageCommand", () => {
 
   it("quotes launcher paths for the shell that runs them", async () => {
     await expect(
-      resolveTriageCommand(desktopWith(async () => notOnPath("/Users/O'Neil/.purecode/bin/purecode"))),
+      resolveTriageCommand(
+        desktopWith(async () => notOnPath("/Users/O'Neil/.purecode/bin/purecode")),
+      ),
     ).resolves.toBe(`'/Users/O'"'"'Neil/.purecode/bin/purecode' triage`);
     await expect(
-      resolveTriageCommand(desktopWith(async () => notOnPath("C:\\Users\\Me\\.purecode\\bin\\purecode.cmd"))),
+      resolveTriageCommand(
+        desktopWith(async () => notOnPath("C:\\Users\\Me\\.purecode\\bin\\purecode.cmd")),
+      ),
     ).resolves.toBe("C:\\Users\\Me\\.purecode\\bin\\purecode.cmd triage");
     await expect(
       resolveTriageCommand(
@@ -44,7 +54,9 @@ describe("resolveTriageCommand", () => {
   it("falls back to npx without a usable desktop launcher", async () => {
     using _warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     await expect(resolveTriageCommand(undefined)).resolves.toBe("npx @kidixdev/purecode triage");
-    await expect(resolveTriageCommand({} as DesktopBridge)).resolves.toBe("npx @kidixdev/purecode triage");
+    await expect(resolveTriageCommand({} as DesktopBridge)).resolves.toBe(
+      "npx @kidixdev/purecode triage",
+    );
     await expect(resolveTriageCommand(desktopWith(async () => notOnPath(null)))).resolves.toBe(
       "npx @kidixdev/purecode triage",
     );

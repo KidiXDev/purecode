@@ -187,7 +187,10 @@ describe("gitHubApiHostForRemote", () => {
           hostHint: undefined,
           defaultHost: "github.com",
         }),
-        { host: "github.com", locator: { host: "github.com", owner: "KidiXDev", name: "purecode" } },
+        {
+          host: "github.com",
+          locator: { host: "github.com", owner: "KidiXDev", name: "purecode" },
+        },
         url,
       );
     }

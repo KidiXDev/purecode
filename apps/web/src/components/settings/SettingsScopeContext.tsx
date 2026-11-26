@@ -1,4 +1,8 @@
-import { type EnvironmentId, PureCode_PROJECT_FILE_NAME, type PureCodeProjectFile } from "@purecode/contracts";
+import {
+  type EnvironmentId,
+  PureCode_PROJECT_FILE_NAME,
+  type PureCodeProjectFile,
+} from "@purecode/contracts";
 import { parsePureCodeProjectFile } from "@purecode/shared/pureCodeProjectFile";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult, Atom } from "effect/reactivity";

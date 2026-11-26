@@ -178,7 +178,10 @@ describe("renderCliShim", () => {
     });
     expect(run(shim, []).stdout).toContain(`home=${root}/home`);
     expect(run(shim, [], { PURECODE_HOME: "/elsewhere" }).stdout).toContain("home=/elsewhere");
-    const relative = NodeChildProcess.spawnSync("./bin/purecode", [], { cwd: root, encoding: "utf8" });
+    const relative = NodeChildProcess.spawnSync("./bin/purecode", [], {
+      cwd: root,
+      encoding: "utf8",
+    });
     expect(relative.stdout).toContain(`cli=${shim}`);
   });
 
@@ -216,6 +219,8 @@ describe("renderCliShim", () => {
       (line) => line.includes("whoami") && !/"[^"]*whoami[^"]*"/.test(line),
     );
     expect(bare).toEqual([]);
-    expect(lines).toContain('set "PURECODE_CLI_PATH=C:\\Users\\José\\.purecode\\bin\\purecode.cmd"');
+    expect(lines).toContain(
+      'set "PURECODE_CLI_PATH=C:\\Users\\José\\.purecode\\bin\\purecode.cmd"',
+    );
   });
 });

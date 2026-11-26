@@ -787,7 +787,7 @@ const layerMakeRoutes = Layer.mergeAll(
         WebhookRoute.layer.pipe(
           Layer.provide(
             Layer.succeed(RelayDeliveryProof.RelayDeliveryProof, {
-              verify: () => Effect.succeedNone,
+              verify: Effect.fn("RelayDeliveryProof.verify")(() => Effect.succeedNone),
             }),
           ),
         ),

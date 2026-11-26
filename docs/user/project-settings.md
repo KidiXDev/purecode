@@ -83,7 +83,6 @@ to override its environment defaults. Worktree directories keep their original n
 If generation fails, or a custom name is invalid or already taken, the temporary
 branch name remains.
 
-
 ## Webhook automations
 
 In **Settings → Scheduled tasks**, choose **On webhook**

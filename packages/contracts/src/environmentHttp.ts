@@ -506,10 +506,13 @@ export const PureCode_CONNECT_TROUBLESHOOTING_SECTIONS = [
   "the-host-runs-an-older-purecode",
   "purecode-connect-returned-an-error",
 ] as const;
-export type PureCodeConnectTroubleshootingSection = (typeof PureCode_CONNECT_TROUBLESHOOTING_SECTIONS)[number];
+export type PureCodeConnectTroubleshootingSection =
+  (typeof PureCode_CONNECT_TROUBLESHOOTING_SECTIONS)[number];
 
 /** Clients, the CLI, and server logs link here as "More info". */
-export function t3ConnectTroubleshootingUrl(section: PureCodeConnectTroubleshootingSection): string {
+export function t3ConnectTroubleshootingUrl(
+  section: PureCodeConnectTroubleshootingSection,
+): string {
   return `https://github.com/KidiXDev/purecode/blob/main/docs/user/purecode-connect-troubleshooting.md#${section}`;
 }
 

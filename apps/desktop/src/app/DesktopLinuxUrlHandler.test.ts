@@ -211,7 +211,11 @@ describe("DesktopLinuxUrlHandler", () => {
       to: "PureCode-Nightly-arm64.AppImage",
       restored: true,
     },
-    { from: "PureCode-0.1.8-x86_64.AppImage", to: "PureCode-0.1.9-x86_64.AppImage", restored: false },
+    {
+      from: "PureCode-0.1.8-x86_64.AppImage",
+      to: "PureCode-0.1.9-x86_64.AppImage",
+      restored: false,
+    },
     { from: "purecode.AppImage", to: "PureCode-x86_64.AppImage", restored: false },
     { from: "PureCode-x86_64.AppImage", to: "PureCode-x86_64.AppImage", restored: false },
     { from: "../PureCode-0.1.8-x86_64.AppImage", to: "PureCode-x86_64.AppImage", restored: false },
@@ -400,7 +404,8 @@ describe("DesktopLinuxUrlHandler", () => {
           module: "FileSystem",
           method: "writeFileString",
           description: "read-only filesystem",
-          pathOrDescriptor: "/home/alice/.local/share/applications/io.github.kidixdev.purecode.desktop",
+          pathOrDescriptor:
+            "/home/alice/.local/share/applications/io.github.kidixdev.purecode.desktop",
         }),
       });
 
@@ -682,7 +687,9 @@ it.layer(NodeServices.layer)("DesktopLinuxUrlHandler theme icons", (it) => {
 
       yield* registerWithRealFileSystem(run);
 
-      assert.isTrue(yield* fileSystem.exists(path.join(fixture.appsDir, "io.github.kidixdev.purecode.png")));
+      assert.isTrue(
+        yield* fileSystem.exists(path.join(fixture.appsDir, "io.github.kidixdev.purecode.png")),
+      );
       assert.equal(iconCacheRuns(run), 1);
     }),
   );

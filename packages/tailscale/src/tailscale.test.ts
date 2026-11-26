@@ -197,7 +197,9 @@ describe("tailscale", () => {
       Services: {
         "svc:purecode": {
           Web: {
-            "purecode.tailnet.ts.net:443": { Handlers: { "/": { Proxy: "http://127.0.0.1:3773" } } },
+            "purecode.tailnet.ts.net:443": {
+              Handlers: { "/": { Proxy: "http://127.0.0.1:3773" } },
+            },
           },
         },
       },

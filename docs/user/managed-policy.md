@@ -46,11 +46,11 @@ Every user on the machine can read the policy, so do not put credentials in it.
 
 Use one of these per machine:
 
-| OS      | Native policy                                                                                        | Policy file                                       |
-| ------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| macOS   | Configuration profile for `io.github.kidixdev.purecode`                                                       | `/Library/Application Support/PureCode/policy.json` |
+| OS      | Native policy                                                                                                | Policy file                                         |
+| ------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| macOS   | Configuration profile for `io.github.kidixdev.purecode`                                                      | `/Library/Application Support/PureCode/policy.json` |
 | Windows | Group Policy template, or a `Policy` JSON value (both under `HKLM\SOFTWARE\Policies\PureCodeTools\PureCode`) | `C:\Program Files\PureCode\policy.json`             |
-| Linux   |                                                                                                      | `/etc/purecode/policy.json`                         |
+| Linux   |                                                                                                              | `/etc/purecode/policy.json`                         |
 
 PureCode does not merge sources. If a machine has both a native policy and a policy file, PureCode
 refuses to start until you remove one.

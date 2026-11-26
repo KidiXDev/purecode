@@ -45,7 +45,10 @@ import {
   threadHasStarted,
 } from "../lib/chatThreadActions";
 import type { EnvironmentProject } from "@purecode/client-runtime/state/shell";
-import { peekPureCodeProjectFile, readPureCodeProjectFile } from "../lib/pureCodeProjectFileDefaults";
+import {
+  peekPureCodeProjectFile,
+  readPureCodeProjectFile,
+} from "../lib/pureCodeProjectFileDefaults";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentSummaries } from "../state/presentation";
 import { environmentServerConfigsAtom } from "../state/server";
@@ -272,7 +275,10 @@ export function createNewThreadHandler(router: AnyRouter) {
           .includes(project.environmentId);
       if (!consultProjectFile) return { envMode: envModeFor(null), applyProjectFile: () => {} };
       const projectFileRead = readPureCodeProjectFile(project.environmentId, project.workspaceRoot);
-      const cachedProjectFile = peekPureCodeProjectFile(project.environmentId, project.workspaceRoot);
+      const cachedProjectFile = peekPureCodeProjectFile(
+        project.environmentId,
+        project.workspaceRoot,
+      );
       if (cachedProjectFile !== undefined) {
         return { envMode: envModeFor(cachedProjectFile), applyProjectFile: () => {} };
       }

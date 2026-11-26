@@ -45,7 +45,10 @@ describe("compactDynamicToolOutput", () => {
       }),
     ).toEqual({ id: "thread-rec-1" });
     expect(
-      compactPureCodeMcpToolOutput("purecode.preview_recording_stop", { isError: true, id: "ignored" }),
+      compactPureCodeMcpToolOutput("purecode.preview_recording_stop", {
+        isError: true,
+        id: "ignored",
+      }),
     ).toEqual({ isError: true });
     expect(compactPureCodeMcpToolOutput("other.send_to_user", output)).toBeUndefined();
   });

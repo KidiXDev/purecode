@@ -17,7 +17,11 @@ test(
   WEB,
   async ({ purecode, app, screen, browser }) => {
     const project = await purecode.project("wide-table");
-    const thread = await purecode.thread({ project, title: "Diagnostics table", messages: [TABLE] });
+    const thread = await purecode.thread({
+      project,
+      title: "Diagnostics table",
+      messages: [TABLE],
+    });
     await purecode.open(thread);
     await screen.getByText("first fixture turn complete", { exact: false }).waitFor({
       timeout: 120_000,

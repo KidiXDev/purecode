@@ -217,10 +217,14 @@ function steps(
     case "not_linked":
       return [
         resolve(
-          msg("Check that this device is signed in to the same PureCode Connect account as the host."),
+          msg(
+            "Check that this device is signed in to the same PureCode Connect account as the host.",
+          ),
         ),
         resolve(
-          msg("On {host}, open Settings > Sharing & access and turn PureCode Connect on.", { host }),
+          msg("On {host}, open Settings > Sharing & access and turn PureCode Connect on.", {
+            host,
+          }),
         ),
       ];
     case "tunnel_pending":
@@ -233,7 +237,9 @@ function steps(
     case "tunnel_not_enabled":
       return [
         resolve(
-          msg("On {host}, open Settings > Sharing & access and turn PureCode Connect on.", { host }),
+          msg("On {host}, open Settings > Sharing & access and turn PureCode Connect on.", {
+            host,
+          }),
         ),
       ];
     case "released":
@@ -274,7 +280,9 @@ function steps(
         ? [resolve(msg("Sign out of PureCode Connect and sign in again."))]
         : [
             resolve(msg("Check this device's internet connection.")),
-            resolve(msg("A VPN, firewall, or ad blocker on this device can block PureCode Connect.")),
+            resolve(
+              msg("A VPN, firewall, or ad blocker on this device can block PureCode Connect."),
+            ),
           ];
     case "tunnel":
       return failure?.reason === "network" ||
@@ -348,7 +356,9 @@ function helpSection(
         ? "sign-in-account-or-link-problems"
         : "this-device-cant-reach-purecode-connect";
     case "tunnel":
-      return onThisDevice ? "this-device-cant-reach-purecode-connect" : "the-hosts-tunnel-is-offline";
+      return onThisDevice
+        ? "this-device-cant-reach-purecode-connect"
+        : "the-hosts-tunnel-is-offline";
     case "server":
       return failure?.reason === "authentication" || failure?.reason === "permission"
         ? "sign-in-account-or-link-problems"

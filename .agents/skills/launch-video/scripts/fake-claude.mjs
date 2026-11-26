@@ -294,7 +294,11 @@ async function playTurn(prompt) {
       const filled = fill(raw, local);
       // `submit` hands a workflow agent step its typed result through PureCode's own MCP.
       const step = filled.submit
-        ? { ...filled, tool: "purecode_submit_output", input: { json: JSON.stringify(filled.submit) } }
+        ? {
+            ...filled,
+            tool: "purecode_submit_output",
+            input: { json: JSON.stringify(filled.submit) },
+          }
         : filled;
       if (step.wait) await sleep(step.wait);
       if (step.think) await streamText(step.think, "thinking");

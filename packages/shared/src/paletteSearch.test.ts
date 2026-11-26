@@ -200,7 +200,9 @@ describe("scoreThreadSearch", () => {
 
   it("finds a branch pasted with the app's worktree prefix", () => {
     const subject = thread("Cmd+K search", { branch: "purecode/cmdk-search-v2" });
-    expect(scoreThreadSearch(foldSearchQuery("purecode/cmdk-search-v2"), subject, NOW)).not.toBeNull();
+    expect(
+      scoreThreadSearch(foldSearchQuery("purecode/cmdk-search-v2"), subject, NOW),
+    ).not.toBeNull();
     expect(scoreThreadSearch(foldSearchQuery("purecode/cmdk"), subject, NOW)).not.toBeNull();
   });
 
@@ -218,7 +220,11 @@ describe("scoreThreadSearch", () => {
     ).toBe("PureCode Connect Tunnel Lifecycle Review");
     expect(
       rankTitles("purecode", [
-        thread("Fix sidebar lag", { ...busy, projectTitle: "purecode", branch: "purecode/sidebar" }),
+        thread("Fix sidebar lag", {
+          ...busy,
+          projectTitle: "purecode",
+          branch: "purecode/sidebar",
+        }),
         thread("PureCode vs Gemini Token Volume", { projectTitle: "slophouse" }),
       ])[0],
     ).toBe("PureCode vs Gemini Token Volume");
@@ -341,7 +347,11 @@ describe("scoreThreadSearch beyond Latin text and titles", () => {
     expect(scoreThreadSearch("purecode", flat, NOW)).toBeNull();
     expect(scoreThreadSearch("purecode connect", flat, NOW)).toBeNull();
     expect(scoreThreadSearch("abcd1234", flat, NOW)).not.toBeNull();
-    for (const query of ["purecode-abcd", "purecode-abcd1234 connect", "connect purecode-abcd1234"]) {
+    for (const query of [
+      "purecode-abcd",
+      "purecode-abcd1234 connect",
+      "connect purecode-abcd1234",
+    ]) {
       expect(scoreThreadSearch(query, { ...flat, projectTitle: "connect" }, NOW)).not.toBeNull();
     }
   });
@@ -507,7 +517,10 @@ describe("scoreThreadSearch with heavy use and loose input", () => {
       pullRequests: [
         {
           number: 22889,
-          references: ["KidiXDev/purecode#22889", "https://github.com/KidiXDev/purecode/pull/22889"],
+          references: [
+            "KidiXDev/purecode#22889",
+            "https://github.com/KidiXDev/purecode/pull/22889",
+          ],
         },
       ],
     });

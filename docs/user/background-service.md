@@ -8,8 +8,8 @@ do not need to keep a terminal open.
 Install the `purecode` CLI first ([Install PureCode](./install.md#command-line)), then
 run these commands on the machine that will host PureCode:
 
-| Task                                  | Command                |
-| ------------------------------------- | ---------------------- |
+| Task                                  | Command                      |
+| ------------------------------------- | ---------------------------- |
 | Set up access from your other devices | `purecode up`                |
 | See how your other devices reach it   | `purecode status`            |
 | Install and start                     | `purecode service install`   |
@@ -139,15 +139,14 @@ that session open.
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `linger-unavailable`                    | Run `loginctl show-user "$(id -un)" --property=Linger` and check that systemd-logind is available.                             |
 | `user-manager-unavailable`              | Run `systemctl --user status` in a login session for the service user; check your distribution's systemd user-session support. |
-| `service-disabled` or `service-stopped` | Read the log and, on Linux, `systemctl --user status purecode.service`, then use the repair command printed by PureCode.          |
-| `restart-pending`                       | A newer version is installed but the service still runs the previous one. Run `purecode service restart`.                            |
+| `service-disabled` or `service-stopped` | Read the log and, on Linux, `systemctl --user status purecode.service`, then use the repair command printed by PureCode.       |
+| `restart-pending`                       | A newer version is installed but the service still runs the previous one. Run `purecode service restart`.                      |
 
 On macOS, check **System Settings → General → Login Items** if the service no
 longer starts at login. If agent work cannot access Desktop, Documents, or
 Downloads, it may need Full Disk Access for the `purecode` executable listed in
 `ProgramArguments` in
 `~/Library/LaunchAgents/io.github.kidixdev.purecode.service.plist`.
-
 
 ## Reclaim database space
 

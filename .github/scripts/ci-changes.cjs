@@ -33,7 +33,12 @@ const TEST_ONLY_DEPS = {
   // Evals import the server's source to test its real model-facing text.
   "@purecode/evals": ["purecode"],
   "@purecode/provider-pi": ["@purecode/client-runtime"],
-  "@purecode/scripts": ["@purecode/desktop", "@purecode/web", "purecode", "@purecode/provider-cursor"],
+  "@purecode/scripts": [
+    "@purecode/desktop",
+    "@purecode/web",
+    "purecode",
+    "@purecode/provider-cursor",
+  ],
 };
 // The server bundles the web build without importing it.
 const BUILD_ONLY_DEPS = { purecode: ["@purecode/web"] };

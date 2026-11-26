@@ -21,7 +21,10 @@ import {
   PureCode_PROJECT_FILE_NAME,
 } from "@purecode/contracts";
 import { resolveProjectSettings } from "@purecode/shared/projectSettings";
-import { flattenTemporaryWorktreeBranchName, isTemporaryWorktreeBranch } from "@purecode/shared/git";
+import {
+  flattenTemporaryWorktreeBranchName,
+  isTemporaryWorktreeBranch,
+} from "@purecode/shared/git";
 import * as HostProcess from "@purecode/shared/HostProcess";
 import { windowsSystem32Path } from "@purecode/shared/windowsSystem";
 import * as KeyedLock from "@purecode/shared/KeyedLock";
