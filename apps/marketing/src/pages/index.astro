@@ -1,0 +1,80 @@
+---
+import "@fontsource-variable/inter";
+
+const repository = "https://github.com/KidiXDev/purecode";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="PureCode is a local-first desktop and web client for coding agents, focused on performance and privacy." />
+    <meta name="theme-color" content="#101418" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>PureCode</title>
+  </head>
+  <body>
+    <header class="page">
+      <a class="brand" href="/">
+        <img src="/icon-192x192.png" alt="" width="32" height="32" />
+        PureCode
+      </a>
+      <nav aria-label="Project links">
+        <a href={`${repository}/blob/main/docs/user/privacy.md`}>Privacy</a>
+        <a href={repository}>Source code</a>
+      </nav>
+    </header>
+    <main class="page">
+      <section class="intro">
+        <h1>Run coding agents on your machine.</h1>
+        <p>PureCode is a local-first desktop and web client focused on performance and privacy. Use your existing coding agent and keep project history and diagnostics on the computer running PureCode.</p>
+        <div class="actions">
+          <a class="primary" href={`${repository}/releases`}>View releases</a>
+          <a href={`${repository}#run-from-source`}>Run from source</a>
+        </div>
+      </section>
+      <section class="details" aria-label="How PureCode works">
+        <div>
+          <h2>Direct connections</h2>
+          <p>Work locally or pair with a machine over LAN, Tailscale, or SSH.</p>
+        </div>
+        <div>
+          <h2>Worktrees when you need them</h2>
+          <p>Start in your current checkout or create a worktree for isolated changes.</p>
+        </div>
+        <div>
+          <h2>Local diagnostics</h2>
+          <p>Inspect resource usage, errors, and tokens in the app. Product analytics are disabled.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) {
+    margin: 0;
+    background: #101418;
+    color: #e8edf2;
+    font: 16px/1.55 "Inter Variable", system-ui, sans-serif;
+  }
+  .page { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
+  header, nav, .brand, .actions { display: flex; align-items: center; gap: 1rem; }
+  header { justify-content: space-between; padding-block: 1.5rem; border-bottom: 1px solid #323b43; }
+  nav { gap: clamp(.6rem, 3vw, 1.5rem); }
+  a { color: inherit; text-underline-offset: .22em; }
+  a:hover { color: #a8e9d4; }
+  a:focus-visible { outline: 2px solid #a8e9d4; outline-offset: .25rem; border-radius: .2rem; }
+  .brand { gap: .6rem; font-weight: 700; text-decoration: none; }
+  .intro { padding-block: clamp(4rem, 11vw, 9rem) clamp(3rem, 7vw, 6rem); }
+  h1 { margin: 0; font-size: clamp(2.8rem, 8vw, 6rem); line-height: 1.04; letter-spacing: -.06em; max-width: 12ch; }
+  p { color: #b7c1ca; max-width: 58ch; }
+  .intro p { font-size: clamp(1rem, 2.5vw, 1.2rem); margin-block: 1.5rem 2rem; }
+  .actions { flex-wrap: wrap; }
+  .primary { padding: .65rem 1rem; background: #a8e9d4; color: #10241f; border-radius: .45rem; font-weight: 700; text-decoration: none; }
+  .primary:hover { background: #c9f6e8; color: #10241f; }
+  .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.5rem 2rem; border-top: 1px solid #323b43; padding-block: 2rem 4rem; }
+  h2 { margin: 0; font-size: 1rem; }
+  .details p { margin-block: .5rem 0; }
+</style>

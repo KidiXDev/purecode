@@ -1,16 +1,14 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type { IssueTrackerKind } from "@t3tools/contracts";
-import * as LinearDriver from "@t3tools/issue-tracker-linear/server/driver";
+import type { IssueTrackerKind } from "@purecode/contracts";
 import {
   isStandaloneIssueTracker,
   type IssueTrackerApi,
   type StandaloneIssueTrackerApi,
-} from "@t3tools/source-control-core/server/IssueTracker";
+} from "@purecode/source-control-core/server/IssueTracker";
 
 import * as BuiltInDrivers from "../sourceControl/builtInDrivers.ts";
-import * as IssueTrackerHostLive from "./IssueTrackerHostLive.ts";
 
 export class IssueTrackerRegistry extends Context.Service<
   IssueTrackerRegistry,
@@ -21,7 +19,7 @@ export class IssueTrackerRegistry extends Context.Service<
     /** The trackers a user connects with a credential of their own, in registration order. */
     readonly standalone: ReadonlyArray<StandaloneIssueTrackerApi>;
   }
->()("t3/issue/IssueTrackerRegistry") {}
+>()("purecode/issue/IssueTrackerRegistry") {}
 
 /** Exported for tests, which stand a registry up from trackers they supply themselves. */
 export function fromTrackers(
@@ -35,15 +33,11 @@ export function fromTrackers(
   };
 }
 
-/** Trackers that are not a git host's own. Each signs requests with a credential from Settings. */
-const STANDALONE_TRACKERS = [LinearDriver.make];
-
 const make = Effect.gen(function* () {
   const drivers = yield* BuiltInDrivers.SourceControlDrivers;
-  const standalone = yield* Effect.all(STANDALONE_TRACKERS);
-  return fromTrackers([...drivers.flatMap(({ instance }) => instance.issues ?? []), ...standalone]);
+  return fromTrackers(drivers.flatMap(({ instance }) => instance.issues ?? []));
 });
 
 export const layer = Layer.effect(IssueTrackerRegistry, make).pipe(
-  Layer.provide(Layer.merge(BuiltInDrivers.layer, IssueTrackerHostLive.layer)),
+  Layer.provide(BuiltInDrivers.layer),
 );

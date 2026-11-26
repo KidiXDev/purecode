@@ -19,9 +19,9 @@ import {
 import {
   mergeToolCallState,
   parseSessionUpdateEvent,
-} from "@t3tools/provider-acp/server/runtimeModel";
-import { acpToolCallDiffPatch } from "@t3tools/provider-acp/server/adapter";
-import { acpChangedPathsOfToolCall } from "@t3tools/provider-acp/server/clientPolicy";
+} from "@purecode/provider-acp/server/runtimeModel";
+import { acpToolCallDiffPatch } from "@purecode/provider-acp/server/adapter";
+import { acpChangedPathsOfToolCall } from "@purecode/provider-acp/server/clientPolicy";
 
 const isSessionNotification = Schema.is(AcpWireSchema.SessionNotification);
 
@@ -793,7 +793,7 @@ describe("Antigravity served reads", () => {
       },
     }).update;
 
-  it("credits a read T3 served before the agent announced it", () => {
+  it("credits a read PureCode served before the agent announced it", () => {
     const reads = makeAntigravityReadRepair();
     reads.attempted("/repo/a.ts", true);
     const announced = reads.repair({
@@ -859,7 +859,7 @@ describe("Antigravity served reads", () => {
     });
   });
 
-  it("drops agy's toolSummary from T3 MCP call arguments only", () => {
+  it("drops agy's toolSummary from PureCode MCP call arguments only", () => {
     const t3Call = normalizeAntigravityToolCall(
       parseToolUpdate(
         normalizeAntigravitySessionUpdate({
@@ -867,7 +867,7 @@ describe("Antigravity served reads", () => {
           update: {
             sessionUpdate: "tool_call",
             toolCallId: "call_t3_send",
-            title: "Run mcp_t3-code_send_to_user",
+            title: "Run mcp_purecode_send_to_user",
             kind: "other",
             status: "in_progress",
             rawInput: { message: "Hello", toolSummary: "Send greeting" },

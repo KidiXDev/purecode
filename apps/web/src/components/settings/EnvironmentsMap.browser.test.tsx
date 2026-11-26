@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@t3tools/contracts";
+import { EnvironmentId } from "@purecode/contracts";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
@@ -44,11 +44,7 @@ const hub: FleetEnvironmentInput = {
 const renderSettingsMap = () =>
   render(
     <AppRouteModal label="Settings">
-      <EnvironmentsMap
-        onAddEnvironment={() => {}}
-        renderSavedEnvironment={() => null}
-        renderConnectMachine={() => null}
-      />
+      <EnvironmentsMap onAddEnvironment={() => {}} renderSavedEnvironment={() => null} />
     </AppRouteModal>,
     { router: "/settings/connections" },
   );
@@ -135,7 +131,6 @@ describe("EnvironmentsMap", () => {
           onLinkBack={() => {}}
           onToggleStack={() => {}}
           renderSavedEnvironment={() => null}
-          renderConnectMachine={() => null}
           onAddEnvironment={() => {}}
         />
       </AppRouteModal>,

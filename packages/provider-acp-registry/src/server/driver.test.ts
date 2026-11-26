@@ -5,12 +5,12 @@ import {
   DEFAULT_SERVER_SETTINGS,
   ProviderInstanceId,
   type ServerProvider,
-} from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
-import { toCustomModelSetting } from "@t3tools/shared/model";
+} from "@purecode/contracts";
+import * as IdAllocator from "@purecode/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@purecode/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@purecode/provider-core/server/ProviderEventLoggers";
+import * as TestProviderHost from "@purecode/provider-testing/TestProviderHost";
+import { toCustomModelSetting } from "@purecode/shared/model";
 import { AcpRegistrySettings } from "../settings.ts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";

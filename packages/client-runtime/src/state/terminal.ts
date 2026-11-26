@@ -9,7 +9,7 @@ import {
   type TerminalWriteInput,
   type ThreadId,
   WS_METHODS,
-} from "@t3tools/contracts";
+} from "@purecode/contracts";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
@@ -33,7 +33,7 @@ import {
 } from "./terminalSession.ts";
 import { terminalOutputText } from "./terminalOutput.ts";
 
-interface TerminalMetadataFeed {
+export interface TerminalMetadataFeed {
   readonly terminals: ReadonlyArray<TerminalSummary>;
   readonly snapshotId: string | symbol;
 }

@@ -1,13 +1,11 @@
 import {
   SecretReference,
   type EnvironmentId,
-  type SecretProviderConfig,
   type SecretProviderId,
   type SecretProviderKind,
-} from "@t3tools/contracts";
-import { builtInSecretProviderDefinitions } from "@t3tools/secret-provider-definitions/registry";
-import { invalidSecretReferenceText } from "@t3tools/client-runtime/secret-request";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+} from "@purecode/contracts";
+import { builtInSecretProviderDefinitions } from "@purecode/secret-provider-definitions/registry";
+import { invalidSecretReferenceText } from "@purecode/client-runtime/secret-request";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -15,7 +13,6 @@ import { useGT, useMessages } from "gt-react";
 import { AlertTriangleIcon, CheckIcon, KeyRoundIcon, RefreshCwIcon, TypeIcon } from "lucide-react";
 import { useState, type ComponentProps, type ComponentType, type ReactNode } from "react";
 
-import { useEnvironmentSettings } from "../../hooks/useSettings";
 import { OnePasswordIcon } from "../Icons";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -24,7 +21,6 @@ import { DraftInput } from "../ui/draft-input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { Spinner } from "../ui/spinner";
 import { SecretInput } from "./SecretInput";
-import { classifySecretProvider } from "./SecretProviderDialog.logic";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 export interface SecretSource {
@@ -33,22 +29,9 @@ export interface SecretSource {
   readonly label: string;
 }
 
-const NO_SECRET_SOURCES: ReadonlyArray<SecretSource> = [];
+export const NO_SECRET_SOURCES: ReadonlyArray<SecretSource> = [];
 const STORED_VALUE = "__stored__";
 const decodeSecretReference = Schema.decodeUnknownOption(SecretReference);
-
-/** Secret providers a setting can point at; empty when the environment cannot read references. */
-export function useSecretSources(environmentId: EnvironmentId): ReadonlyArray<SecretSource> {
-  const providers = useEnvironmentSettings(environmentId, (settings) => settings.secretProviders);
-  const supported = useAtomValue(
-    serverEnvironment.configValueAtom(environmentId),
-    (config) => hasFeatureFlag(config, "secretProviders") && config?.secretReferences === true,
-  );
-  if (!supported) return NO_SECRET_SOURCES;
-  return (Object.entries(providers) as Array<[SecretProviderId, SecretProviderConfig]>)
-    .filter(([, config]) => classifySecretProvider(config).kind !== "unsupported")
-    .map(([id, config]) => ({ id, kind: config.kind, label: config.label }));
-}
 
 function SourceIcon(props: { readonly icon: ComponentType<{ readonly className?: string }> }) {
   return <props.icon className="size-3.5 shrink-0" />;

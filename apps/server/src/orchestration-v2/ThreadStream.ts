@@ -1,10 +1,10 @@
 import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadStreamItem,
-} from "@t3tools/contracts";
+} from "@purecode/contracts";
 
-import { omitLocalVisibleTurnItems } from "@t3tools/shared/orchestrationV2BoundedSnapshot";
-import { dedupeSnapshotBodies } from "@t3tools/shared/orchestrationV2DedupedBodies";
+import { omitLocalVisibleTurnItems } from "@purecode/shared/orchestrationV2BoundedSnapshot";
+import { dedupeSnapshotBodies } from "@purecode/shared/orchestrationV2DedupedBodies";
 
 import {
   buildBoundedThreadProjection,

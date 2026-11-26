@@ -14,15 +14,15 @@ import {
   type UsageLimitSourceId,
   isSecretReference,
   secretSettingsFields,
-} from "@t3tools/contracts";
+} from "@purecode/contracts";
 import * as Predicate from "effect/Predicate";
-import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
-import { cursorClient } from "@t3tools/provider-cursor/client";
-import { grokClient } from "@t3tools/provider-grok/client";
-import { kiroClient } from "@t3tools/provider-kiro/client";
-import { museClient } from "@t3tools/provider-muse/client";
-import { openCodeClient } from "@t3tools/provider-opencode/client";
-import { piClient } from "@t3tools/provider-pi/client";
+import { acpRegistryClient } from "@purecode/provider-acp-registry/client";
+import { cursorClient } from "@purecode/provider-cursor/client";
+import { grokClient } from "@purecode/provider-grok/client";
+import { kiroClient } from "@purecode/provider-kiro/client";
+import { museClient } from "@purecode/provider-muse/client";
+import { openCodeClient } from "@purecode/provider-opencode/client";
+import { piClient } from "@purecode/provider-pi/client";
 import {
   readSecretFieldValues,
   SOURCE_CONTROL_HOST_SECRET_FIELDS,

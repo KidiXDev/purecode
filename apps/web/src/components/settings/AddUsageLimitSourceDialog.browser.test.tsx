@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@t3tools/contracts";
+import { EnvironmentId } from "@purecode/contracts";
 import { page, userEvent } from "vite-plus/test/browser";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -12,7 +12,7 @@ vi.mock(import("../../hooks/useSettings"), async (original) => ({
 }));
 vi.mock(import("./SecretSourceInput"), async (original) => ({
   ...(await original()),
-  useSecretSources: () => [],
+  NO_SECRET_SOURCES: [],
 }));
 
 import { AddUsageLimitSourceDialog } from "./AddUsageLimitSourceDialog";

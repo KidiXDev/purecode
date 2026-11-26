@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@purecode/client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import { useId, useState, type ReactNode } from "react";
@@ -7,7 +7,7 @@ import {
   type EnvironmentId,
   type SettingsSecretValue,
   type SimlockDeviceHostConfig,
-} from "@t3tools/contracts";
+} from "@purecode/contracts";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -29,7 +29,7 @@ import {
 } from "../ui/dialog";
 import { Input } from "../ui/input";
 import { Spinner } from "../ui/spinner";
-import { SecretSourceInput, useSecretSources } from "./SecretSourceInput";
+import { SecretSourceInput, NO_SECRET_SOURCES } from "./SecretSourceInput";
 import {
   planSimlockDeviceHostSave,
   simlockDeviceHostProblem,
@@ -283,7 +283,7 @@ function SimlockTokenField(props: {
 }) {
   const gt = useGT();
   const id = useId();
-  const sources = useSecretSources(props.environmentId);
+  const sources = NO_SECRET_SOURCES;
   const [inputKey, setInputKey] = useState(0);
   // Emptying the field or leaving a reference returns to a saved literal, never to a saved reference.
   const savedLiteral = typeof props.saved === "string" && props.saved !== "";

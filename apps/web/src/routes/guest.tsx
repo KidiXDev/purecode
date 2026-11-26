@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-import { GuestPage } from "../components/guest/GuestPage";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/guest")({
-  component: GuestPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/", replace: true });
+  },
 });

@@ -4,17 +4,17 @@ import {
   CodexSettings,
   isProviderDriverKind,
   ProviderDriverKind,
-} from "@t3tools/contracts";
-import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
-import { makeProviderClientRegistry, type ProviderIcon } from "@t3tools/provider-core/client";
-import { modelShortName } from "@t3tools/provider-core/modelShortName";
-import { cursorClient } from "@t3tools/provider-cursor/client";
-import { fxClient } from "@t3tools/provider-fx/client";
-import { grokClient } from "@t3tools/provider-grok/client";
-import { kiroClient } from "@t3tools/provider-kiro/client";
-import { museClient } from "@t3tools/provider-muse/client";
-import { openCodeClient } from "@t3tools/provider-opencode/client";
-import { piClient } from "@t3tools/provider-pi/client";
+} from "@purecode/contracts";
+import { acpRegistryClient } from "@purecode/provider-acp-registry/client";
+import { makeProviderClientRegistry, type ProviderIcon } from "@purecode/provider-core/client";
+import { modelShortName } from "@purecode/provider-core/modelShortName";
+import { cursorClient } from "@purecode/provider-cursor/client";
+import { fxClient } from "@purecode/provider-fx/client";
+import { grokClient } from "@purecode/provider-grok/client";
+import { kiroClient } from "@purecode/provider-kiro/client";
+import { museClient } from "@purecode/provider-muse/client";
+import { openCodeClient } from "@purecode/provider-opencode/client";
+import { piClient } from "@purecode/provider-pi/client";
 
 // OpenRouter's Ink and Cloud glyphs from https://openrouter.ai/brand.
 export const openRouterIcon: ProviderIcon = {

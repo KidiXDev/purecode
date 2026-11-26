@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { OtlpEndpointCheckResult, OtlpSignal, ServerObservability } from "@t3tools/contracts";
+import type { OtlpEndpointCheckResult, OtlpSignal, ServerObservability } from "@purecode/contracts";
 import { useEffect, useEffectEvent, useState } from "react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -16,20 +16,6 @@ import { SettingsSection } from "./settingsLayout";
 import { SettingsScopeNotice } from "./SettingsScopeNotice";
 
 const SIGNALS = [
-  {
-    key: "otlpTracesUrl",
-    sourceKey: "otlpTracesSource",
-    variableKey: "otlpTracesVariable",
-    label: msg("Traces endpoint"),
-    signal: "traces",
-  },
-  {
-    key: "otlpMetricsUrl",
-    sourceKey: "otlpMetricsSource",
-    variableKey: "otlpMetricsVariable",
-    label: msg("Metrics endpoint"),
-    signal: "metrics",
-  },
   {
     key: "otlpLogsUrl",
     sourceKey: "otlpLogsSource",
@@ -102,7 +88,7 @@ export function TelemetryExportSettings() {
   const { environment, scope } = useSettingsScope();
   if (scope.kind !== "environment" || !environment) {
     return (
-      <SettingsSection title={gt("OpenTelemetry export")} id="telemetry-export">
+      <SettingsSection title={gt("Log export")} id="telemetry-export">
         <SettingsScopeNotice target="environment">
           {gt("Choose one environment to configure its telemetry exports.")}
         </SettingsScopeNotice>
@@ -167,14 +153,14 @@ function TelemetryExportForm() {
       if (check?.result === null) void sendCheck(key, signal, check);
     }
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- sends pending endpoint check requests once the environment can run them
+  // oxlint-disable-next-line purecode/no-unreasoned-state-sync -- sends pending endpoint check requests once the environment can run them
   useEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect -- State changes only after the response arrives.
     if (canCheck) sendPendingChecks();
   }, [canCheck]);
 
   return (
-    <SettingsSection title={gt("OpenTelemetry export")} id="telemetry-export">
+    <SettingsSection title={gt("Log export")} id="telemetry-export">
       <form
         className="grid gap-4 px-4 py-4 sm:px-5"
         onSubmit={async (event) => {
@@ -250,7 +236,10 @@ function TelemetryExportForm() {
                     const value = event.target.value;
                     // Clear restored drafts so later saves cannot overwrite another client's changes.
                     setDraft((previous) => {
-                      const next = { ...previous, [key]: value };
+                      const next: Partial<Record<SignalKey, string>> = {
+                        ...previous,
+                        [key]: value,
+                      };
                       if (value.trim() === saved[key]) delete next[key];
                       return next;
                     });

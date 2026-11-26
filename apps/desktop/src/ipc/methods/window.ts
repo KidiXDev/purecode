@@ -15,11 +15,11 @@ import {
   SystemSettingsPaneSchema,
   type DesktopEnvironmentBootstrap,
   type PickedThemeFile,
-} from "@t3tools/contracts";
-import { PROJECT_FAVICON_EXTENSIONS } from "@t3tools/shared/projectFavicon";
-import { resolveEditorCommand } from "@t3tools/shared/editor";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { isRelayTracingEnabled } from "@t3tools/shared/otelEnvironment";
+} from "@purecode/contracts";
+import { PROJECT_FAVICON_EXTENSIONS } from "@purecode/shared/projectFavicon";
+import { resolveEditorCommand } from "@purecode/shared/editor";
+import * as HostProcess from "@purecode/shared/HostProcess";
+import { isRelayTracingEnabled } from "@purecode/shared/otelEnvironment";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";

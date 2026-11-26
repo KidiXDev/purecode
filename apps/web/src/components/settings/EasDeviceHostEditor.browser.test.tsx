@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@t3tools/contracts";
+import { EnvironmentId } from "@purecode/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -15,7 +15,7 @@ vi.mock(import("../../state/device"), async () => {
   };
 });
 vi.mock(import("./SecretSourceInput"), () => ({
-  useSecretSources: () => [],
+  NO_SECRET_SOURCES: [],
   SecretSourceInput: (() => <input />) as never,
 }));
 

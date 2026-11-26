@@ -1,0 +1,4 @@
+interface:
+  display_name: "PureCode App Testing"
+  short_description: "Test web and desktop in PureCode's Browser panel"
+  default_prompt: "Use $test-purecode-app to verify the affected web or desktop flow through PureCode's Browser panel."

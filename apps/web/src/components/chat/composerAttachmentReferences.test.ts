@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import { scopeThreadRef } from "@purecode/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@purecode/contracts";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {
