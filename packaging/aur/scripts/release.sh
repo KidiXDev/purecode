@@ -13,7 +13,7 @@ elif [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-nightly\.[0-9]{8}\.[0-9]+$ ]]; then
   pkgname='purecode-nightly-bin'
   asset_prefix='PureCode-Nightly'
 else
-  echo "Release $tag does not publish an AUR package."
+  echo "Release $tag does not have an AUR package recipe."
   exit 0
 fi
 
@@ -79,34 +79,3 @@ run_as_builder namcap PKGBUILD
 run_as_builder makepkg --printsrcinfo > .SRCINFO
 run_as_builder makepkg --syncdeps --cleanbuild --clean --noconfirm
 run_as_builder namcap "$(run_as_builder makepkg --packagelist)"
-
-if [[ -z "${AUR_SSH_PRIVATE_KEY:-}" ]]; then
-  echo 'AUR_SSH_PRIVATE_KEY is not set; build complete, skipping publish.'
-  exit 0
-fi
-
-key_file="$work_dir/id_ed25519"
-known_hosts_file="$work_dir/known_hosts"
-aur_dir="$work_dir/$pkgname"
-printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > "$key_file"
-chmod 600 "$key_file"
-printf '%s\n' \
-  'aur.archlinux.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuBKrPzbawxA/k2g6NcyV5jmqwJ2s+zpgZGZ7tpLIcN' \
-  > "$known_hosts_file"
-export GIT_SSH_COMMAND="ssh -i $key_file -o IdentitiesOnly=yes -o UserKnownHostsFile=$known_hosts_file -o StrictHostKeyChecking=yes"
-
-git clone "ssh://aur@aur.archlinux.org/$pkgname.git" "$aur_dir"
-cp PKGBUILD .SRCINFO "$aur_dir/"
-cd "$aur_dir"
-git rm --ignore-unmatch LICENSE .upstream-commit purecode-icon.png
-git config user.name 'purecode-ci'
-git config user.email 'purecode-ci@users.noreply.github.com'
-git add -A
-
-if git diff --cached --quiet; then
-  echo 'AUR package is already up to date.'
-  exit 0
-fi
-
-git commit -m "$pkgname: update to $pkgver-$pkgrel"
-git push origin HEAD:master

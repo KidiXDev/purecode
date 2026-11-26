@@ -88,7 +88,6 @@ describe.skipIf(HostProcess.Platform.defaultValue() !== "linux")("AUR release", 
         PATH: `${tools}:${inherited.PATH}`,
         RELEASE_TAG: `v${version}`,
         AUR_FIXTURE_RELEASE: fixture,
-        AUR_SSH_PRIVATE_KEY: "",
       };
       const result = yield* run("bash", [path.join(aur, "scripts/release.sh")], root, env);
       if (failure) {

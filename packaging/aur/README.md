@@ -1,15 +1,13 @@
 # AUR packaging
 
-This directory maintains the [`purecode-bin`](https://aur.archlinux.org/packages/purecode-bin) and
-[`purecode-nightly-bin`](https://aur.archlinux.org/packages/purecode-nightly-bin) packages. Both
+This directory contains local recipes for `purecode-bin` and `purecode-nightly-bin`. Both
 repackage the official x86_64 and ARM64 AppImages from GitHub Releases.
 
-## Publishing
+## Local validation
 
 Run `packaging/aur/scripts/release.sh` on Arch Linux with `RELEASE_TAG` set to the GitHub release
 tag. The script selects the stable or nightly package, updates both architectures' asset names
-and checksums, builds for the host architecture, and regenerates `.SRCINFO`. Set
-`AUR_SSH_PRIVATE_KEY` to publish the result.
+and checksums, builds for the host architecture, and regenerates `.SRCINFO`.
 
 To validate a release on Arch Linux:
 
