@@ -16,6 +16,7 @@ import { T, useGT, useMessages } from "gt-react";
 import {
   memo,
   use,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -475,14 +476,15 @@ export function ThinkingTimelineRow({ row }: { row: Extract<TimelineRow, { kind:
   if (isPreparingWorktree || isCompacting) return <WorkLogRow label="" />;
   // A failed group keeps this disclosure while an approval waits, but nothing is thinking then.
   const live = ctx.pendingApprovals.size === 0;
+  const genericLabel =
+    (providerStartingLabel === null ? null : m(providerStartingLabel)) ??
+    row.label ??
+    liveAnswerPreview ??
+    gt("Thinking");
   const activity = (
     <LiveActivityRow
-      label={
-        (providerStartingLabel === null ? null : m(providerStartingLabel)) ??
-        row.label ??
-        liveAnswerPreview ??
-        gt("Thinking")
-      }
+      label={genericLabel}
+      labelKey={typeof genericLabel === "string" ? genericLabel : "generic"}
       iconName="brain"
       iconNode={
         providerStarting === null ? undefined : (
@@ -513,6 +515,7 @@ export function ThinkingTimelineRow({ row }: { row: Extract<TimelineRow, { kind:
 
 function LiveActivityRow({
   label,
+  labelKey,
   iconName,
   iconNode,
   toolIcon,
@@ -521,6 +524,8 @@ function LiveActivityRow({
   shimmer = false,
 }: {
   label: ReactNode;
+  /** The label slides in again whenever this changes. */
+  labelKey: string;
   iconName?: WorkEntryIconName;
   /** Replaces the named icon. */
   iconNode?: ReactNode;
@@ -538,6 +543,7 @@ function LiveActivityRow({
     >
       <LiveActivityContent
         label={label}
+        labelKey={labelKey}
         iconName={iconName}
         iconNode={iconNode}
         toolIcon={toolIcon}
@@ -549,6 +555,7 @@ function LiveActivityRow({
         <ActivityShimmerOverlay>
           <LiveActivityContent
             label={label}
+            labelKey={labelKey}
             iconName={iconName}
             iconNode={iconNode}
             toolIcon={toolIcon}
@@ -562,6 +569,7 @@ function LiveActivityRow({
 
 function LiveActivityContent({
   label,
+  labelKey,
   iconName,
   iconNode,
   toolIcon,
@@ -571,6 +579,7 @@ function LiveActivityContent({
   highlighted = false,
 }: {
   label: ReactNode;
+  labelKey: string;
   iconName: WorkEntryIconName | undefined;
   iconNode?: ReactNode;
   toolIcon?: ToolActivityIcon | undefined;
@@ -613,14 +622,16 @@ function LiveActivityContent({
         ) : null
       }
       label={
-        <span
-          className={cn(
-            "block truncate",
-            highlighted && "text-foreground",
-            active && "live-tool-shine",
-          )}
-        >
-          {label}
+        <span key={labelKey} className="live-label-slide block min-w-0">
+          <span
+            className={cn(
+              "block truncate",
+              highlighted && "text-foreground",
+              active && "live-tool-shine",
+            )}
+          >
+            {label}
+          </span>
         </span>
       }
       trailing={
@@ -632,6 +643,27 @@ function LiveActivityContent({
   );
 }
 
+const LIVE_LABEL_MIN_MS = 450;
+
+/** Holds each value on screen for at least `minMs`, so a burst of fast tool calls still reads. */
+function useDwellValue<T>(value: T, minMs: number): T {
+  const [shown, setShown] = useState(value);
+  const shownAt = useRef(0);
+  // oxlint-disable-next-line purecode/no-unreasoned-state-sync -- a timer defers the swap until the minimum dwell has passed
+  useEffect(() => {
+    if (value === shown) {
+      shownAt.current = Date.now();
+      return;
+    }
+    const timer = setTimeout(
+      () => setShown(value),
+      Math.max(0, shownAt.current + minMs - Date.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [value, shown, minMs]);
+  return shown;
+}
+
 export function LiveWorkEntryTimelineRow({
   row,
 }: {
@@ -641,8 +673,9 @@ export function LiveWorkEntryTimelineRow({
   const gt = useGT();
   const m = useMessages();
   const threadTarget = useThreadReadTarget(row.entry, ctx.activeThreadEnvironmentId);
-  const label = liveWorkEntryLabel(row.entry, ctx.workspaceRoot, row.active, m);
-  const threadLabel = threadReadLabel(label, row.entry, threadTarget, m);
+  const latestLabel = liveWorkEntryLabel(row.entry, ctx.workspaceRoot, row.active, m);
+  const label = useDwellValue(latestLabel, LIVE_LABEL_MIN_MS);
+  const threadLabel = threadReadLabel(latestLabel, row.entry, threadTarget, m);
 
   const item = row.entry.projectedItem?.item;
   const pendingApproval =
@@ -700,6 +733,15 @@ export function LiveWorkEntryTimelineRow({
         />
       ) : null}
       <LiveActivityRow
+        labelKey={
+          thoughtIsStatus
+            ? row.active
+              ? "thinking"
+              : "thought"
+            : row.entry.itemType === "reasoning"
+              ? `reasoning:${row.entry.id}:${row.active}`
+              : label
+        }
         label={
           thoughtIsStatus ? (
             row.active ? (
