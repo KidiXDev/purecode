@@ -94,8 +94,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(purecode
   --appearance-contrast-boost: 0%;
   --appearance-contrast-border-boost: 0%;
   --appearance-contrast-target: black;
-  --app-scrollbar-thumb: rgb(217 217 217);
-  --app-scrollbar-thumb-hover: rgb(191 191 191);
+  --app-scrollbar-thumb: #d2d0e4;
+  --app-scrollbar-thumb-hover: #b5b2d1;
   /*
    * Compact UI geometry. Keep these values semantic so sidebar, palette,
    * tooltip, and toolbar controls cannot quietly drift apart.
@@ -145,9 +145,9 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(purecode
 
   @variant dark {
     --appearance-contrast-target: white;
-    /* Keeps the idle thumb above 3:1 (WCAG 1.4.11) on #000; 35% renders as gray 89, just under. */
-    --app-scrollbar-thumb: rgb(255 255 255 / 36%);
-    --app-scrollbar-thumb-hover: rgb(255 255 255 / 45%);
+    /* Keeps the idle thumb above 3:1 (WCAG 1.4.11) on the ink-navy canvas. */
+    --app-scrollbar-thumb: rgb(200 204 255 / 38%);
+    --app-scrollbar-thumb-hover: rgb(200 204 255 / 48%);
     --glass-blur: 16px;
     --glass-saturation: 1.08;
   }
@@ -693,6 +693,9 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(purecode
 }
 
 @layer base {
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 28%, transparent);
+  }
   ::highlight(purecode-assistant-citation) {
     background-color: color-mix(
       in oklab,
@@ -704,14 +707,14 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(purecode
     background-color: color-mix(in oklab, var(--primary) 45%, transparent);
   }
   :root {
-    /* Keep the original PureCode artwork palettes as the defaults. Built-in
+    /* The default artwork runs cyan into violet, matching the standard primary. Built-in
        themes override them with their own pigments in the components layer. */
-    --stage-art-top: oklch(0.782169 0.123386 240.226);
-    --stage-art-mid: oklch(0.616111 0.195824 259.735);
-    --stage-art-bottom: oklch(0.441553 0.232394 265.474);
+    --stage-art-top: oklch(0.8 0.11 215);
+    --stage-art-mid: oklch(0.62 0.19 283);
+    --stage-art-bottom: oklch(0.45 0.22 290);
     --stage-art-highlight: oklch(0.951597 0.037289 215.482);
-    --stage-art-secondary: oklch(0.794668 0.12136 235.46);
-    --stage-art-tertiary: oklch(0.678991 0.170261 275.365);
+    --stage-art-secondary: oklch(0.79 0.12 225);
+    --stage-art-tertiary: oklch(0.68 0.17 300);
     --stage-art-line: oklch(0.959666 0.029238 218.179);
     --stage-art-celeste-highlight: oklch(0.968763 0.045822 196.42);
     --stage-art-celeste-secondary: oklch(0.827395 0.126071 211.26);
@@ -732,9 +735,9 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(purecode
     --stage-night-sparkle: oklch(0.880867 0.057747 269.011);
 
     @variant dark {
-      --stage-art-top: oklch(0.581473 0.149124 256.9);
-      --stage-art-mid: oklch(0.456509 0.159377 261.945);
-      --stage-art-bottom: oklch(0.291327 0.136578 267.649);
+      --stage-art-top: oklch(0.6 0.14 235);
+      --stage-art-mid: oklch(0.47 0.18 284);
+      --stage-art-bottom: oklch(0.3 0.15 290);
     }
   }
 
@@ -1132,10 +1135,21 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(purecode
 /* Grain texture for chrome surfaces that float above the body (see the
    --surface-grain note). Layered over the element's background-color, so it
    composes with bg-* utilities. */
+/* Environment identity: a machine icon tinted with the hue its id hashes to. */
+@utility env-tint {
+  color: oklch(0.56 0.15 var(--env-hue));
+
+  @variant dark {
+    color: oklch(0.78 0.12 var(--env-hue));
+  }
+}
+
 @utility surface-grain {
-  background-image: var(--surface-grain);
-  background-repeat: repeat;
-  background-size: var(--surface-grain-size);
+  background-image: var(--surface-grain), var(--surface-aura);
+  background-repeat: repeat, no-repeat;
+  background-size:
+    var(--surface-grain-size),
+    100% 100%;
 }
 
 /* Suppress all transitions during theme changes */
@@ -1149,8 +1163,8 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(purecode
 
 :root {
   color-scheme: light;
-  --radius: 0.5rem;
-  --background: var(--color-zinc-25);
+  --radius: 0.75rem;
+  --background: #f6f6fb;
   --app-chrome-background: var(--background);
   --toolbar-background: var(--app-chrome-background);
   --toolbar-foreground: var(--foreground);
@@ -1159,35 +1173,35 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(purecode
   --toolbar-control-foreground: var(--foreground);
   --toolbar-control-hover: var(--accent);
   --surface-raised: color-mix(in srgb, var(--card) 20%, transparent);
-  --foreground: var(--color-zinc-900);
+  --foreground: #1c1b29;
   --card: var(--color-white);
-  --card-foreground: var(--color-zinc-900);
+  --card-foreground: #1c1b29;
   --popover: var(--color-white);
-  --popover-foreground: var(--color-zinc-900);
-  --primary: oklch(0.488 0.217 264);
+  --popover-foreground: #1c1b29;
+  --primary: oklch(0.5 0.2 285);
   --primary-foreground: var(--color-white);
-  --secondary: var(--color-zinc-50);
-  --secondary-foreground: var(--color-zinc-800);
-  --muted: var(--color-zinc-50);
-  --muted-foreground: var(--color-zinc-500);
+  --secondary: #f1f0f8;
+  --secondary-foreground: #2a283b;
+  --muted: #f1f0f8;
+  --muted-foreground: #626078;
   --placeholder: var(--muted-foreground);
   --secondary-label: var(--muted-foreground);
   --icon-muted: var(--muted-foreground);
   /* One step past the accent, so a user turn stands off the near-white canvas. */
-  --message-surface: color-mix(in srgb, var(--color-zinc-200) 55%, var(--color-zinc-100));
+  --message-surface: #eae8f6;
   --message-foreground: var(--foreground);
   --message-action: var(--primary);
   --message-action-foreground: var(--primary-foreground);
   --message-action-hover: color-mix(in srgb, var(--primary) 90%, var(--background));
-  --accent: var(--color-zinc-100);
-  --accent-foreground: var(--color-zinc-900);
+  --accent: #eeedf8;
+  --accent-foreground: #1c1b29;
   --error: var(--color-red-500);
   --error-foreground: var(--color-red-700);
   --tool-error-icon: var(--error);
   --error-surface: color-mix(in srgb, var(--error) 8%, transparent);
   --destructive: var(--error);
-  --border: var(--color-zinc-200);
-  --input: var(--color-zinc-300);
+  --border: #e3e1ef;
+  --input: #d2d0e4;
   --ring: var(--primary);
   --destructive-foreground: var(--error-foreground);
   --info: var(--color-blue-500);
@@ -1205,11 +1219,11 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(purecode
   --update-foreground: var(--primary);
   /* Keep every sidebar primitive on the same light surface hierarchy, including
      portaled mobile sheets and settings navigation outside the app sidebar. */
-  --sidebar: var(--color-zinc-50);
+  --sidebar: #f0eff9;
   --sidebar-foreground: var(--foreground);
   --sidebar-muted-foreground: var(--muted-foreground);
-  --sidebar-control-surface: var(--color-zinc-100);
-  --sidebar-row-hover: var(--color-zinc-25);
+  --sidebar-control-surface: #e8e6f5;
+  --sidebar-row-hover: #e8e6f5;
   --sidebar-row-active: var(--color-white);
   --sidebar-row-selected: var(--color-white);
   --sidebar-border: var(--border);
@@ -1218,36 +1232,34 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(purecode
   --code-foreground: var(--foreground);
   --terminal-background: var(--background);
   --terminal-foreground: var(--foreground);
-  --terminal-cursor: rgb(38 56 78);
-  --terminal-selection-background: rgb(37 63 99 / 20%);
+  --terminal-cursor: oklch(0.5 0.2 285);
+  --terminal-selection-background: oklch(0.5 0.2 285 / 18%);
 
   @variant dark {
     color-scheme: dark;
-    /* The canvas is true black, matching the sidebar. Raised surfaces keep the tone they had
-       over neutral-950, so cards, popovers, and the composer still lift. Borders and hover
-       states provide separation without milky gray fills. */
-    --background: #000;
-    --surface-raised: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
-    --foreground: var(--color-neutral-100);
-    --card: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
-    --card-foreground: var(--color-neutral-100);
-    --popover: color-mix(in srgb, var(--color-neutral-950) 97%, var(--color-white));
-    --popover-foreground: var(--color-neutral-100);
-    --primary: oklch(0.571 0.21 264);
-    --secondary: --alpha(var(--color-white) / 3%);
-    --secondary-foreground: var(--color-neutral-100);
-    --muted: --alpha(var(--color-white) / 3%);
-    --muted-foreground: var(--color-neutral-400);
-    --accent: --alpha(var(--color-white) / 4%);
-    --accent-foreground: var(--color-neutral-100);
+    /* Ink-navy canvas; raised surfaces step up in the same hue so frosted panels read as glass. */
+    --background: #0b0d14;
+    --surface-raised: #141725;
+    --foreground: #eceef8;
+    --card: #11131e;
+    --card-foreground: #eceef8;
+    --popover: #141725;
+    --popover-foreground: #eceef8;
+    --primary: oklch(0.58 0.2 285);
+    --secondary: rgb(176 184 255 / 4%);
+    --secondary-foreground: #eceef8;
+    --muted: rgb(176 184 255 / 4%);
+    --muted-foreground: #9599b2;
+    --accent: rgb(176 184 255 / 6%);
+    --accent-foreground: #eceef8;
     /* A user turn sits above the composer tone, level with the selected sidebar row. */
-    --message-surface: color-mix(in srgb, var(--color-neutral-950) 92%, var(--color-white));
+    --message-surface: #1a1d2d;
     --error: color-mix(in srgb, var(--color-red-500) 90%, var(--color-white));
     --error-foreground: var(--color-red-400);
     --tool-error-icon: #fca5a5;
     --error-surface: color-mix(in srgb, var(--error) 16%, transparent);
-    --border: --alpha(var(--color-white) / 8%);
-    --input: --alpha(var(--color-white) / 11%);
+    --border: rgb(176 184 255 / 9%);
+    --input: rgb(176 184 255 / 13%);
     --info-foreground: var(--color-blue-400);
     --guest-foreground: var(--color-fuchsia-300);
     --success-foreground: var(--color-emerald-400);
@@ -1260,57 +1272,56 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(purecode
     --sidebar-row-active: var(--accent);
     --sidebar-row-selected: var(--muted);
     --sidebar-stage-fade: var(--card);
-    --terminal-cursor: rgb(180 203 255);
-    --terminal-selection-background: rgb(180 203 255 / 25%);
+    --terminal-cursor: oklch(0.78 0.12 285);
+    --terminal-selection-background: oklch(0.7 0.15 285 / 25%);
   }
 }
 
-/* Keep both sidebar implementations (default and legacy) on the same quiet
-   zinc hierarchy: zinc-50 navigation, zinc-25 hover, and white selected/raised
-   surfaces. */
+/* Keep both sidebar implementations (default and legacy) on the same hierarchy:
+   lavender navigation, a tinted hover, and white selected/raised surfaces. */
 [data-app-sidebar] {
-  --background: var(--color-zinc-25);
-  --foreground: var(--color-zinc-900);
+  --background: #f6f6fb;
+  --foreground: #1c1b29;
   --card: var(--color-white);
-  --card-foreground: var(--color-zinc-900);
-  --accent: var(--color-zinc-100);
-  --accent-foreground: var(--color-zinc-900);
-  --muted: var(--color-zinc-50);
-  --muted-foreground: var(--color-zinc-500);
-  --border: var(--color-zinc-200);
-  --input: var(--color-zinc-300);
-  --sidebar: var(--color-zinc-50);
-  --sidebar-foreground: var(--color-zinc-900);
-  --sidebar-muted-foreground: var(--color-zinc-500);
-  --sidebar-control-surface: var(--color-zinc-100);
-  --sidebar-row-hover: var(--color-zinc-25);
+  --card-foreground: #1c1b29;
+  --accent: #e8e6f5;
+  --accent-foreground: #1c1b29;
+  --muted: #f0eff9;
+  --muted-foreground: #626078;
+  --border: #e3e1ef;
+  --input: #d2d0e4;
+  --sidebar: #f0eff9;
+  --sidebar-foreground: #1c1b29;
+  --sidebar-muted-foreground: #626078;
+  --sidebar-control-surface: #e8e6f5;
+  --sidebar-row-hover: #e8e6f5;
   --sidebar-row-active: var(--color-white);
   --sidebar-row-selected: var(--color-white);
-  --sidebar-border: var(--color-zinc-200);
+  --sidebar-border: #e3e1ef;
   --sidebar-stage-fade: var(--sidebar);
 
   @variant dark {
-    --background: #000;
-    --foreground: #f1f3f7;
-    --card: #000;
+    --background: #0b0d14;
+    --foreground: #eef0fa;
+    --card: #0d0f18;
     --card-foreground: var(--foreground);
-    --accent: #191a1d;
-    --accent-foreground: #f7f9ff;
-    --muted: #0a0a0a;
-    --muted-foreground: #a3a3a3;
-    --border: rgb(255 255 255 / 8%);
-    --input: rgb(255 255 255 / 18%);
+    --accent: #1a1d2d;
+    --accent-foreground: #f4f5fd;
+    --muted: #11131e;
+    --muted-foreground: #9da1ba;
+    --border: rgb(176 184 255 / 9%);
+    --input: rgb(176 184 255 / 18%);
     --sidebar: var(--card);
     --sidebar-foreground: var(--foreground);
     --sidebar-muted-foreground: var(--muted-foreground);
     --sidebar-control-surface: var(--muted);
-    --sidebar-row-hover: color-mix(in srgb, var(--contrast-foreground) 8%, transparent);
-    --sidebar-row-active: color-mix(in srgb, var(--contrast-foreground) 11%, transparent);
-    --sidebar-row-selected: color-mix(in srgb, var(--contrast-foreground) 7%, transparent);
+    --sidebar-row-hover: color-mix(in oklab, var(--primary) 12%, transparent);
+    --sidebar-row-active: color-mix(in oklab, var(--primary) 20%, transparent);
+    --sidebar-row-selected: color-mix(in oklab, var(--primary) 16%, transparent);
     --sidebar-border: var(--border);
     --sidebar-stage-fade: var(--card);
     /* Row metadata sits a step below read titles (75% white). */
-    --secondary-label: #8f8f8f;
+    --secondary-label: #8d91aa;
   }
 }
 
@@ -1802,6 +1813,32 @@ body {
 /* The live PureCode Chat texture is a 128px grayscale tile with a constant 7/255
    alpha. Keep our procedural texture cheap while matching that scale and
    strength for the branded preset. */
+/* Only the sidebar carries the aura: one static glow tinted from the primary, so every theme
+   keeps its own hue. Masked timeline layers would cut a canvas-wide gradient into seams. */
+:root {
+  --surface-aura: linear-gradient(transparent, transparent);
+}
+
+[data-app-sidebar] {
+  --surface-aura: radial-gradient(
+    28rem 22rem at 0% 0%,
+    color-mix(in oklab, var(--primary) 14%, transparent),
+    transparent 75%
+  );
+
+  @variant dark {
+    --surface-aura: radial-gradient(
+      28rem 22rem at 0% 0%,
+      color-mix(in oklab, var(--primary) 24%, transparent),
+      transparent 75%
+    );
+  }
+}
+
+:where(input, textarea, [contenteditable="true"]) {
+  caret-color: var(--primary);
+}
+
 html[data-theme-id="purecode-chat"] {
   --surface-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02745'/%3E%3C/svg%3E");
   --surface-grain-size: 128px 128px;
@@ -2717,4 +2754,50 @@ code {
 
 .messages-timeline-scroll:focus-visible {
   outline: none;
+}
+
+/* The composer moment: on focus its outline warms to the primary and a soft offset
+   glow settles beneath it. Shadow and border only, so nothing reflows. */
+[data-slot="composer-shell"]:focus-within {
+  --chat-composer-outline: color-mix(in oklab, var(--primary) 42%, transparent);
+}
+[data-slot="composer-shell"]:focus-within [data-slot="composer-host"] {
+  box-shadow:
+    0 14px 44px -18px color-mix(in oklab, var(--primary) 60%, transparent),
+    0 2px 10px -4px color-mix(in oklab, var(--primary) 24%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="composer-host"] {
+    transition: box-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-slot="composer-host"]::after {
+    transition: border-color 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* The limits sheet assembles once when it opens: provider panels rise in turn and each gauge
+   sweeps to its level. Transform and opacity only, and never repeated. */
+@keyframes limits-panel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes limits-gauge-sweep {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .limits-panel-rise {
+    animation: limits-panel-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--rise-index, 0) * 70ms);
+  }
+  .limits-gauge-sweep {
+    transform-origin: left center;
+    animation: limits-gauge-sweep 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--rise-index, 0) * 70ms + 120ms);
+  }
 }
