@@ -3,7 +3,8 @@ const test = require("node:test");
 const {
   assertCommitOnDefaultBranch,
   assertReleaseSource,
-  shouldReleaseNightly,
+  readNightlyUpdateFeed,
+  resolveLatestNightlyCommit,
 } = require("./check-nightly-release.cjs");
 
 const now = Date.parse("2026-09-05T12:00:00Z");
@@ -73,123 +74,32 @@ for (const comparisonStatus of ["behind", "diverged"]) {
   });
 }
 
-// `pages` holds the GraphQL release pages; `releases` is shorthand for one page.
-function fixture({ releases = [nightly(7)], pages = [releases], comparisonStatus = "ahead" } = {}) {
-  const calls = [];
-  const cursors = [];
+function fixture({ releases = [nightly(7)], pages = [releases] } = {}) {
   return {
-    calls,
-    cursors,
-    options: {
-      now,
-      context: { repo: { owner: "example", repo: "app" }, sha: "new" },
-      core: { info() {} },
-      github: {
-        rest: {
-          repos: {
-            async compareCommitsWithBasehead(params) {
-              calls.push(params);
-              return { data: { status: comparisonStatus } };
+    context: { repo: { owner: "example", repo: "app" } },
+    core: { info() {} },
+    github: {
+      rest: { repos: {} },
+      async graphql(_query, { owner, repo, cursor }) {
+        assert.deepEqual({ owner, repo }, { owner: "example", repo: "app" });
+        const index = cursor === null ? 0 : Number(cursor);
+        const hasNextPage = index + 1 < pages.length;
+        return {
+          repository: {
+            releases: {
+              nodes: pages[index],
+              pageInfo: { hasNextPage, endCursor: hasNextPage ? String(index + 1) : null },
             },
           },
-        },
-        async graphql(_query, { owner, repo, cursor }) {
-          assert.deepEqual({ owner, repo }, { owner: "example", repo: "app" });
-          cursors.push(cursor);
-          const index = cursor === null ? 0 : Number(cursor);
-          const hasNextPage = index + 1 < pages.length;
-          return {
-            repository: {
-              releases: {
-                nodes: pages[index],
-                pageInfo: { hasNextPage, endCursor: hasNextPage ? String(index + 1) : null },
-              },
-            },
-          };
-        },
+        };
       },
     },
   };
 }
 
-test("releases the first nightly when no nightly is published", async () => {
-  const { options } = fixture({
-    releases: [nightly(0, { tagName: "v1.0.0" }), nightly(0, { isDraft: true })],
-  });
-  assert.equal(await shouldReleaseNightly(options), true);
-});
-
-test("uses publication time, not release order or the tagged commit date", async () => {
-  const { options } = fixture({
-    releases: [nightly(10), nightly(1), nightly(20, { tagName: "nightly-v0.9.0" })],
-  });
-  assert.equal(await shouldReleaseNightly(options), false);
-});
-
-test("the six-hour gap ends exactly six hours after publication", async () => {
-  const atBoundary = fixture({ releases: [nightly(6)] });
-  assert.equal(await shouldReleaseNightly(atBoundary.options), true);
-  const justInside = fixture({ releases: [nightly(6 - 1 / 3_600_000)] });
-  assert.equal(await shouldReleaseNightly(justInside.options), false);
-  assert.equal(justInside.calls.length, 0);
-});
-
-test("stops reading releases once a nightly inside the gap is seen", async () => {
-  const { options, cursors } = fixture({ pages: [[nightly(10), nightly(2)], [nightly(30)]] });
-  assert.equal(await shouldReleaseNightly(options), false);
-  assert.deepEqual(cursors, [null]);
-});
-
-test("reads every page when no nightly seen so far settles the gap", async () => {
-  const { options, cursors, calls } = fixture({
-    pages: [
-      [nightly(10), nightly(0, { tagName: "v1.0.0" })],
-      [nightly(1, { tagName: "nightly-v0.9.0" })],
-    ],
-  });
-  assert.equal(await shouldReleaseNightly(options), false);
-  assert.deepEqual(cursors, [null, "1"]);
-  assert.equal(calls.length, 0);
-});
-
-test("compares against the newest nightly across pages once the gap has passed", async () => {
-  const { options, calls } = fixture({
-    pages: [[nightly(10, { tagName: "v1.0.1-nightly.20260905.100" })], [nightly(8)]],
-  });
-  assert.equal(await shouldReleaseNightly(options), true);
-  assert.deepEqual(
-    calls.map((call) => call.basehead),
-    ["v1.0.1-nightly.20260905.123...new"],
-  );
-});
-
-test("ignores stable releases and drafts when checking the gap", async () => {
-  const { options } = fixture({
-    releases: [nightly(0, { tagName: "v1.0.0" }), nightly(0, { isDraft: true }), nightly(7)],
-  });
-  assert.equal(await shouldReleaseNightly(options), true);
-});
-
-test("fails instead of releasing when GitHub cannot supply release state", async () => {
-  const { options } = fixture();
-  options.github.graphql = async () => {
-    throw new Error("GitHub unavailable");
-  };
-  await assert.rejects(shouldReleaseNightly(options), /GitHub unavailable/);
-});
-
-for (const status of ["behind", "diverged"]) {
-  test(`skips a candidate commit that is ${status} relative to the last nightly`, async () => {
-    const { options } = fixture({ comparisonStatus: status });
-    assert.equal(await shouldReleaseNightly(options), false);
-  });
-}
-
-const { resolveLatestNightlyCommit } = require("./check-nightly-release.cjs");
-
 function nightlyCommitFixture({ releases, pages, commitSha = "abc123" }) {
   const refs = [];
-  const { options } = fixture({ releases, pages });
+  const options = fixture({ releases, pages });
   options.github.rest.repos.getCommit = async ({ ref }) => {
     refs.push(ref);
     return { data: { sha: commitSha } };
@@ -238,8 +148,6 @@ test("stable releases fail when no nightly is published", async () => {
   await assert.rejects(resolveLatestNightlyCommit(options), /No published nightly found/);
 });
 
-const { readNightlyUpdateFeed } = require("./check-nightly-release.cjs");
-
 // GitHub percent-encodes tag names in the feed, and any tag in the repository takes a slot.
 const atomEntry = (tag) =>
   `<entry><link rel="alternate" type="text/html" href="https://github.com/example/app/releases/tag/${encodeURIComponent(tag)}"/></entry>`;
@@ -249,7 +157,7 @@ const OLDER = "v1.0.1-nightly.20260905.100";
 
 // `feed` is one response for every read, or a list read in order whose last entry repeats.
 function updateFeedFixture({ feed, pointer }) {
-  const { options } = fixture({
+  const options = fixture({
     releases: [nightly(1), nightly(0, { tagName: "v1.0.2-preview.1" })],
   });
   const feeds = [feed].flat();

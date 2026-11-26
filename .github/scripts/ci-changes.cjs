@@ -1,5 +1,3 @@
-// Unknown paths run every job; recognized packages pull in their dependents.
-// scripts/check-changed.ts shares these decisions so local checks match CI.
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -7,7 +5,7 @@ const root = path.resolve(__dirname, "../..");
 
 const INERT = [
   /^docs\//,
-  /^\.(agents|cursor|vscode|devcontainer|macroscope|repos)\//,
+  /^\.(agents|cursor|vscode|devcontainer|repos)\//,
   /^[^/]+\.md$/,
   /^LICENSE$/,
 ];
@@ -43,23 +41,6 @@ const TEST_ONLY_DEPS = {
 // The server bundles the web build without importing it.
 const BUILD_ONLY_DEPS = { purecode: ["@purecode/web"] };
 
-// Startup, migration, settlement, and sidebar paths that decide whether an upgraded user's
-// threads show after launch. Build runs scripts/smoke-desktop-app.ts for them, so they do not
-// first fail in the release launch check.
-const DESKTOP_LAUNCH = [
-  /^apps\/desktop\/src\/((main|boot|compileCache|serverCompileCache)\.ts$|(app|backend|window)\/)/,
-  /^apps\/desktop\/src\/electron\/(ElectronApp|ElectronProtocol|ElectronWindow)\.ts$/,
-  /^apps\/web\/src\/((main|AppRoot|appInit)\.tsx|(bootstrap|router)\.ts)$/,
-  /^apps\/web\/src\/.*sidebar/i,
-  /^apps\/server\/src\/(bin|binMain|server|serverRuntimeStartup)\.ts$/,
-  /^apps\/server\/src\/persistence\/Migrations/,
-  /^apps\/server\/src\/orchestration-v2\/((ThreadSettlementService|ProjectionStore)\.ts$|legacy\/)/,
-  /^packages\/contracts\/src\/settings\.ts$/,
-  /^scripts\/(smoke-desktop-app\.ts|fixtures\/desktop-launch\/)/,
-];
-
-const OWN_TEST_JOB = new Set(["purecode", "@purecode/web", "@purecode/monorepo"]);
-
 function readWorkspace() {
   const patterns = [];
   let inPackages = false;
@@ -88,7 +69,6 @@ function readWorkspace() {
     packages.push({
       name: manifest.name,
       dir,
-      hasTest: Boolean(manifest.scripts?.test),
       deps: Object.keys(deps).filter(
         (dep) =>
           String(deps[dep]).startsWith("workspace:") &&
@@ -99,7 +79,7 @@ function readWorkspace() {
   return packages;
 }
 
-// [] means inert; null means unknown and requires every job.
+// An unknown path may affect every package.
 function ownersOf(file, packages) {
   const extra = EXTRA_OWNERS.flatMap(([pattern, names]) => (pattern.test(file) ? names : []));
   if (INERT.some((pattern) => pattern.test(file))) return extra;
@@ -116,87 +96,28 @@ function ownersOf(file, packages) {
   return extra.length > 0 ? extra : null;
 }
 
-function decide(files, packages, full) {
-  const all = new Set(packages.map((pkg) => pkg.name));
-  let affected = new Set();
-  let everything = full || files === null;
-  let rust = false;
-
-  for (const file of files ?? []) {
-    if (RUST.test(file)) rust = true;
+function affectedWorkspaces(files, packages) {
+  const affected = new Set();
+  for (const file of files) {
     const owners = ownersOf(file, packages);
-    if (owners === null) {
-      everything = true;
-      console.error(`Runs everything: ${file}`);
-    } else {
-      for (const owner of owners) affected.add(owner);
-    }
+    if (owners === null) return packages.map((pkg) => pkg.name).sort();
+    for (const owner of owners) affected.add(owner);
   }
 
-  // Release smoke reads scripts/ itself, not what the scripts tests read.
-  let scriptsChanged = everything;
-  if (everything) {
-    affected = all;
-  } else {
-    let grew = true;
-    while (grew) {
-      grew = false;
-      for (const pkg of packages) {
-        if (!affected.has(pkg.name) && pkg.deps.some((dep) => affected.has(dep))) {
-          affected.add(pkg.name);
-          grew = true;
-        }
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const pkg of packages) {
+      if (!affected.has(pkg.name) && pkg.deps.some((dep) => affected.has(dep))) {
+        affected.add(pkg.name);
+        grew = true;
       }
     }
-    scriptsChanged = affected.has("@purecode/scripts");
-    for (const [name, deps] of Object.entries(TEST_ONLY_DEPS)) {
-      if (deps.some((dep) => affected.has(dep))) affected.add(name);
-    }
   }
-
-  const tested = packages.filter(
-    (pkg) => pkg.hasTest && !OWN_TEST_JOB.has(pkg.name) && affected.has(pkg.name),
-  );
-  const has = (name) => affected.has(name);
-  const desktopLaunch =
-    everything ||
-    files.some(
-      (file) => !/\.test\.tsx?$/.test(file) && DESKTOP_LAUNCH.some((pattern) => pattern.test(file)),
-    );
-
-  return {
-    affected: [...affected].sort(),
-    outputs: {
-      typecheck: affected.size > 0,
-      build: has("@purecode/desktop") || has("purecode") || has("@purecode/web") || desktopLaunch,
-      desktop_launch: desktopLaunch,
-      test: tested.length > 0,
-      // Empty means every package the Test job covers.
-      test_packages: everything ? "" : tested.map((pkg) => pkg.name).join(" "),
-      test_web: has("@purecode/web"),
-      test_server: has("purecode"),
-      rust: everything || rust,
-      release_smoke: scriptsChanged,
-    },
-  };
+  for (const [name, deps] of Object.entries(TEST_ONLY_DEPS)) {
+    if (deps.some((dep) => affected.has(dep))) affected.add(name);
+  }
+  return [...affected].sort();
 }
 
-function main() {
-  const args = process.argv.slice(2);
-  const pathsIndex = args.indexOf("--paths");
-  const files =
-    pathsIndex === -1
-      ? null
-      : fs
-          .readFileSync(args[pathsIndex + 1], "utf8")
-          .split("\n")
-          .filter(Boolean);
-  const { affected, outputs } = decide(files, readWorkspace(), args.includes("--full"));
-
-  console.error(`Affected packages: ${affected.join(", ") || "none"}`);
-  for (const [key, value] of Object.entries(outputs)) console.log(`${key}=${value}`);
-}
-
-module.exports = { readWorkspace, decide };
-
-if (require.main === module) main();
+module.exports = { readWorkspace, affectedWorkspaces };

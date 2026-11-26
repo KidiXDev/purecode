@@ -1,5 +1,3 @@
-const MINIMUM_RELEASE_GAP_MS = 6 * 60 * 60 * 1000;
-
 function repositoryDefaultBranch(context) {
   const branch = context.payload.repository?.default_branch;
   if (!branch) {
@@ -53,10 +51,8 @@ const RELEASES_QUERY = `
   }
 `;
 
-// Returns the nightly with the newest publishedAt. Release order follows the
-// tagged commit date, not publication, so every page is read unless `isSettled`
-// says the newest nightly seen so far already decides the caller's answer.
-async function findLatestNightly({ github, context, isSettled = () => false }) {
+// Release order follows the tagged commit date, so read all pages for the latest publication.
+async function findLatestNightly({ github, context }) {
   let latest;
   let cursor = null;
   do {
@@ -68,40 +64,9 @@ async function findLatestNightly({ github, context, isSettled = () => false }) {
         latest = release;
       }
     }
-    if (latest && isSettled(latest)) return latest;
     cursor = pageInfo.hasNextPage ? pageInfo.endCursor : null;
   } while (cursor);
   return latest;
-}
-
-async function shouldReleaseNightly({ github, context, core, now = Date.now() }) {
-  const isInGap = (release) => now - Date.parse(release.publishedAt) < MINIMUM_RELEASE_GAP_MS;
-  // Any nightly inside the gap means the newest one is too, so stop reading.
-  const lastNightly = await findLatestNightly({ github, context, isSettled: isInGap });
-
-  if (!lastNightly) {
-    core.info("No published nightly found. Proceeding with release.");
-    return true;
-  }
-
-  const tag = lastNightly.tagName;
-  if (isInGap(lastNightly)) {
-    core.info(`Nightly ${tag} was published less than six hours ago. Skipping.`);
-    return false;
-  }
-
-  const { data: comparison } = await github.rest.repos.compareCommitsWithBasehead({
-    ...context.repo,
-    basehead: `${tag}...${context.sha}`,
-    per_page: 1,
-  });
-  if (comparison.status !== "ahead") {
-    core.info(`Candidate commit is ${comparison.status} relative to ${tag}. Skipping.`);
-    return false;
-  }
-
-  core.info(`New commits since ${tag}, and the six-hour gap has passed.`);
-  return true;
 }
 
 async function resolveLatestNightlyCommit({ github, context, core }) {
@@ -182,7 +147,6 @@ async function readNightlyUpdateFeed({
 module.exports = {
   assertCommitOnDefaultBranch,
   assertReleaseSource,
-  shouldReleaseNightly,
   resolveLatestNightlyCommit,
   readNightlyUpdateFeed,
 };
