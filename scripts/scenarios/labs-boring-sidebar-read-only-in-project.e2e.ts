@@ -3,13 +3,13 @@ import { expect } from "e2e";
 import { test, WEB } from "./purecode.ts";
 
 test(
-  "Labs' Boring sidebar switches are read-only while a project is selected",
+  "Labs' Legacy sidebar switches are read-only while a project is selected",
   WEB,
   async ({ purecode, app, browser, screen }) => {
     await purecode.project("demo");
     await purecode.open("/settings/labs");
 
-    await screen.getByRole("switch", "Boring sidebar (group by project)").check();
+    await screen.getByRole("switch", "Legacy sidebar (group by project)").check();
     await expect(screen.getByRole("switch", "Two-line folder rows")).toBeVisible();
 
     await screen.getByRole("button", "Project scope: All projects").tap();
@@ -19,7 +19,7 @@ test(
 
     // A project cannot override a device preference, so neither switch may offer an edit.
     await expect(
-      browser.locator('[inert] [aria-label="Boring sidebar (group by project)"]'),
+      browser.locator('[inert] [aria-label="Legacy sidebar (group by project)"]'),
     ).toBeVisible();
     await expect(browser.locator('[inert] [aria-label="Two-line folder rows"]')).toBeVisible();
   },
