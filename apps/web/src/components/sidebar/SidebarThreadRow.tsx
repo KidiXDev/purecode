@@ -337,7 +337,8 @@ function SidebarThreadTooltip({
           <div className="flex min-w-0 items-center gap-2">
             <EnvironmentMachineIcon
               kind={environmentMachine}
-              className="size-3 shrink-0 stroke-muted-foreground"
+              environmentId={thread.environmentId}
+              className="size-3 shrink-0"
             />
             <div className="min-w-0 truncate text-foreground/75">{environmentLabel}</div>
           </div>
@@ -1290,7 +1291,8 @@ const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThreadRowP
           <EnvironmentMachineIcon
             aria-hidden
             kind={props.environmentMachine}
-            className="size-3.5 shrink-0 text-icon-muted"
+            environmentId={thread.environmentId}
+            className="size-3.5 shrink-0"
           />
           <span className="min-w-0 flex-1 truncate">{props.environmentLabel}</span>
         </>

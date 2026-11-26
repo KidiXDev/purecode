@@ -29,6 +29,7 @@ export function EnvironmentContextChip(props: {
         >
           <EnvironmentMachineIcon
             kind={resolveEnvironmentMachineKind(environment?.serverConfig ?? null)}
+            environmentId={props.record.environmentId}
           />
           <ContextChipLabel>{label}</ContextChipLabel>
         </ContextChip>

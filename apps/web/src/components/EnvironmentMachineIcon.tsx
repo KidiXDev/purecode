@@ -1,7 +1,8 @@
 import type { EnvironmentMachineKind } from "@purecode/contracts";
 import { msg } from "gt-react";
 import { CloudIcon, LaptopIcon, MonitorIcon, ServerIcon, type LucideProps } from "lucide-react";
-import type { FunctionComponent, SVGProps } from "react";
+import type { CSSProperties, FunctionComponent, SVGProps } from "react";
+import { cn } from "~/lib/utils";
 import { LinuxIcon } from "./Icons";
 
 function LucideLike(props: SVGProps<SVGSVGElement>) {
@@ -65,10 +66,33 @@ export function environmentMachineIcon(
   return ICON_BY_KIND[kind];
 }
 
+/** A stable hue per environment, spread by the golden angle so neighbouring ids land far apart. */
+export function environmentHue(environmentId: string): number {
+  let hash = 0;
+  for (let index = 0; index < environmentId.length; index += 1) {
+    hash = (hash * 31 + environmentId.charCodeAt(index)) | 0;
+  }
+  return Math.round((Math.abs(hash) * 137.508) % 360);
+}
+
+/** With an environment id, the icon takes that environment's hue so machines read apart at a glance. */
 export function EnvironmentMachineIcon({
   kind,
+  environmentId,
+  className,
+  style,
   ...props
-}: LucideProps & { readonly kind: EnvironmentMachineKind }) {
+}: LucideProps & {
+  readonly kind: EnvironmentMachineKind;
+  readonly environmentId?: string | undefined;
+}) {
   const Icon = ICON_BY_KIND[kind];
-  return <Icon {...props} />;
+  if (environmentId === undefined) return <Icon className={className} style={style} {...props} />;
+  return (
+    <Icon
+      className={cn(className, "env-tint")}
+      style={{ ...style, "--env-hue": environmentHue(environmentId) } as CSSProperties}
+      {...props}
+    />
+  );
 }

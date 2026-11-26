@@ -1003,7 +1003,8 @@ export function ThreadRowTrailingStatus({ thread }: { thread: SidebarThreadSumma
         >
           <EnvironmentMachineIcon
             kind={remoteMachine}
-            className="size-3 text-muted-foreground/60"
+            environmentId={thread.environmentId}
+            className="size-3"
           />
         </SharedTooltipTrigger>
       ) : null}
