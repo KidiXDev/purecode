@@ -163,7 +163,7 @@ export const PanelAnimationDurationMs = Schema.Int.check(
   }),
 );
 export type PanelAnimationDurationMs = typeof PanelAnimationDurationMs.Type;
-const DEFAULT_PANEL_ANIMATION_DURATION_MS: PanelAnimationDurationMs = 0;
+const DEFAULT_PANEL_ANIMATION_DURATION_MS: PanelAnimationDurationMs = 100;
 
 export const MIN_INTERFACE_FONT_SIZE = 12;
 export const MAX_INTERFACE_FONT_SIZE = 20;
@@ -204,17 +204,22 @@ export const TerminalFontSize = Schema.Int.check(
 export type TerminalFontSize = typeof TerminalFontSize.Type;
 const DEFAULT_TERMINAL_FONT_SIZE: TerminalFontSize = 12;
 
-// "artwork" follows the running channel and shows nothing on Latest. The fixed artwork
-// modes let any channel opt into a specific channel's art.
+// The sidebar decoration. "artwork", "nightly-artwork" and "dev-artwork" are legacy stored values
+// that resolve to "starlight" and "blueprint".
 export const EnvironmentIdentificationMode = Schema.Literals([
+  "starlight",
+  "nightly",
+  "blueprint",
+  "aurora",
+  "contours",
+  "pill",
+  "none",
   "artwork",
   "nightly-artwork",
   "dev-artwork",
-  "pill",
-  "none",
 ]);
 export type EnvironmentIdentificationMode = typeof EnvironmentIdentificationMode.Type;
-export const DEFAULT_ENVIRONMENT_IDENTIFICATION_MODE: EnvironmentIdentificationMode = "artwork";
+export const DEFAULT_ENVIRONMENT_IDENTIFICATION_MODE: EnvironmentIdentificationMode = "starlight";
 
 export const SnapShotKeyChord = KeybindingShortcut.check(
   Schema.makeFilter(

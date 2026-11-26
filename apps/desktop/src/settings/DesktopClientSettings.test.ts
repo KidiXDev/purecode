@@ -52,7 +52,7 @@ const clientSettings: ClientSettings = {
   fontSmoothing: true,
   glassOpacity: 80,
   onboardingCompletedAt: null,
-  panelAnimationDurationMs: 0,
+  panelAnimationDurationMs: 100,
   proactivePanelsEnabled: true,
   showSkillsInSlashMenu: false,
   persistComposerContextStrip: true,

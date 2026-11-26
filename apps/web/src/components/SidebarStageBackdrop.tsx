@@ -5,23 +5,35 @@ import { useId } from "react";
 import { APP_STAGE_LABEL } from "../branding";
 import { resolveServerBackedAppStageLabel } from "../branding.logic";
 import { primaryServerConfigAtom } from "../state/server";
+import { AuroraArt, ContoursArt, NightlyArt } from "./SidebarStageArtworks";
 
-export type SidebarStageBackdropVariant = "nightly" | "dev";
+export type SidebarStageBackdropVariant =
+  | "starlight"
+  | "nightly"
+  | "blueprint"
+  | "aurora"
+  | "contours";
 export type EnvironmentIdentificationPillLabel = "Dev" | "Nightly";
 
 const STAGE_BACKDROP_VIEW_BOX = "0 0 8192 96";
 
+const BACKDROP_VARIANT_BY_MODE: Partial<
+  Record<EnvironmentIdentificationMode, SidebarStageBackdropVariant>
+> = {
+  starlight: "starlight",
+  nightly: "nightly",
+  blueprint: "blueprint",
+  aurora: "aurora",
+  contours: "contours",
+  artwork: "starlight",
+  "nightly-artwork": "starlight",
+  "dev-artwork": "blueprint",
+};
+
 export function resolveSidebarStageBackdropVariant(
-  stageLabel: string,
-  mode: EnvironmentIdentificationMode = "artwork",
+  mode: EnvironmentIdentificationMode,
 ): SidebarStageBackdropVariant | null {
-  if (mode === "nightly-artwork") return "nightly";
-  if (mode === "dev-artwork") return "dev";
-  if (mode !== "artwork") return null;
-  const normalized = stageLabel.trim().toLowerCase();
-  if (normalized === "nightly") return "nightly";
-  if (normalized === "dev") return "dev";
-  return null;
+  return BACKDROP_VARIANT_BY_MODE[mode] ?? null;
 }
 
 export function resolveEnvironmentIdentificationPillLabel(
@@ -45,12 +57,6 @@ export function useEnvironmentStageLabel(): string {
   });
 }
 
-export function useSidebarStageBackdropVariant(
-  mode: EnvironmentIdentificationMode,
-): SidebarStageBackdropVariant | null {
-  return resolveSidebarStageBackdropVariant(useEnvironmentStageLabel(), mode);
-}
-
 export function SidebarStageBackdrop({ variant }: { variant: SidebarStageBackdropVariant }) {
   return (
     <div
@@ -63,11 +69,18 @@ export function SidebarStageBackdrop({ variant }: { variant: SidebarStageBackdro
 }
 
 function StageBackdropArt({ variant }: { variant: SidebarStageBackdropVariant }) {
-  return variant === "nightly" ? <NightlySkyArt /> : <DevBlueprintArt />;
-}
-
-export function StageBackdropButtonArt({ variant }: { variant: SidebarStageBackdropVariant }) {
-  return variant === "nightly" ? <NightlySkyArt compact /> : <DevBlueprintArt compact />;
+  switch (variant) {
+    case "starlight":
+      return <StarlightArt />;
+    case "nightly":
+      return <NightlyArt />;
+    case "blueprint":
+      return <DevBlueprintArt />;
+    case "aurora":
+      return <AuroraArt />;
+    case "contours":
+      return <ContoursArt />;
+  }
 }
 
 const NIGHTLY_STARS: ReadonlyArray<{
@@ -101,7 +114,7 @@ const NIGHTLY_SPARKLES: ReadonlyArray<{ x: number; y: number }> = [
   { x: 246, y: 26 },
 ];
 
-function NightlySkyArt({ compact = false }: { compact?: boolean }) {
+function StarlightArt() {
   const idPrefix = useId().replaceAll(":", "");
   const skyId = `${idPrefix}-stage-night-sky`;
   const glowId = `${idPrefix}-stage-night-glow`;
@@ -112,11 +125,11 @@ function NightlySkyArt({ compact = false }: { compact?: boolean }) {
 
   return (
     <svg
-      data-stage-art="nightly"
+      data-stage-art="starlight"
       className="h-full w-full"
       fill="none"
       preserveAspectRatio="xMinYMin slice"
-      viewBox={compact ? "96 0 8192 96" : STAGE_BACKDROP_VIEW_BOX}
+      viewBox={STAGE_BACKDROP_VIEW_BOX}
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
@@ -213,7 +226,7 @@ function NightlySkyArt({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function DevBlueprintArt({ compact = false }: { compact?: boolean }) {
+function DevBlueprintArt() {
   const idPrefix = useId().replaceAll(":", "");
   const paperId = `${idPrefix}-stage-bp-paper`;
   const glowId = `${idPrefix}-stage-bp-glow`;
@@ -231,7 +244,7 @@ function DevBlueprintArt({ compact = false }: { compact?: boolean }) {
       className="h-full w-full"
       fill="none"
       preserveAspectRatio="xMinYMin slice"
-      viewBox={compact ? "64 0 8192 96" : STAGE_BACKDROP_VIEW_BOX}
+      viewBox={STAGE_BACKDROP_VIEW_BOX}
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
