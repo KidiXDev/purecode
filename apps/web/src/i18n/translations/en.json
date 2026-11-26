@@ -170,6 +170,7 @@
   "766ea446df1695f7": "Answer the question to edit queued messages",
   "257dc29de5b1f1f7": "Context, no code",
   "edb97296086ba31e": "{count, plural, one {{count} file} other {{count} files}}",
+  "fe5df58305dcbf0b": "{count, plural, one {# file changed} other {# files changed}}",
   "556df31b330166ff": "Enter a name for this view.",
   "262cd2c6c05667db": "Use {max} characters or fewer.",
   "3a85d6e4f8a78c72": "A view with this name already exists.",

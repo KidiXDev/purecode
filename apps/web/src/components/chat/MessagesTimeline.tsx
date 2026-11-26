@@ -286,6 +286,7 @@ interface MessagesTimelineProps {
   /** Off where another region already speaks the thread's status, like a subagent's bar. */
   announceTurnStatus?: boolean;
   onOpenToolDiff?: (target: ToolCallDiffTarget) => void;
+  onOpenTurnDiff?: (runId: RunId) => void;
   onOpenThread: (
     threadId: OrchestrationV2TurnItem["threadId"],
     environmentId?: EnvironmentId,
@@ -410,6 +411,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
   displayThreadKey,
   announceTurnStatus = true,
   onOpenToolDiff,
+  onOpenTurnDiff,
   onOpenThread,
   renderHtmlRender,
   turnItemSource,
@@ -1137,6 +1139,11 @@ const ConversationTimeline = memo(function ConversationTimeline({
       .filter(isVisiblePendingApproval)
       .map((approval) => [approval.requestId, approval]),
   );
+  const turnChangesByAssistantMessageId = new Map(
+    turnDiffSummaries.flatMap((summary) =>
+      summary.assistantMessageId === null ? [] : [[summary.assistantMessageId, summary] as const],
+    ),
+  );
   const sharedState: TimelineRowSharedState = {
     pendingApprovals: pendingApprovalsByRequestId,
     respondingRequestIds,
@@ -1165,6 +1172,8 @@ const ConversationTimeline = memo(function ConversationTimeline({
     onFileDownload,
     openPullRequest,
     onOpenToolDiff,
+    turnChangesByAssistantMessageId,
+    onOpenTurnDiff,
     onOpenThread,
     renderHtmlRender,
     turnItemSource,

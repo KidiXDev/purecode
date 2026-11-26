@@ -1750,6 +1750,42 @@ describe("MessagesTimeline automation prompts", () => {
   });
 });
 
+describe("MessagesTimeline turn changes", () => {
+  it("summarizes a turn's changed files under its reply and opens that turn's diff", async () => {
+    setup();
+    const runId = RunId.make("run-1");
+    const onOpenTurnDiff = vi.fn();
+    await using screen = await renderTimeline(
+      [
+        message("Fix the bug", { runId, inputIntent: "turn_start" }, "user-1"),
+        message("Done", { role: "assistant", runId }, "assistant-1"),
+      ],
+      {
+        onOpenTurnDiff,
+        turnDiffSummaries: [
+          {
+            runId,
+            checkpointTurnCount: 1,
+            checkpointRef: "checkpoint-1" as never,
+            status: "ready",
+            files: [
+              { path: "a.ts", kind: "modified", additions: 10, deletions: 2 },
+              { path: "b.ts", kind: "added", additions: 5, deletions: 0 },
+            ],
+            assistantMessageId: MessageId.make("assistant-1"),
+            completedAt: CREATED_AT,
+          },
+        ],
+      },
+    );
+    const summary = screen.button(/2 files changed/);
+    expect(summary.textContent).toContain("+15");
+    expect(summary.textContent).toContain("-2");
+    await click(summary);
+    expect(onOpenTurnDiff).toHaveBeenCalledExactlyOnceWith(runId);
+  });
+});
+
 const SENDER_THREAD_ID = ThreadId.make("thread-sender");
 const AGENT_MESSAGE = "Review finished\n\nThe migration drops the index before backfilling it.";
 

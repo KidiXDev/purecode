@@ -6,7 +6,9 @@ import { T, useGT, useMessages } from "gt-react";
 import { use, useState } from "react";
 import { type ChatMessage } from "../../types";
 import ChatMarkdown from "../ChatMarkdown";
-import { GitForkIcon, ReplyIcon } from "lucide-react";
+import { FileDiffIcon, GitForkIcon, ReplyIcon } from "lucide-react";
+import { turnChanges } from "@purecode/client-runtime/state/thread-repositories";
+import { DiffStatLabel } from "./DiffStatLabel";
 import { captureAssistantMessageOpening } from "~/lib/assistantTextSelection";
 import { responseContextRecord } from "~/lib/composerContextRecords";
 import { Button } from "../ui/button";
@@ -212,38 +214,78 @@ function AssistantMessageMeta({
   const m = useMessages();
 
   return (
-    <div
-      className={cn(
-        "flex items-center gap-2 text-xs tabular-nums transition-opacity duration-200",
-        alwaysVisible
-          ? "opacity-100"
-          : "opacity-0 pointer-coarse:opacity-100 focus-within:opacity-100 group-hover/assistant:opacity-100",
-        className,
-      )}
-    >
-      {projectedItem && projectedItem.item.status !== "completed" ? (
-        <AssistantStatusBadge status={projectedItem.item.status} />
-      ) : null}
-      <AssistantCopyButton
-        message={message}
-        showCopyButton={showCopyButton}
-        streaming={copyStreaming}
-      />
-      {projectedItem?.item.type === "assistant_message" ? (
-        <AssistantForkButton projectedItem={projectedItem} />
-      ) : null}
-      {!message.streaming && projectedItem ? (
-        <AssistantReplyButton message={message} itemId={projectedItem.sourceItemId} />
-      ) : null}
-      {!message.streaming && (
-        <SharedTooltipTrigger
-          render={<p className="text-muted-foreground text-xs tabular-nums" />}
-          label={formatChatTimestampTooltip(message.updatedAt, ctx.timestampFormat, m)}
-        >
-          {formatDayAwareTimestamp(message.updatedAt, ctx.timestampFormat, undefined, undefined, m)}
-        </SharedTooltipTrigger>
-      )}
+    <div className={cn("flex flex-wrap items-center gap-x-2 gap-y-1 text-xs", className)}>
+      {message.streaming ? null : <TurnChangesSummary messageId={message.id} />}
+      <div
+        className={cn(
+          "flex items-center gap-2 tabular-nums transition-opacity duration-200",
+          alwaysVisible
+            ? "opacity-100"
+            : "opacity-0 pointer-coarse:opacity-100 focus-within:opacity-100 group-hover/assistant:opacity-100",
+        )}
+      >
+        {projectedItem && projectedItem.item.status !== "completed" ? (
+          <AssistantStatusBadge status={projectedItem.item.status} />
+        ) : null}
+        <AssistantCopyButton
+          message={message}
+          showCopyButton={showCopyButton}
+          streaming={copyStreaming}
+        />
+        {projectedItem?.item.type === "assistant_message" ? (
+          <AssistantForkButton projectedItem={projectedItem} />
+        ) : null}
+        {!message.streaming && projectedItem ? (
+          <AssistantReplyButton message={message} itemId={projectedItem.sourceItemId} />
+        ) : null}
+        {!message.streaming && (
+          <SharedTooltipTrigger
+            render={<p className="text-muted-foreground text-xs tabular-nums" />}
+            label={formatChatTimestampTooltip(message.updatedAt, ctx.timestampFormat, m)}
+          >
+            {formatDayAwareTimestamp(
+              message.updatedAt,
+              ctx.timestampFormat,
+              undefined,
+              undefined,
+              m,
+            )}
+          </SharedTooltipTrigger>
+        )}
+      </div>
     </div>
+  );
+}
+
+function TurnChangesSummary({ messageId }: { messageId: MessageId }) {
+  const ctx = use(TimelineRowCtx);
+  const gt = useGT();
+  const summary = ctx.turnChangesByAssistantMessageId.get(messageId);
+  if (!summary) return null;
+  const { count, additions, deletions } = turnChanges(summary).totals;
+  if (count === 0) return null;
+  const content = (
+    <>
+      <FileDiffIcon className="size-3" />
+      <span>{gt("{count, plural, one {# file changed} other {# files changed}}", { count })}</span>
+      <DiffStatLabel additions={additions} deletions={deletions} layout="inline" />
+    </>
+  );
+  const onOpenTurnDiff = ctx.onOpenTurnDiff;
+  if (!onOpenTurnDiff) {
+    return (
+      <span className="inline-flex items-center gap-1.5 px-2 text-muted-foreground">{content}</span>
+    );
+  }
+  return (
+    <Button
+      type="button"
+      size="xs"
+      variant="ghost-muted"
+      onClick={() => onOpenTurnDiff(summary.runId)}
+    >
+      {content}
+    </Button>
   );
 }
 

@@ -170,6 +170,7 @@
   "766ea446df1695f7": "Répondez à la question pour modifier les messages en file d’attente",
   "257dc29de5b1f1f7": "Contexte, sans code",
   "edb97296086ba31e": "{count, plural, one {{count} fichier} other {{count} fichiers}}",
+  "fe5df58305dcbf0b": "{count, plural, one {# fichier modifié} other {# fichiers modifiés}}",
   "556df31b330166ff": "Saisissez un nom pour cette vue.",
   "262cd2c6c05667db": "Utilisez {max} caractères au maximum.",
   "3a85d6e4f8a78c72": "Une vue portant ce nom existe déjà.",

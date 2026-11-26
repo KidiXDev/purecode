@@ -170,6 +170,7 @@
   "766ea446df1695f7": "Beantworte die Frage, um Nachrichten in der Warteschlange zu bearbeiten",
   "257dc29de5b1f1f7": "Kontext, kein Code",
   "edb97296086ba31e": "{count, plural, one {{count} Datei} other {{count} Dateien}}",
+  "fe5df58305dcbf0b": "{count, plural, one {# Datei geändert} other {# Dateien geändert}}",
   "556df31b330166ff": "Gib einen Namen für diese Ansicht ein.",
   "262cd2c6c05667db": "Verwende höchstens {max} Zeichen.",
   "3a85d6e4f8a78c72": "Eine Ansicht mit diesem Namen existiert bereits.",

@@ -7,7 +7,7 @@ import type { ThreadPreviewState } from "../../previewStateStore";
 import { formatFilePathForClipboard } from "@purecode/client-runtime/media-actions";
 import { resolvePathLinkTarget } from "@purecode/shared/fileLinks";
 import { useStableCallback } from "../../hooks/useStableCallback";
-import { type ScopedThreadRef, type PreviewSessionSnapshot } from "@purecode/contracts";
+import { type ScopedThreadRef, type PreviewSessionSnapshot, type RunId } from "@purecode/contracts";
 import { scopeThreadRef } from "@purecode/client-runtime/environment";
 import { sideThreadComposer, sideThreadKindOf } from "@purecode/client-runtime/side-thread";
 import { readThreadShell } from "../../state/entities";
@@ -313,6 +313,12 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     useRightPanelStore.getState().open(activeThreadRef, "diff");
     onDiffPanelOpen?.();
   });
+  const onOpenTurnDiffStable = useStableCallback((runId: RunId) => {
+    if (!isServerThread || !activeThreadRef) return;
+    useDiffPanelStore.getState().selectTurn(activeThreadRef, runId);
+    useRightPanelStore.getState().open(activeThreadRef, "diff");
+    onDiffPanelOpen?.();
+  });
   // oxlint-disable-next-line purecode/no-unreasoned-state-sync -- subscribes to the preview action bus to toggle the preview panel
   useEffect(
     () =>
@@ -352,6 +358,7 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
     duplicateBrowserSurfaceStable,
     moveRightPanelSurfaceStable,
     onOpenToolDiffStable,
+    onOpenTurnDiffStable,
     onToggleDiffStable,
     openChangesFromThreadPanelStable,
     openFileSurfaceStable,

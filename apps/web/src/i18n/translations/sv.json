@@ -170,6 +170,7 @@
   "766ea446df1695f7": "Svara på frågan för att redigera köade meddelanden",
   "257dc29de5b1f1f7": "Kontext, ingen kod",
   "edb97296086ba31e": "{count, plural, one {{count} fil} other {{count} filer}}",
+  "fe5df58305dcbf0b": "{count, plural, one {# fil ändrad} other {# filer ändrade}}",
   "556df31b330166ff": "Ange ett namn för den här vyn.",
   "262cd2c6c05667db": "Använd högst {max} tecken.",
   "3a85d6e4f8a78c72": "Det finns redan en vy med det här namnet.",
