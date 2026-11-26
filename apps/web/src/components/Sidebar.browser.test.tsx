@@ -193,6 +193,36 @@ describe("sidebar project folder new thread", () => {
   });
 });
 
+describe("legacy sidebar project folders", () => {
+  it("shows a folder for a just-added project with no threads", async () => {
+    using stack = new DisposableStack();
+    const previousSettings = getClientSettings();
+    stack.defer(() => __setClientSettingsForTests(previousSettings));
+    __setClientSettingsForTests({ ...DEFAULT_CLIENT_SETTINGS, boringSidebarEnabled: true });
+    const busy = project("busy");
+    const added = project("added");
+    vi.mocked(useProjects).mockReturnValue([busy, added]);
+    vi.mocked(useQuietThreadShells).mockReturnValue([
+      makeThreadFixture({
+        environmentId: busy.environmentId,
+        id: ThreadId.make("busy-thread"),
+        projectId: busy.id,
+        title: "busy work",
+      }),
+    ]);
+
+    await using screen = await render(
+      <SidebarProvider>
+        <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
+      </SidebarProvider>,
+    );
+
+    await expect
+      .element(screen.getByRole("button", { name: "New thread in added" }))
+      .toBeInTheDocument();
+  });
+});
+
 // regression: #38623 unsent drafts are listed above threads but mod+1..9 skipped them
 describe("sidebar numbered jumps", () => {
   it("numbers the unsent draft at the top before the threads below it", async () => {

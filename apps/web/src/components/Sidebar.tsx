@@ -1129,6 +1129,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           ),
         );
   const threads = useQuietThreadShells();
+  const projectKeysWithThreads = new Set(
+    threads.map((thread) => `${thread.environmentId}:${thread.projectId}`),
+  );
   const promotingDraftThreadKeys = usePromotingDraftThreadKeys();
   const listedThreads =
     promotingDraftThreadKeys.length === 0
@@ -1386,7 +1389,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         : scopedProjectGroups
       : null,
     keepEmptyFolders: (group) =>
-      scopedProjectGroups.length > 0 || (group.pinned && !group.archived),
+      scopedProjectGroups.length > 0 ||
+      (!group.archived &&
+        (group.pinned ||
+          // A just-added project has no threads yet; keep it visible so it can start one.
+          group.memberProjectRefs.every(
+            (ref) => !projectKeysWithThreads.has(`${ref.environmentId}:${ref.projectId}`),
+          ))),
   });
 
   // Ranked across environments as the palette ranks them, so one
