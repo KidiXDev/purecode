@@ -1,15 +1,5 @@
-import {
-  createContext,
-  use,
-  useId,
-  useLayoutEffect,
-  useRef,
-  type ComponentProps,
-  type ReactNode,
-} from "react";
+import { useId, useLayoutEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../lib/utils";
-
-const GroupedRows = createContext(false);
 
 /** Groups may span virtualized timeline items. Each part owns its trailing space. */
 export function WorkLogBlock({
@@ -17,31 +7,19 @@ export function WorkLogBlock({
   continues = false,
   children,
 }: {
-  layout?: "standalone" | "group-header" | "group-content";
+  layout?: "standalone" | "group-header";
   continues?: boolean | undefined;
   children: ReactNode;
 }) {
   return (
-    <div
-      className={
-        continues || layout === "group-header"
-          ? "pb-0"
-          : layout === "group-content"
-            ? "pb-1"
-            : "pb-2"
-      }
-    >
+    <div className={layout === "group-header" ? "pb-0" : continues ? "pb-0.5" : "pb-3"}>
       {children}
     </div>
   );
 }
 
 export function WorkLogList({ children }: { children: ReactNode }) {
-  return (
-    <GroupedRows value>
-      <div className="flex min-w-0 flex-col">{children}</div>
-    </GroupedRows>
-  );
+  return <div className="flex min-w-0 flex-col">{children}</div>;
 }
 
 type RowContent = {
@@ -61,12 +39,12 @@ function WorkLogLine({ icon, label, trailing, wrapLabel, ...lineProps }: RowCont
     <div
       {...lineProps}
       className={cn(
-        "flex min-h-6 min-w-0 gap-1.5 text-sm leading-relaxed select-none [&_*]:select-none",
+        "flex min-h-7 min-w-0 gap-2 text-sm leading-relaxed select-none [&_*]:select-none",
         wrapLabel ? "items-start" : "items-center",
         lineProps.role === "button" && focusRingClassName,
       )}
     >
-      <div className="flex min-w-0 flex-1 items-baseline gap-1.5">
+      <div className="flex min-w-0 flex-1 items-baseline gap-2">
         {icon ? (
           <span className="relative w-6 shrink-0 leading-0">
             <span className="inline-block size-6 overflow-hidden align-[calc(0.5cap_-_0.75rem)]">
@@ -88,12 +66,10 @@ function WorkLogLine({ icon, label, trailing, wrapLabel, ...lineProps }: RowCont
   );
 }
 
-function useRowClassName(interactive: boolean, focusable = interactive) {
-  const grouped = use(GroupedRows);
+function rowClassName(interactive: boolean, focusable = interactive) {
   return cn(
-    "group/timeline-row relative w-full min-w-0 rounded-md px-0.5 text-left transition-colors",
-    grouped ? "py-0" : "py-0.5",
-    interactive && "cursor-pointer",
+    "group/timeline-row relative w-full min-w-0 rounded-md px-1.5 py-0.5 text-left transition-colors",
+    interactive && "cursor-pointer hover:bg-muted/40",
     focusable && focusRingClassName,
   );
 }
@@ -105,7 +81,7 @@ export function WorkLogButton({
   wrapLabel = false,
   ...buttonProps
 }: RowContent & Omit<ComponentProps<"button">, "className" | "style" | "children">) {
-  const className = useRowClassName(true);
+  const className = rowClassName(true);
   return (
     <button {...buttonProps} type="button" className={className}>
       <WorkLogLine icon={icon} label={label} trailing={trailing} wrapLabel={wrapLabel} />
@@ -130,7 +106,7 @@ export function WorkLogRow({
   children,
   ...rowProps
 }: RowContent & RowProps) {
-  const className = useRowClassName(rowProps.onClick !== undefined, false);
+  const className = rowClassName(rowProps.onClick !== undefined, false);
   const detailsId = useId();
   return (
     <div {...rowProps} className={className}>
@@ -178,9 +154,9 @@ export function WorkLogDetails({
       className={cn(
         "cursor-auto",
         kind === "text"
-          ? "ms-7 flex max-h-96 flex-col gap-3 overflow-auto px-0.5 py-1 select-text"
+          ? "ms-7 flex max-h-96 flex-col gap-3 overflow-auto px-0.5 pt-1.5 pb-2 select-text"
           : kind === "panel"
-            ? "mt-0.5 mb-1.5 pb-2"
+            ? "mt-1.5 mb-1.5 pb-2"
             : "mt-1",
       )}
       onClick={(event) => event.stopPropagation()}

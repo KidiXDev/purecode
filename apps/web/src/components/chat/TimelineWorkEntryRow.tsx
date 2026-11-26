@@ -47,6 +47,7 @@ import {
   RotateCcwIcon,
 } from "lucide-react";
 import { Button, InlineButton } from "../ui/button";
+import { Collapsible, CollapsiblePanel } from "../ui/collapsible";
 import { useAssetUrls } from "../../assets/assetUrls";
 import { observeResize } from "../../lib/observeResize";
 import { useThreadShell } from "../../state/entities";
@@ -198,6 +199,10 @@ export function ThreadReadLabel({
 const toolCallExpandedBodyClassName =
   "max-h-64 cursor-text overflow-auto whitespace-pre-wrap break-words font-mono text-secondary-label text-(length:--font-size-code,var(--text-2xs)) leading-relaxed select-text";
 
+// Thoughts render through chat markdown; size them like command rows, not chat messages.
+const thoughtFontSizeClassName =
+  "text-(length:--font-size-code,var(--text-xs)) [--chat-font-size:var(--font-size-code,var(--text-xs))]";
+
 const stopRowToggle = (e: { stopPropagation: () => void }) => e.stopPropagation();
 
 export function ReasoningTraceContent({ entries }: { entries: ReadonlyArray<TimelineWorkEntry> }) {
@@ -210,7 +215,7 @@ export function ReasoningTraceContent({ entries }: { entries: ReadonlyArray<Time
       {entries.map((entry) => (
         <ChatMarkdown
           key={entry.id}
-          className="text-foreground"
+          className={cn("text-foreground", thoughtFontSizeClassName)}
           text={entry.detail ?? ""}
           cwd={ctx.markdownCwd}
           threadRef={ctx.threadRef ?? undefined}
@@ -309,6 +314,9 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
   const [expanded, setExpanded] = useState(
     () => groupView?.state.expandedEntries.has(workEntry.id) ?? false,
   );
+  // Details stay rendered until the panel's closing transition ends.
+  const [detailsMounted, setDetailsMounted] = useState(expanded);
+  if (expanded && !detailsMounted) setDetailsMounted(true);
   const noticeMessage =
     workEntry.structuredPayload?.type === "system_notice"
       ? workEntry.structuredPayload.message
@@ -500,7 +508,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
       viewedImage,
     );
   const expandedBody =
-    expanded && !isReasoning
+    detailsMounted && !isReasoning
       ? plainOutput !== undefined
         ? plainOutput
         : buildToolCallExpandedBody(
@@ -600,6 +608,9 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
                 answerPreview || mcpSignIn ? "min-w-0" : "min-w-0 flex-1",
                 "truncate",
                 headingClass,
+                isReasoning && thoughtFontSizeClassName,
+                workEntry.itemType === "command_execution" &&
+                  "font-mono text-(length:--font-size-code,var(--text-xs))",
               )}
             >
               {isReasoning && !expanded ? (
@@ -691,8 +702,8 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
             <span className="flex size-4 shrink-0 items-center justify-center" aria-hidden>
               <ChevronRightIcon
                 className={cn(
-                  "size-3 shrink-0 text-icon-muted opacity-70 transition-transform duration-200",
-                  expanded && "rotate-90",
+                  "size-3 shrink-0 text-icon-muted opacity-0 transition-[opacity,rotate] duration-200 group-hover/timeline-row:opacity-70 group-focus-within/timeline-row:opacity-70",
+                  expanded && "rotate-90 opacity-70",
                 )}
               />
             </span>
@@ -700,60 +711,71 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
         </>
       }
     >
-      {expanded && viewedImage && threadRef ? (
-        <WorkLogDetails kind="media">
-          <ChatMarkdownAssetImage
-            environmentId={threadRef.environmentId}
-            resource={viewedImage.resource}
-            alt={viewedImage.alt}
-            srcFragment={viewedImage.srcFragment}
-            workspaceRoot={workspaceRoot}
-            maxHeightRem={16}
-            onImageExpand={expandImage}
-          />
-        </WorkLogDetails>
-      ) : null}
-      {expanded && workEntry.questionAnswer ? (
-        <QuestionAnswerHistory answer={workEntry.questionAnswer} />
-      ) : null}
-      {expanded && isReasoning ? <ReasoningTraceContent entries={[workEntry]} /> : null}
-      {expanded &&
-      !isReasoning &&
-      !workEntry.questionAnswer &&
-      canExpandProjectedItem &&
-      (expandedBody ||
-        plainOutputFetches ||
-        (workEntry.projectedItem && plainOutput === undefined)) ? (
-        <WorkLogDetails kind="panel">
-          {workEntry.projectedItem && plainOutput === undefined ? (
-            <V2ItemInspector
-              onInitialOutputReady={onInitialOutputReady}
-              projectedItem={workEntry.projectedItem}
-              environmentId={ctx.activeThreadEnvironmentId}
-              cwd={ctx.markdownCwd}
-              workspaceRoot={workspaceRoot}
-              onOpenToolDiff={ctx.onOpenToolDiff}
-              onImageExpand={expandImage}
-              source={ctx.turnItemSource}
-            />
-          ) : (
-            <>
-              {expandedBody ? (
-                <pre className={toolCallExpandedBodyClassName}>{expandedBody}</pre>
-              ) : null}
-              {plainOutputFetches && workEntry.projectedItem ? (
-                <FetchedToolOutput
-                  onInitialOutputReady={onInitialOutputReady}
-                  projectedItem={workEntry.projectedItem}
-                  environmentId={ctx.activeThreadEnvironmentId}
+      <Collapsible open={expanded}>
+        <CollapsiblePanel
+          // The reveal scroll measures the opened output, so only closing animates height.
+          animate="close"
+          onTransitionEnd={(event) => {
+            if (!expanded && event.target === event.currentTarget) setDetailsMounted(false);
+          }}
+        >
+          <div className="transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none">
+            {viewedImage && threadRef ? (
+              <WorkLogDetails kind="media">
+                <ChatMarkdownAssetImage
+                  environmentId={threadRef.environmentId}
+                  resource={viewedImage.resource}
+                  alt={viewedImage.alt}
+                  srcFragment={viewedImage.srcFragment}
+                  workspaceRoot={workspaceRoot}
+                  maxHeightRem={16}
                   onImageExpand={expandImage}
-                  source={ctx.turnItemSource}
                 />
-              ) : null}
-            </>
-          )}
-        </WorkLogDetails>
-      ) : null}
+              </WorkLogDetails>
+            ) : null}
+            {workEntry.questionAnswer ? (
+              <QuestionAnswerHistory answer={workEntry.questionAnswer} />
+            ) : null}
+            {isReasoning ? <ReasoningTraceContent entries={[workEntry]} /> : null}
+            {!isReasoning &&
+            !workEntry.questionAnswer &&
+            canExpandProjectedItem &&
+            (expandedBody ||
+              plainOutputFetches ||
+              (workEntry.projectedItem && plainOutput === undefined)) ? (
+              <WorkLogDetails kind="panel">
+                {workEntry.projectedItem && plainOutput === undefined ? (
+                  <V2ItemInspector
+                    onInitialOutputReady={onInitialOutputReady}
+                    projectedItem={workEntry.projectedItem}
+                    environmentId={ctx.activeThreadEnvironmentId}
+                    cwd={ctx.markdownCwd}
+                    workspaceRoot={workspaceRoot}
+                    onOpenToolDiff={ctx.onOpenToolDiff}
+                    onImageExpand={expandImage}
+                    source={ctx.turnItemSource}
+                  />
+                ) : (
+                  <>
+                    {expandedBody ? (
+                      <pre className={toolCallExpandedBodyClassName}>{expandedBody}</pre>
+                    ) : null}
+                    {plainOutputFetches && workEntry.projectedItem ? (
+                      <FetchedToolOutput
+                        onInitialOutputReady={onInitialOutputReady}
+                        projectedItem={workEntry.projectedItem}
+                        environmentId={ctx.activeThreadEnvironmentId}
+                        onImageExpand={expandImage}
+                        source={ctx.turnItemSource}
+                      />
+                    ) : null}
+                  </>
+                )}
+              </WorkLogDetails>
+            ) : null}
+          </div>
+        </CollapsiblePanel>
+      </Collapsible>
     </WorkLogRow>
   );
 }

@@ -55,7 +55,7 @@ import { searchableMessageSegments } from "@purecode/shared/threadFindText";
 import { countThreadSearchOccurrences } from "@purecode/shared/threadSearch";
 import { collectThreadFindRanges } from "./threadFindHighlights";
 import { toastManager } from "../ui/toast";
-import { __setClientSettingsForTests } from "../../hooks/useSettings";
+import { __setClientSettingsForTests, persistClientSettingsPatch } from "../../hooks/useSettings";
 import type { CitedHistory } from "./citationProcedure";
 import type { TimelineNavigation } from "./timelineViewport";
 import { rememberTimelinePosition } from "./timelineScrollAnchoring";
@@ -543,6 +543,30 @@ describe("MessagesTimeline work rows", () => {
 });
 
 describe("MessagesTimeline messages", () => {
+  it("changes message text size without resizing the timeline controls", async () => {
+    setup();
+    __setClientSettingsForTests(DEFAULT_CLIENT_SETTINGS);
+    onTestFinished(() => __setClientSettingsForTests(DEFAULT_CLIENT_SETTINGS));
+    await using screen = await renderTimeline([
+      message("A user message"),
+      message("An assistant response", { role: "assistant" }, "response"),
+    ]);
+    const user = screen.getByText("A user message", { exact: true });
+    const reply = screen.getByText("An assistant response", { exact: true });
+    await expect.element(user).toBeVisible();
+    await expect.element(reply).toBeVisible();
+    const timeline = screen.container.querySelector<HTMLElement>(".messages-timeline-scroll")!;
+    const interfaceSize = getComputedStyle(timeline).fontSize;
+    const messageSize = (element: Element) => getComputedStyle(element).fontSize;
+    expect(messageSize(user.element())).toBe("14px");
+    expect(messageSize(reply.element())).toBe("14px");
+
+    await act(() => persistClientSettingsPatch({ fontSizeChat: 22 }, async () => {}));
+    expect(messageSize(user.element())).toBe("22px");
+    expect(messageSize(reply.element())).toBe("22px");
+    expect(getComputedStyle(timeline).fontSize).toBe(interfaceSize);
+  });
+
   it("settles when equally long messages have very different rendered heights", async () => {
     const props = baseProps();
     const tall = message("a\n\n".repeat(6000), { role: "assistant" }, "tall");

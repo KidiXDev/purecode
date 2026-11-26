@@ -1,11 +1,27 @@
 import { useMessages } from "gt-react";
-import { type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { cn } from "~/lib/utils";
 import { type TimestampFormat } from "@purecode/contracts/settings";
 import { formatChatTimestampTooltip, formatDayAwareTimestamp } from "../../timestampFormat";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 export const MESSAGE_HEADING_LEVEL = 3;
+
+const REVEAL_WINDOW_MS = 400;
+let revealedAt = Number.NEGATIVE_INFINITY;
+
+/** Call when a fold opens: the rows it reveals mount as separate timeline items. */
+export function markTimelineReveal() {
+  revealedAt = performance.now();
+}
+
+/** Scrolling also mounts rows; only rows mounted just after a fold opened fade in. */
+export function useTimelineRevealClassName() {
+  const [revealing] = useState(() => performance.now() - revealedAt < REVEAL_WINDOW_MS);
+  return revealing
+    ? "transition-[opacity,translate] duration-200 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
+    : undefined;
+}
 
 export function MessageAuthorHeading({ children }: { children: string }) {
   return <h3 className="sr-only select-none">{children}</h3>;
