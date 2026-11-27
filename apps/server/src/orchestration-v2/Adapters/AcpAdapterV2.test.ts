@@ -5403,7 +5403,7 @@ describe("AcpAdapterV2", () => {
         title: "Web search: purecode code",
         patterns: ["purecode code"],
         results: [
-          { url: "https://github.com/KidiXDev/purecode" },
+          { url: "https://example.com/purecode" },
           { url: "https://github.com/KidiXDev/purecode" },
         ],
       });

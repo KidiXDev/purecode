@@ -349,7 +349,7 @@ describe("filterComposerPullRequestMatches", () => {
       host: "github.com",
       number: 7,
       projectId: "project-1",
-      repository: "t3tools/purecode",
+      repository: "purecodetools/purecode",
       updatedAt: "2026-09-01T12:00:00.000Z",
     },
     {
@@ -363,21 +363,21 @@ describe("filterComposerPullRequestMatches", () => {
       host: "github.com",
       number: 27,
       projectId: "project-1",
-      repository: "t3tools/purecode",
+      repository: "purecodetools/purecode",
       updatedAt: "2026-09-02T12:00:00.000Z",
     },
     {
       host: "github.com",
       number: 27,
       projectId: "project-1",
-      repository: "t3tools/purecode",
+      repository: "purecodetools/purecode",
       updatedAt: "2026-09-01T13:00:00.000Z",
     },
     {
       host: "github.com",
       number: 70,
       projectId: "project-2",
-      repository: "t3tools/other",
+      repository: "purecodetools/other",
       updatedAt: "2026-09-04T12:00:00.000Z",
     },
   ];
@@ -388,7 +388,7 @@ describe("filterComposerPullRequestMatches", () => {
         keyOf: threadPullRequestKeyOf,
         entries,
         projectId: "project-1",
-        repository: "t3tools/purecode",
+        repository: "purecodetools/purecode",
         query: "7",
         limit: 10,
       }).map((entry) => entry.number),
@@ -400,21 +400,21 @@ describe("filterComposerPullRequestMatches", () => {
       host: "github.com",
       number: 7,
       projectId: "project-1",
-      repository: "t3tools/purecode",
+      repository: "purecodetools/purecode",
       updatedAt: "2020-01-01T00:00:00.000Z",
     };
     const newerSubstringMatches = Array.from({ length: 12 }, (_unused, index) => ({
       host: "github.com",
       number: 700 + index,
       projectId: "project-1",
-      repository: "t3tools/purecode",
+      repository: "purecodetools/purecode",
       updatedAt: `2026-09-${String(index + 1).padStart(2, "0")}T12:00:00.000Z`,
     }));
     const matches = filterComposerPullRequestMatches({
       keyOf: threadPullRequestKeyOf,
       entries: [...newerSubstringMatches, exact],
       projectId: "project-1",
-      repository: "t3tools/purecode",
+      repository: "purecodetools/purecode",
       query: "7",
       limit: 10,
     });

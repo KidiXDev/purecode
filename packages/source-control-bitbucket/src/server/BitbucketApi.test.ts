@@ -331,7 +331,7 @@ it.effect.each([false, true])(
                   baseUrl: "https://bitbucket.org",
                 },
                 remoteName: "upstream",
-                remoteUrl: "git@bitbucket.org:PingDotGG/PureCode.git",
+                remoteUrl: "git@bitbucket.org:KidiXDev/PureCode.git",
               },
             }
           : {}),

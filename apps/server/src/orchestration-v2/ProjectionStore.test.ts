@@ -1718,7 +1718,7 @@ it.effect("SQL shells flag only an active turn blocked solely on PureCode thread
       id: TurnItemId.make("item:thread-wait:active"),
       runId: run.id,
       type: "dynamic_tool" as const,
-      toolName: "mcp__purecode__t3_thread_wait",
+      toolName: "mcp__purecode__purecode_thread_wait",
       input: { threadId: "child-thread" },
       status: "running" as const,
     };
@@ -12016,9 +12016,9 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
       });
       const link = {
         host: "github.com",
-        repository: "KidiXDev/purecode",
+        repository: "kidixdev/purecode",
         number: 7,
-        url: "https://github.com/KidiXDev/purecode/pull/7",
+        url: "https://github.com/kidixdev/purecode/pull/7",
         source: "agent" as const,
         linkedAt: DateTime.formatIso(at),
         snapshot: null,
@@ -12062,7 +12062,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
       ]);
       assert.deepEqual((yield* store.getThreadShell(threadId))?.pendingBackgroundTasks, [
         {
-          taskId: "pull-request-watch:github.com/KidiXDev/purecode#7",
+          taskId: "pull-request-watch:github.com/kidixdev/purecode#7",
           description: "Watching pull request #7",
           kind: "monitor",
           awaited: true,

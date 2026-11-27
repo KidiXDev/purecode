@@ -742,11 +742,11 @@ it("lists link tools only while a case turns the beta on, and sends chips as Pur
   });
   assert.notInclude(
     off.purecode.map((tool) => tool.name),
-    "mcp__purecode__t3_environment_link",
+    "mcp__purecode__purecode_environment_link",
   );
   assert.include(
     on.purecode.map((tool) => tool.name),
-    "mcp__purecode__t3_environment_link",
+    "mcp__purecode__purecode_environment_link",
   );
 
   const testCase: McpToolUseCase = {
@@ -1904,7 +1904,7 @@ it.effect("builds the secrets cases, each citing a finding and grading secret ha
       );
       assert.match(
         String(testCase.source?.finding ?? testCase.source?.issue),
-        /^(?:secret-field-2026-1[01] |pingdotgg\/purecode#\d+$)/,
+        /^(?:secret-field-2026-1[01] |KidiXDev\/purecode#\d+$)/,
         testCase.id,
       );
       assert.isTrue(testCase.expect.secret?.chatAsk, testCase.id);

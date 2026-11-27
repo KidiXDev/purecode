@@ -1447,8 +1447,8 @@ const program = Effect.gen(function* () {
                 type: "search",
                 query: "purecode code",
                 sources: [
-                  { type: "url", url: "https://github.com/KidiXDev/purecode" },
-                  { type: "url", url: "https://github.com/KidiXDev/purecode" },
+                  { type: "url", url: "https://example.com/purecode" },
+                  { type: "url", url: "https://example.com/purecode" },
                   { type: "url", url: "https://github.com/KidiXDev/purecode" },
                 ],
               },

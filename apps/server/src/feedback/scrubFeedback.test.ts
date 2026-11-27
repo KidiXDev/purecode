@@ -17,9 +17,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "known values only as whole words",
-      "purecode_feedback failed for purecode and Bob, not bobcat",
-      ["purecode", "Bob", "x"],
-      "purecode_feedback failed for purecode and [redacted], not bobcat",
+      "purecode_feedback failed for jo and Bob, not bobcat",
+      ["jo", "Bob", "x"],
+      "purecode_feedback failed for jo and [redacted], not bobcat",
     ],
     [
       "URLs with credentials before emails inside them",
@@ -142,10 +142,10 @@ describe("scrubFeedback", () => {
       'Opened [redacted]\nand "[redacted]" then',
     ],
     [
-      "a two-letter username such as purecode",
-      "purecode thread send failed for purecode",
-      ["purecode"],
-      "purecode thread send failed for purecode",
+      "a two-letter username such as jo",
+      "jo thread send failed for jo",
+      ["jo"],
+      "jo thread send failed for jo",
     ],
     ["a 1,200-character adversarial path", `/a/b${" x/".repeat(398)}`, [], "[redacted]"],
   ])("scrubs %s", (_, text, sensitive, expected) => {

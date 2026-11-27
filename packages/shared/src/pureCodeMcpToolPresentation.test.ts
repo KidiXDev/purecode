@@ -13,9 +13,8 @@ describe("resolvePureCodeMcpToolPresentation", () => {
       const presentation = resolvePureCodeMcpToolPresentation(tool);
       for (const prefix of [
         "mcp__purecode__",
-        "mcp__purecode__",
-        "mcp__purecode__",
-        "PureCode-code.",
+        "MCP__PureCode__",
+        "PureCode.",
         "purecode.",
         "purecode-direct.",
         "mcp__purecode_direct__",
@@ -60,7 +59,7 @@ describe("resolvePureCodeMcpToolDefinition", () => {
 
 describe("resolveT3McpSummaryAction", () => {
   it("summarizes an action tool by the action each call ran", () => {
-    expect(resolveT3McpSummaryAction("mcp__purecode__t3_queue", { action: "list" })).toBe(
+    expect(resolveT3McpSummaryAction("mcp__purecode__purecode_queue", { action: "list" })).toBe(
       "queue-list",
     );
     expect(resolveT3McpSummaryAction("purecode_queue", { action: "edit" })).toBe("queue-edit");

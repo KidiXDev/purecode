@@ -250,7 +250,7 @@ export const makeAcpClientTerminals = Effect.fn("makeAcpClientTerminals")(functi
           const inheritedEnvironment = Object.fromEntries(
             Object.entries(options.environment ?? (yield* HostProcess.Environment)).filter(
               ([name]) =>
-                !name.toUpperCase().startsWith("PureCode_ACP_MCP_") &&
+                !name.toUpperCase().startsWith("PURECODE_ACP_MCP_") &&
                 name.toUpperCase() !== "PURECODE_THREAD_ID",
             ),
           );

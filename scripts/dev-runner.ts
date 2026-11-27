@@ -341,8 +341,8 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
 
   // Managed PureCode service shells leak launcher variables that make dev servers fail version checks.
   // Dev-runner servers are never launcher-managed (serviceLauncherClient.ts resolveStartup).
-  delete output.PureCode_SERVICE_LAUNCHER_CONTEXT;
-  delete output.PureCode_BOOT_SERVICE_UNIT;
+  delete output.PURECODE_SERVICE_LAUNCHER_CONTEXT;
+  delete output.PURECODE_BOOT_SERVICE_UNIT;
 
   // Each worktree has its own state, so a dev server would count as a new
   // install of the developer's real accounts. Set it explicitly to opt in.

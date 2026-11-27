@@ -604,11 +604,11 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       );
 
       expect(resolved).toMatchObject({
-        otlpTracesUrl: "http://localhost:4318/v1/traces",
-        otlpTracesSource: "bootstrap",
-        otlpMetricsSource: "bootstrap",
+        otlpLogsUrl: "http://localhost:4318/v1/logs",
         otlpLogsSource: "bootstrap",
       });
+      expect(resolved.otlpTracesUrl).toBeUndefined();
+      expect(resolved.otlpMetricsUrl).toBeUndefined();
     }),
   );
 
@@ -642,11 +642,11 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       );
 
       expect(resolved).toMatchObject({
-        otlpTracesUrl: "http://localhost:4318/v1/traces",
-        otlpTracesSource: "settings",
-        otlpMetricsSource: "settings",
+        otlpLogsUrl: "http://localhost:4318/v1/logs",
         otlpLogsSource: "settings",
       });
+      expect(resolved.otlpTracesUrl).toBeUndefined();
+      expect(resolved.otlpMetricsUrl).toBeUndefined();
     }),
   );
 
@@ -718,7 +718,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
           derivedPaths.settingsPath,
           `${JSON.stringify({
             observability: {
-              otlpTracesUrl: "http://localhost:4318/v1/traces",
+              otlpLogsUrl: "http://localhost:4318/v1/logs",
             },
           })}\n`,
         );
@@ -754,7 +754,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         );
 
         expect(resolved.otelEnvironment.disabled).toBe(false);
-        expect(resolved.otlpTracesUrl).toBe("http://localhost:4318/v1/traces");
+        expect(resolved.otlpLogsUrl).toBe("http://localhost:4318/v1/logs");
       }),
   );
 
@@ -851,7 +851,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
               ConfigProvider.fromEnv({
                 env: {
                   PURECODE_OTLP_HEADERS: "authorization=Bearer abc==, x-tenant=purecode",
-                  PURECODE_OTLP_TRACES_URL: "http://collector.internal:4318",
+                  PURECODE_OTLP_LOGS_URL: "http://collector.internal:4318",
                 },
               }),
             ),
@@ -860,11 +860,11 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
         ),
       );
 
-      expect(resolved.otlpTracesExport.headers).toEqual({
+      expect(resolved.otlpLogsExport.headers).toEqual({
         authorization: "Bearer abc==",
         "x-tenant": "purecode",
       });
-      expect(resolved.otlpTracesUrl).toBe("http://collector.internal:4318");
+      expect(resolved.otlpLogsUrl).toBe("http://collector.internal:4318");
     }),
   );
 
@@ -929,7 +929,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
   );
 
   it.effect(
-    "resolves each signal's endpoint through PURECODE_OTLP_*_URL, an OTEL endpoint, the bootstrap envelope, and persisted Settings, in that order",
+    "resolves the logs endpoint past an empty bootstrap URL to persisted Settings and exports no traces or metrics",
     () =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
@@ -978,20 +978,10 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
           ),
         );
 
-        expect(resolved.otlpTracesUrl).toBe("http://purecode:4318/v1/traces");
-        expect(resolved.otlpTracesExport.headers).toEqual({ "x-key": "secret" });
-        expect(resolved.otlpMetricsUrl).toBe("http://otel-metrics:4318/custom");
-        expect(resolved.otlpMetricsExport).toEqual({
-          ...DEFAULT_SIGNAL_EXPORT,
-          protocol: "http/protobuf",
-          headers: { "x-key": "otel" },
-        });
+        expect(resolved.otlpTracesUrl).toBeUndefined();
+        expect(resolved.otlpMetricsUrl).toBeUndefined();
         expect(resolved.otlpLogsUrl).toBe("http://settings:4318/v1/logs");
         expect(resolved.otlpLogsExport.headers).toEqual({ "x-key": "secret" });
-        expect(resolved).toMatchObject({
-          otlpTracesVariable: "PURECODE_OTLP_TRACES_URL",
-          otlpMetricsVariable: "OTEL_EXPORTER_OTLP_METRICS_ENDPOINT",
-        });
         expect(resolved.otlpLogsVariable).toBeUndefined();
       }),
   );
@@ -1041,7 +1031,7 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
           ),
         );
 
-        expect(resolved.otlpTracesUrl).toBe("http://purecode:4318/v1/traces");
+        expect(resolved.otlpTracesUrl).toBeUndefined();
         expect(resolved.otlpMetricsUrl).toBeUndefined();
         expect(resolved.otlpLogsUrl).toBeUndefined();
       }),

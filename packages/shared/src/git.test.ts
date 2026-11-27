@@ -19,19 +19,19 @@ import {
 describe("normalizeGitRemoteUrl", () => {
   it("canonicalizes equivalent GitHub remotes across protocol variants", () => {
     expect(normalizeGitRemoteUrl("git@github.com:PureCodeTools/PureCode.git")).toBe(
-      "github.com/t3tools/purecode",
+      "github.com/purecodetools/purecode",
     );
     expect(normalizeGitRemoteUrl("https://github.com/PureCodeTools/PureCode.git")).toBe(
-      "github.com/t3tools/purecode",
+      "github.com/purecodetools/purecode",
     );
     expect(normalizeGitRemoteUrl("ssh://git@github.com/PureCodeTools/PureCode")).toBe(
-      "github.com/t3tools/purecode",
+      "github.com/purecodetools/purecode",
     );
     expect(
       normalizeGitRemoteUrl("https://github.com/PureCodeTools/PureCode.git?view=compact"),
-    ).toBe("github.com/t3tools/purecode");
+    ).toBe("github.com/purecodetools/purecode");
     expect(normalizeGitRemoteUrl("https://github.com/PureCodeTools/PureCode.git#section")).toBe(
-      "github.com/t3tools/purecode",
+      "github.com/purecodetools/purecode",
     );
     expect(normalizeGitRemoteUrl("https://code.example.test/team/%C3%84pp.git")).toBe(
       normalizeGitRemoteUrl("git@code.example.test:team/Äpp.git"),
@@ -53,10 +53,10 @@ describe("normalizeGitRemoteUrl", () => {
 
   it("preserves nested group paths for providers like GitLab", () => {
     expect(normalizeGitRemoteUrl("git@gitlab.com:PureCodeTools/platform/PureCode.git")).toBe(
-      "gitlab.com/t3tools/platform/purecode",
+      "gitlab.com/purecodetools/platform/purecode",
     );
     expect(normalizeGitRemoteUrl("https://gitlab.com/PureCodeTools/platform/PureCode.git")).toBe(
-      "gitlab.com/t3tools/platform/purecode",
+      "gitlab.com/purecodetools/platform/purecode",
     );
   });
 
@@ -263,10 +263,9 @@ describe("isTemporaryWorktreeBranch", () => {
     );
   });
 
-  it("matches legacy purecode temporary worktree refs", () => {
+  it("matches temporary worktree refs with either separator, but not UUID suffixes", () => {
     expect(isTemporaryWorktreeBranch("purecode/deadbeef")).toBe(true);
     expect(isTemporaryWorktreeBranch("purecode-deadbeef")).toBe(true);
-    expect(isTemporaryWorktreeBranch("purecode/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12")).toBe(true);
     expect(
       isTemporaryWorktreeBranch(`${WORKTREE_BRANCH_PREFIX}/f4ae4e0e-f971-4d48-b4f2-9cf0aa54ab12`),
     ).toBe(false);

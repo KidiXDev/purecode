@@ -9,7 +9,7 @@ describe("GitHub change request URLs", () => {
   it("reads a pull request on any host, lower-casing host and repository", () => {
     expect(parse("https://github.com/PureCodeTools/PureCode/pull/123/files?w=1#diff")).toEqual({
       host: "github.com",
-      repository: "t3tools/purecode",
+      repository: "purecodetools/purecode",
       number: 123,
       repositoryUrl: "https://github.com/PureCodeTools/PureCode",
     });
@@ -23,12 +23,12 @@ describe("GitHub change request URLs", () => {
 
   it("claims only the two-segment pull route", () => {
     for (const url of [
-      "https://github.com/t3tools/purecode/issues/123",
-      "https://github.com/t3tools/purecode/pulls/123",
-      "https://github.com/t3tools/purecode/pull/abc",
-      "https://github.com/t3tools/purecode/pull/0",
+      "https://github.com/purecodetools/purecode/issues/123",
+      "https://github.com/purecodetools/purecode/pulls/123",
+      "https://github.com/purecodetools/purecode/pull/abc",
+      "https://github.com/purecodetools/purecode/pull/0",
       "https://github.com/group/sub/repo/pull/1",
-      "ftp://github.com/t3tools/purecode/pull/1",
+      "ftp://github.com/purecodetools/purecode/pull/1",
     ]) {
       expect(parse(url), url).toBeNull();
     }

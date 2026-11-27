@@ -53,7 +53,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const resolvedCwd = NodeFS.realpathSync.native(cwd);
 
       expect(identity).not.toBeNull();
-      expect(identity?.canonicalKey).toBe("github.com/t3tools/purecode");
+      expect(identity?.canonicalKey).toBe("github.com/purecodetools/purecode");
       expect(normalizeResolvedPath(resolvedIdentityRoot)).toBe(normalizeResolvedPath(resolvedCwd));
       expect(identity?.displayName).toBe("PureCodeTools/purecode");
       expect(identity?.provider).toBe("github");
@@ -76,7 +76,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
-      expect(identity?.canonicalKey).toBe("github.com/t3tools/purecode");
+      expect(identity?.canonicalKey).toBe("github.com/purecodetools/purecode");
       expect(identity?.provider).toBe("github");
       expect(identity?.displayName).toBe("PureCodeTools/purecode");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
@@ -145,7 +145,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
-      expect(identity?.canonicalKey).toBe("github.com/t3tools/purecode");
+      expect(identity?.canonicalKey).toBe("github.com/purecodetools/purecode");
       expect(identity?.provider).toBe("github");
       expect(identity?.displayName).toBe("PureCodeTools/purecode");
       expect(identity?.locator).toEqual({
@@ -163,7 +163,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
 
       const shorthandIdentity = yield* resolver.resolve(shorthandCwd);
 
-      expect(shorthandIdentity?.canonicalKey).toBe("github.com/t3tools/purecode");
+      expect(shorthandIdentity?.canonicalKey).toBe("github.com/purecodetools/purecode");
       expect(shorthandIdentity?.provider).toBe("github");
       expect(shorthandIdentity?.locator.remoteUrl).toBe(
         "https://github.com/PureCodeTools/purecode.git",
@@ -219,7 +219,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
-      expect(identity?.canonicalKey).toBe("github.com/t3tools/purecode");
+      expect(identity?.canonicalKey).toBe("github.com/purecodetools/purecode");
       expect(identity?.locator.remoteUrl).toBe("git@github.com:PureCodeTools/purecode.git");
       expect(identity?.locator.remoteName).toBe("origin");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
@@ -299,7 +299,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         const resolvedRepoRoot = NodeFS.realpathSync.native(repoRoot);
 
         expect(identity).not.toBeNull();
-        expect(identity?.canonicalKey).toBe("github.com/t3tools/purecode");
+        expect(identity?.canonicalKey).toBe("github.com/purecodetools/purecode");
         expect(normalizeResolvedPath(resolvedIdentityRoot)).toBe(
           normalizeResolvedPath(resolvedRepoRoot),
         );
@@ -344,7 +344,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
 
         const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
         const checkoutIdentity = yield* resolver.resolve(checkout);
-        expect(checkoutIdentity?.canonicalKey).toBe("github.com/t3tools/purecode");
+        expect(checkoutIdentity?.canonicalKey).toBe("github.com/purecodetools/purecode");
         const resolvedBareGitDir = NodeFS.realpathSync.native(bareGitDir);
         const projectRoots = layout === "dot-bare" ? [root, bareGitDir] : [root];
 
@@ -434,7 +434,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
 
       const mixedIdentity = yield* resolver.resolve(mixedDir);
       expect(mixedIdentity?.locator.remoteName).toBe("mirror");
-      expect(mixedIdentity?.canonicalKey).toBe("github.com/t3tools/purecode");
+      expect(mixedIdentity?.canonicalKey).toBe("github.com/purecodetools/purecode");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
 
@@ -461,7 +461,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
         const initialIdentity = yield* resolver.resolve(cwd);
         expect(initialIdentity?.canonicalKey).toBe(
-          change === "add" ? "github.com/julius/purecode" : "github.com/t3tools/previous",
+          change === "add" ? "github.com/julius/purecode" : "github.com/purecodetools/previous",
         );
 
         yield* git(cwd, [
@@ -475,7 +475,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
 
         expect(identity).not.toBeNull();
         expect(identity?.locator.remoteName).toBe("upstream");
-        expect(identity?.canonicalKey).toBe("github.com/t3tools/purecode");
+        expect(identity?.canonicalKey).toBe("github.com/purecodetools/purecode");
         expect(identity?.displayName).toBe("PureCodeTools/purecode");
         expect(yield* resolver.resolve(cwd)).toEqual(identity);
       }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
@@ -495,7 +495,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
-      expect(identity?.canonicalKey).toBe("github.com/t3tools/purecode");
+      expect(identity?.canonicalKey).toBe("github.com/purecodetools/purecode");
       expect(identity?.displayName).toBe("PureCodeTools/purecode");
       expect(identity?.origin).toEqual({
         canonicalKey: "github.com/julius/purecode-fork",
@@ -538,9 +538,9 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       yield* git(cwd, ["remote", "add", "fork", "https://github.com/julius/purecode-fork.git"]);
       yield* git(cwd, ["remote", "add", "main", "https://github.com/PureCodeTools/purecode.git"]);
       yield* git(cwd, ["remote", "add", "upstream", "https://github.com/other/purecode.git"]);
-      yield* git(cwd, ["config", "remote.fork.gh-resolved", "t3tools/purecode"]);
+      yield* git(cwd, ["config", "remote.fork.gh-resolved", "purecodetools/purecode"]);
       const parent = yield* resolveFresh();
-      expect(parent?.canonicalKey).toBe("github.com/t3tools/purecode");
+      expect(parent?.canonicalKey).toBe("github.com/purecodetools/purecode");
       expect(parent?.locator).toEqual({
         source: "git-remote",
         remoteName: "main",
@@ -613,7 +613,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const identity = yield* resolver.resolve(cwd);
 
       expect(identity).not.toBeNull();
-      expect(identity?.canonicalKey).toBe("gitlab.com/t3tools/platform/purecode");
+      expect(identity?.canonicalKey).toBe("gitlab.com/purecodetools/platform/purecode");
       expect(identity?.displayName).toBe("PureCodeTools/platform/purecode");
       expect(identity?.owner).toBe("PureCodeTools");
       expect(identity?.name).toBe("purecode");

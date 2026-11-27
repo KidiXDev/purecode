@@ -242,7 +242,7 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
-                PURECODE_DESKTOP_LAUNCHER_PATH: " /opt/PureCode/purecode ",
+                PURECODE_DESKTOP_LAUNCHER_PATH: " /opt/Pure Code/purecode ",
               }),
             ),
           ),
@@ -250,7 +250,7 @@ describe("DesktopPreReadyPlatform", () => {
         const entry = writeFileSyncMock.mock.calls.find(
           ([path]) => path === "/xdg/applications/io.github.kidixdev.purecode.desktop",
         )?.[1];
-        assert.include(entry, 'Exec="/opt/PureCode/purecode" %U');
+        assert.include(entry, 'Exec="/opt/Pure Code/purecode" %U');
       }),
     ).pipe(Effect.ensuring(Effect.sync(() => vi.unstubAllEnvs())));
   });

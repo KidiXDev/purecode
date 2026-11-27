@@ -432,7 +432,7 @@ const makeHarness = Effect.fn("test.make_boot_service_harness")(function* (
                   : { PATH: environmentPath }),
                 ...(insideService
                   ? {
-                      PureCode_BOOT_SERVICE_UNIT:
+                      PURECODE_BOOT_SERVICE_UNIT:
                         platform === "win32" ? "purecode-task.xml" : "purecode.service",
                     }
                   : {}),
@@ -1392,7 +1392,7 @@ process.disconnect();
         "--quiet",
         `--property=StandardOutput=append:${plan.logPath}`,
         `--property=StandardError=append:${plan.logPath}`,
-        "--setenv=PureCode_BOOT_SERVICE_UNIT=",
+        "--setenv=PURECODE_BOOT_SERVICE_UNIT=",
         pinnedRuntimePaths(path, baseDir, "1.2.4", "linux").entryPath,
         "service",
         "install",

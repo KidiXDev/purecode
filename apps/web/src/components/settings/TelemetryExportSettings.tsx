@@ -187,8 +187,8 @@ function TelemetryExportForm() {
       >
         <p className="text-xs text-muted-foreground">
           <T>
-            Send traces, metrics, and logs to an OTLP HTTP receiver. Restart the server to apply.
-            Environment variables override these settings.
+            Send logs to an OTLP HTTP receiver. Restart the server to apply. Environment variables
+            override these settings.
           </T>
         </p>
         {!canEdit && (

@@ -1,9 +1,0 @@
-src/
-pkg/
-*.AppImage
-*.pkg.tar.zst
-.SRCINFO
-purecode-bin-*.png
-purecode-bin-*-LICENSE
-purecode-nightly-bin-*.png
-purecode-nightly-bin-*-LICENSE

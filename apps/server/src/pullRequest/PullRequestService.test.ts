@@ -522,7 +522,7 @@ it.effect("reads nothing from a host with no implementation, but reports it", ()
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
         project({ id: "p2", title: "notes", workspaceRoot: "/b" }),
         project({
@@ -549,7 +549,7 @@ it.effect("reads nothing from a host with no implementation, but reports it", ()
 
     const result = yield* service.list({ state: "open" });
 
-    assert.deepStrictEqual(listed, ["KidiXDev/purecode"]);
+    assert.deepStrictEqual(listed, ["kidixdev/purecode"]);
     assert.strictEqual(result.entries[0]?.provider, "github");
     assert.deepStrictEqual(
       result.providers.map((summary) => ({
@@ -619,7 +619,7 @@ it.effect("says where each repository carries on, and from nothing it has run ou
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
         project({ id: "p2", title: "web", workspaceRoot: "/b", repository: "acme/web" }),
       ],
@@ -628,7 +628,7 @@ it.effect("says where each repository carries on, and from nothing it has run ou
           listChangeRequests: ({ repository }) =>
             Effect.succeed({
               items: [changeRequest(1, "2026-07-02T00:00:00Z")],
-              truncated: repository === "KidiXDev/purecode",
+              truncated: repository === "kidixdev/purecode",
               continues: true,
             }),
         }),
@@ -638,7 +638,7 @@ it.effect("says where each repository carries on, and from nothing it has run ou
     const result = yield* service.list({ state: "open" });
 
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com KidiXDev/purecode": "2026-07-02T00:00:00Z|1|1",
+      "github.com kidixdev/purecode": "2026-07-02T00:00:00Z|1|1",
     });
   }),
 );
@@ -745,7 +745,7 @@ it.effect("keeps a row already sent at the boundary instant from arriving twice"
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
       ],
       providers: [
@@ -766,7 +766,7 @@ it.effect("keeps a row already sent at the boundary instant from arriving twice"
 
     const result = yield* service.list({
       state: "open",
-      cursors: { "github.com KidiXDev/purecode": "2026-07-02T00:00:00Z|1|7" },
+      cursors: { "github.com kidixdev/purecode": "2026-07-02T00:00:00Z|1|7" },
     });
 
     assert.deepStrictEqual(
@@ -774,7 +774,7 @@ it.effect("keeps a row already sent at the boundary instant from arriving twice"
       [8, 9],
     );
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com KidiXDev/purecode": "2026-07-01T00:00:00Z|3|9",
+      "github.com kidixdev/purecode": "2026-07-01T00:00:00Z|3|9",
     });
   }),
 );
@@ -787,7 +787,7 @@ it.effect("keeps the earlier exclusions when a slice ends on the instant it bega
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
       ],
       providers: [
@@ -807,7 +807,7 @@ it.effect("keeps the earlier exclusions when a slice ends on the instant it bega
 
     const result = yield* service.list({
       state: "open",
-      cursors: { "github.com KidiXDev/purecode": "2026-07-02T00:00:00Z|1|6" },
+      cursors: { "github.com kidixdev/purecode": "2026-07-02T00:00:00Z|1|6" },
     });
 
     assert.deepStrictEqual(
@@ -815,7 +815,7 @@ it.effect("keeps the earlier exclusions when a slice ends on the instant it bega
       [7, 8],
     );
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com KidiXDev/purecode": "2026-07-02T00:00:00Z|3|6,7,8",
+      "github.com kidixdev/purecode": "2026-07-02T00:00:00Z|3|6,7,8",
     });
   }),
 );
@@ -828,7 +828,7 @@ it.effect("calls a transient viewer failure a failed operation, not a signed-out
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
       ],
       providers: [
@@ -860,7 +860,7 @@ it.effect("reports an unusable host over a merely failing one", () =>
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
         project({
           id: "p2",
@@ -954,7 +954,7 @@ it.effect("retains an unavailable host's summary when it is the only queried hos
             id: "p1",
             title: "purecode",
             workspaceRoot: "/a",
-            repository: "KidiXDev/purecode",
+            repository: "kidixdev/purecode",
           }),
         ],
         providers: [
@@ -1121,13 +1121,13 @@ it.effect("reads a repository once when several worktrees share it", () =>
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
         project({
           id: "p2",
           title: "purecode worktree",
           workspaceRoot: "/b",
-          repository: "PingDotGG/PureCode",
+          repository: "KidiXDev/PureCode",
         }),
       ],
       providers: [
@@ -1160,7 +1160,7 @@ it.effect("keeps healthy repositories when one of them cannot be read", () =>
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
         project({ id: "p2", title: "broken", workspaceRoot: "/b", repository: "pingdotgg/broken" }),
       ],
@@ -1197,13 +1197,13 @@ it.effect("offers each label once across repositories, despite one that cannot b
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
         project({
           id: "p5",
           title: "purecode worktree",
           workspaceRoot: "/e",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
         project({
           id: "p2",
@@ -1228,7 +1228,7 @@ it.effect("offers each label once across repositories, despite one that cannot b
               ? Effect.fail(requestFailed)
               : Effect.succeed({
                   items:
-                    input.repository === "KidiXDev/purecode"
+                    input.repository === "kidixdev/purecode"
                       ? [
                           { name: "size:XL", color: "d93f0b" },
                           { name: "bug", color: "d73a4a" },
@@ -1249,7 +1249,7 @@ it.effect("offers each label once across repositories, despite one that cannot b
       result.labels.map((label) => label.name),
       ["bug", "size:XL"],
     );
-    assert.strictEqual(reads.filter((repository) => repository === "KidiXDev/purecode").length, 1);
+    assert.strictEqual(reads.filter((repository) => repository === "kidixdev/purecode").length, 1);
     assert.strictEqual(result.truncated, false);
   }),
 );
@@ -1263,7 +1263,7 @@ it.effect("puts the author a query names exactly ahead of those it only begins",
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
       ],
       providers: [
@@ -1303,9 +1303,9 @@ it.effect("ranks references by number, keeping the host's recent-first order", (
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
-        project({ id: "p2", title: "tree", workspaceRoot: "/b", repository: "KidiXDev/purecode" }),
+        project({ id: "p2", title: "tree", workspaceRoot: "/b", repository: "kidixdev/purecode" }),
       ],
       providers: [
         fakePullRequestProvider(SourceControlProviderKind.make("github"), {
@@ -2170,7 +2170,7 @@ it.effect("refuses a repository that does not belong to the requested project", 
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
       ],
       providers: [fakePullRequestProvider(SourceControlProviderKind.make("github"))],
@@ -3210,7 +3210,7 @@ it.effect("reads a host's repositories in one search, and files the rows back un
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
         project({ id: "p2", title: "web", workspaceRoot: "/b", repository: "acme/web" }),
         project({
@@ -3232,7 +3232,7 @@ it.effect("reads a host's repositories in one search, and files the rows back un
             return Effect.succeed({
               items: [
                 batchedChangeRequest(1, "acme/web", "2026-07-03T00:00:00Z"),
-                batchedChangeRequest(2, "KidiXDev/purecode", "2026-07-02T00:00:00Z"),
+                batchedChangeRequest(2, "kidixdev/purecode", "2026-07-02T00:00:00Z"),
               ],
               truncated: false,
             });
@@ -3253,7 +3253,7 @@ it.effect("reads a host's repositories in one search, and files the rows back un
 
     const result = yield* service.list({ state: "open" });
 
-    assert.deepStrictEqual(asked, [["KidiXDev/purecode", "acme/web"]]);
+    assert.deepStrictEqual(asked, [["kidixdev/purecode", "acme/web"]]);
     assert.deepStrictEqual(separately, ["group/project"]);
     assert.deepStrictEqual(
       result.entries.map((entry) => [entry.projectId, entry.number]),
@@ -3273,7 +3273,7 @@ it.effect("carries every repository of a slice on from the oldest row in it", ()
           id: "p1",
           title: "purecode",
           workspaceRoot: "/a",
-          repository: "KidiXDev/purecode",
+          repository: "kidixdev/purecode",
         }),
         project({ id: "p2", title: "web", workspaceRoot: "/b", repository: "acme/web" }),
         project({ id: "p3", title: "docs", workspaceRoot: "/c", repository: "acme/docs" }),
@@ -3284,7 +3284,7 @@ it.effect("carries every repository of a slice on from the oldest row in it", ()
             Effect.succeed({
               items: [
                 batchedChangeRequest(1, "acme/web", "2026-07-03T00:00:00Z"),
-                batchedChangeRequest(2, "KidiXDev/purecode", "2026-07-02T00:00:00Z"),
+                batchedChangeRequest(2, "kidixdev/purecode", "2026-07-02T00:00:00Z"),
                 batchedChangeRequest(3, "acme/web", "2026-07-02T00:00:00Z"),
               ],
               truncated: true,
@@ -3298,7 +3298,7 @@ it.effect("carries every repository of a slice on from the oldest row in it", ()
 
     assert.isTrue(result.truncated);
     assert.deepStrictEqual(result.nextCursors, {
-      "github.com KidiXDev/purecode": "2026-07-02T00:00:00Z|1|2",
+      "github.com kidixdev/purecode": "2026-07-02T00:00:00Z|1|2",
       "github.com acme/web": "2026-07-02T00:00:00Z|2|3",
     });
   }),
@@ -5399,7 +5399,7 @@ it.effect(
             id: "p1",
             title: "purecode",
             workspaceRoot: "/a",
-            repository: "KidiXDev/purecode",
+            repository: "kidixdev/purecode",
           }),
         ],
         providers: [
@@ -5442,7 +5442,7 @@ it.effect(
           }),
         ],
       });
-      const ref = { projectId: "p1" as ProjectId, repository: "KidiXDev/purecode", number: 1 };
+      const ref = { projectId: "p1" as ProjectId, repository: "kidixdev/purecode", number: 1 };
 
       yield* service.diff(ref);
       yield* service.diff({ ...ref, cursor: "2" });

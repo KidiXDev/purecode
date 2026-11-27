@@ -316,21 +316,17 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
     }).pipe(Effect.provide(layerServerSettings())),
   );
 
-  it.effect("sends clients a known secret provider's config but never an unknown kind's", () =>
+  it.effect("never sends clients the config of a secret provider kind it has not loaded", () =>
     Effect.gen(function* () {
       const settings = yield* decodeServerSettings({
         secretProviders: {
-          personal: { kind: "one_password", label: "Personal", config: { account: "my" } },
           vault: { kind: "openbao", label: "Vault", config: { token: "bao-token" } },
         },
       });
       assert.deepStrictEqual<unknown>(
         ServerSettingsModule.redactServerSettingsForClient(settings, { secretReferences: true })
           .secretProviders,
-        {
-          personal: { kind: "one_password", label: "Personal", config: { account: "my" } },
-          vault: { kind: "openbao", label: "Vault" },
-        },
+        { vault: { kind: "openbao", label: "Vault" } },
       );
     }),
   );
@@ -1936,10 +1932,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       const openCode = ProviderInstanceId.make("opencode");
       const hub = UsageLimitSourceId.make("hub");
       const router = ProviderInstanceId.make("openrouter");
-      const reference = {
-        provider: SecretProviderId.make("personal"),
-        reference: "op://Private/Hub/key",
-      };
       const patch = (input: {
         readonly serverUrl: string;
         readonly hubUrl: string;
@@ -1986,11 +1978,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         settings.textGenerators[router]?.apiKey,
       ];
       const kept = (secret: SettingsSecretValue) => [secret, secret, secret];
-      yield* decodeServerSettingsPatch({
-        secretProviders: {
-          personal: { kind: "one_password", label: "Personal", config: { account: "my" } },
-        },
-      }).pipe(Effect.flatMap(service.updateSettings));
 
       yield* service.updateSettings(patch({ ...saved, secret: "saved-fixture" }));
       assert.deepEqual(
@@ -2004,12 +1991,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
       assert.deepEqual(
         secrets(yield* service.updateSettings(patch({ ...saved, secret: "typed-fixture" }))),
         kept("typed-fixture"),
-      );
-
-      yield* service.updateSettings(patch({ ...saved, secret: reference }));
-      assert.deepEqual(
-        secrets(yield* service.updateSettings(patch({ ...elsewhere, secret: reference }))),
-        kept(""),
       );
 
       const sameAddress = [
@@ -2059,88 +2040,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
           );
         }
       }
-    }).pipe(Effect.provide(layerServerSettingsWithSecrets())),
-  );
-
-  it.effect("removing a secret provider unsets every field that read from it", () =>
-    Effect.gen(function* () {
-      const service = yield* ServerSettingsModule.ServerSettingsService;
-      const personal = (reference: string) => ({
-        provider: SecretProviderId.make("personal"),
-        reference: `op://Private/${reference}`,
-      });
-      const work = { provider: SecretProviderId.make("work"), reference: "op://Work/token" };
-      const instanceId = ProviderInstanceId.make("antigravity_refs");
-      const hub = UsageLimitSourceId.make("hub");
-      yield* decodeServerSettingsPatch({
-        secretProviders: {
-          personal: { kind: "one_password", label: "Personal", config: { account: "my" } },
-          work: { kind: "one_password", label: "Work", config: { account: "work" } },
-        },
-      }).pipe(Effect.flatMap(service.updateSettings));
-      yield* service.updateSettings({
-        providerInstances: {
-          [instanceId]: {
-            driver: ProviderDriverKind.make("antigravity"),
-            environment: [
-              { name: "API_TOKEN", value: personal("Antigravity/env"), sensitive: true },
-              { name: "WORK_TOKEN", value: work, sensitive: true },
-              { name: "PLAIN", value: "kept", sensitive: false },
-            ],
-          },
-        },
-        sourceControlHosts: {
-          bitbucket: { accessToken: personal("Bitbucket/token") },
-          github: { tokens: { "github.com": personal("GitHub/token"), "ghe.acme.test": work } },
-        },
-        cloudSpeechCredentials: { openai: personal("Voice/key"), xai: work },
-        usageLimitSources: {
-          [hub]: {
-            kind: "cliproxy",
-            url: "https://hub.test",
-            managementKey: personal("Hub/key"),
-            enabled: true,
-          },
-        },
-        easDeviceHosts: [
-          {
-            kind: "eas",
-            id: "eas",
-            label: "Expo Simulators",
-            accessToken: personal("Expo/token"),
-            maxSessionMinutes: 30,
-            idleMinutes: 10,
-            maxConcurrentSessions: 2,
-          },
-        ],
-      });
-
-      // An older client's save echoes a reference it cannot decode as the redacted marker.
-      const removed = yield* service.updateSettings({
-        secretProviders: { [SecretProviderId.make("personal")]: null },
-        usageLimitSources: {
-          [hub]: {
-            kind: "cliproxy",
-            url: "https://hub.test",
-            managementKey: SECRET_REDACTED,
-            enabled: true,
-          },
-        },
-      });
-      assert.notInclude(JSON.stringify(removed), "op://Private");
-      assert.deepEqual(removed.providerInstances[instanceId]?.environment, [
-        { name: "WORK_TOKEN", value: work, sensitive: true },
-        { name: "PLAIN", value: "kept", sensitive: false },
-      ]);
-      assert.equal(removed.sourceControlHosts.bitbucket?.accessToken, "");
-      assert.deepEqual(removed.sourceControlHosts.github?.tokens, {
-        "github.com": "",
-        "ghe.acme.test": work,
-      });
-      assert.equal(removed.usageLimitSources[hub]?.managementKey, "");
-      assert.deepEqual(removed.cloudSpeechCredentials, { openai: "", xai: work, openrouter: "" });
-      assert.equal(removed.easDeviceHosts[0]?.accessToken, "");
-      assert.deepEqual(Object.keys(removed.secretProviders), ["work"]);
     }).pipe(Effect.provide(layerServerSettingsWithSecrets())),
   );
 
@@ -3171,36 +3070,6 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
         );
         const restored = yield* withPolicy(undefined, (service) => service.getSettings);
         assert.equal(restored.providerInstances[claudeId]?.environment?.[0]?.value, token.value);
-
-        // Removing a secret provider still clears a hidden variable that read from it.
-        const reference = {
-          provider: SecretProviderId.make("personal"),
-          reference: "op://Private/Anthropic/key",
-        };
-        yield* withPolicy(undefined, (service) =>
-          decodeServerSettingsPatch({
-            secretProviders: {
-              personal: { kind: "one_password", label: "Personal", config: { account: "my" } },
-            },
-          }).pipe(
-            Effect.flatMap(service.updateSettings),
-            Effect.andThen(
-              service.updateProviderInstance({
-                operation: "upsert",
-                instanceId: claudeId,
-                instance: {
-                  driver: claude,
-                  environment: [{ name: token.name, value: reference, sensitive: true }],
-                },
-              }),
-            ),
-          ),
-        );
-        yield* withPolicy(policy, (service) =>
-          service.updateSettings({ secretProviders: { [reference.provider]: null } }),
-        );
-        const cleared = yield* withPolicy(undefined, (service) => service.getSettings);
-        assert.notInclude(JSON.stringify(cleared), "op://Private");
       }).pipe(Effect.provide(shared));
     });
 

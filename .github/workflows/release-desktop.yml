@@ -77,8 +77,7 @@ on:
         required: false
         default: ""
         type: string
-      # Whether this job saves the workspace pnpm store. Release's two Macs
-      # install the same store on the same runner type, so only one saves it.
+      # Whether this job saves the workspace pnpm store.
       save_pnpm_store:
         required: false
         default: true

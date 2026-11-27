@@ -68,11 +68,11 @@ function setup() {
 }
 
 describe("TelemetryExportSettings", () => {
-  it("does not resend a field the user restored after another client changed it", async () => {
+  it("saves only the user's own edit after another client changed the field", async () => {
     setup();
     state.observability = {
       ...DEFAULT_SERVER_SETTINGS.observability,
-      otlpTracesUrl: "http://old/v1/traces",
+      otlpLogsUrl: "http://old/v1/logs",
     };
     await using screen = await render(<TelemetryExportSettings />);
 
@@ -82,11 +82,11 @@ describe("TelemetryExportSettings", () => {
       await userEvent.clear(field(id));
       await userEvent.type(field(id), value);
     }
-    await replace("otlpTracesUrl", "http://draft/v1/traces");
-    await replace("otlpTracesUrl", "http://old/v1/traces");
-    state.observability = { ...state.observability, otlpTracesUrl: "http://other/v1/traces" };
+    await replace("otlpLogsUrl", "http://draft/v1/logs");
+    await replace("otlpLogsUrl", "http://old/v1/logs");
+    state.observability = { ...state.observability, otlpLogsUrl: "http://other/v1/logs" };
     await screen.rerender(<TelemetryExportSettings />);
-    await replace("otlpMetricsUrl", "http://new/v1/metrics");
+    await replace("otlpLogsUrl", "http://new/v1/logs");
     const save = [...container.querySelectorAll("button")].find(
       (button) => button.textContent === "Save",
     )!;
@@ -94,25 +94,25 @@ describe("TelemetryExportSettings", () => {
 
     expect(updateSettings).toHaveBeenCalledExactlyOnceWith({
       environmentId: "env",
-      input: { patch: { observability: { otlpMetricsUrl: "http://new/v1/metrics" } } },
+      input: { patch: { observability: { otlpLogsUrl: "http://new/v1/logs" } } },
     });
     expect(container.textContent).toContain("Saved. Restart the server to apply.");
   });
 
   it("reports and tests the endpoint the environment set over an empty setting", async () => {
     setup();
-    state.observability = { ...DEFAULT_SERVER_SETTINGS.observability, otlpTracesUrl: "" };
+    state.observability = { ...DEFAULT_SERVER_SETTINGS.observability, otlpLogsUrl: "" };
     state.serverConfig = {
       environment: { capabilities: { otlpEndpointCheck: true } },
       observability: {
         logsDirectoryPath: "/tmp/logs",
         localTracingEnabled: true,
-        otlpTracesUrl: "http://collector/v1/traces",
-        otlpTracesSource: "environment",
-        otlpTracesVariable: "OTEL_EXPORTER_OTLP_ENDPOINT",
-        otlpTracesEnabled: true,
+        otlpLogsUrl: "http://collector/v1/logs",
+        otlpLogsSource: "environment",
+        otlpLogsVariable: "OTEL_EXPORTER_OTLP_ENDPOINT",
+        otlpTracesEnabled: false,
         otlpMetricsEnabled: false,
-        otlpLogsEnabled: false,
+        otlpLogsEnabled: true,
       },
     };
     await using screen = await render(<TelemetryExportSettings />);
@@ -122,27 +122,27 @@ describe("TelemetryExportSettings", () => {
       .toBeInTheDocument();
     await expect
       .element(
-        screen.getByText("Running: http://collector/v1/traces from OTEL_EXPORTER_OTLP_ENDPOINT"),
+        screen.getByText("Running: http://collector/v1/logs from OTEL_EXPORTER_OTLP_ENDPOINT"),
       )
       .toBeInTheDocument();
     expect(checkOtlpEndpoint).toHaveBeenCalledExactlyOnceWith({
       environmentId: "env",
-      input: { signal: "traces", url: "http://collector/v1/traces" },
+      input: { signal: "logs", url: "http://collector/v1/logs" },
     });
-    expect(screen.container.querySelector<HTMLInputElement>("#otlpTracesUrl")!.value).toBe("");
+    expect(screen.container.querySelector<HTMLInputElement>("#otlpLogsUrl")!.value).toBe("");
 
     await userEvent.click(screen.getByRole("button", { name: "Test" }).first());
 
     expect(checkOtlpEndpoint).toHaveBeenCalledTimes(2);
     expect(checkOtlpEndpoint).toHaveBeenLastCalledWith({
       environmentId: "env",
-      input: { signal: "traces", url: "http://collector/v1/traces" },
+      input: { signal: "logs", url: "http://collector/v1/logs" },
     });
   });
 
   it("can test a corrected URL and reports only the latest attempt when a URL is reused", async () => {
     setup();
-    state.observability = { ...DEFAULT_SERVER_SETTINGS.observability, otlpTracesUrl: "" };
+    state.observability = { ...DEFAULT_SERVER_SETTINGS.observability, otlpLogsUrl: "" };
     state.serverConfig = { environment: { capabilities: { otlpEndpointCheck: true } } };
     const first = Promise.withResolvers<Awaited<ReturnType<typeof checkOtlpEndpoint>>>();
     const corrected = Promise.withResolvers<Awaited<ReturnType<typeof checkOtlpEndpoint>>>();
@@ -153,20 +153,20 @@ describe("TelemetryExportSettings", () => {
       .mockReturnValueOnce(latest.promise);
     await using screen = await render(<TelemetryExportSettings />);
 
-    const traces = screen.getByLabelText("Traces endpoint");
-    const testTraces = screen.getByRole("button", { name: "Test" }).first();
-    await userEvent.fill(traces, "http://first/v1/traces");
-    await userEvent.click(testTraces);
-    await expect.element(testTraces).toBeDisabled();
+    const logs = screen.getByLabelText("Logs endpoint");
+    const testLogs = screen.getByRole("button", { name: "Test" }).first();
+    await userEvent.fill(logs, "http://first/v1/logs");
+    await userEvent.click(testLogs);
+    await expect.element(testLogs).toBeDisabled();
 
-    await userEvent.fill(traces, "http://corrected/v1/traces");
-    await expect.element(testTraces).toBeEnabled();
-    await userEvent.click(testTraces);
-    await expect.element(testTraces).toBeDisabled();
+    await userEvent.fill(logs, "http://corrected/v1/logs");
+    await expect.element(testLogs).toBeEnabled();
+    await userEvent.click(testLogs);
+    await expect.element(testLogs).toBeDisabled();
 
-    await userEvent.fill(traces, "http://first/v1/traces");
-    await userEvent.click(testTraces);
-    await expect.element(testTraces).toBeDisabled();
+    await userEvent.fill(logs, "http://first/v1/logs");
+    await userEvent.click(testLogs);
+    await expect.element(testLogs).toBeDisabled();
 
     corrected.resolve({ _tag: "Success", value: { _tag: "Accepted", latencyMs: 22 } });
     first.resolve({ _tag: "Success", value: { _tag: "Accepted", latencyMs: 11 } });

@@ -335,7 +335,7 @@ async function pathExists(target: string): Promise<boolean> {
 const MANAGED_SERVICE_ENV_NAMES = new Set([
   "PATH",
   "PURECODE_HOME",
-  "PureCode_BOOT_SERVICE_UNIT",
+  SERVICE_UNIT_ENV,
   SERVICE_LAUNCHER_CONTEXT_ENV,
 ]);
 

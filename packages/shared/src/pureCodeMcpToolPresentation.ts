@@ -527,14 +527,14 @@ function parsePureCodeMcpToolName(value: string): string | null {
   }
 
   const namespaceMatch =
-    /^(?<server>purecode[-_]code[-_]direct|purecode|purecode|purecode)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(
-      label,
-    );
+    /^(?<server>purecode[-_]direct|purecode)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(label);
   if (namespaceMatch?.groups) {
     return namespaceMatch.groups.tool ?? null;
   }
 
-  const prefixed = /^(?:mcp[-_]{1,2})?purecode[-_ ]?code(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
+  // Most tool names start with "purecode_" too, so a bare name must win over the server prefix.
+  if (Object.hasOwn(PureCode_MCP_TOOLS, label)) return label;
+  const prefixed = /^(?:mcp[-_]{1,2})?purecode(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
   const candidate = prefixed?.groups?.tool ?? label;
   if (Object.hasOwn(PureCode_MCP_TOOLS, candidate)) return candidate;
   // OpenCode 2 thread prefixes can contain underscores; choose the longest known tool-name suffix.

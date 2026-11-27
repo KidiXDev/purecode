@@ -381,14 +381,6 @@ export default defineConfig({
         rules: { "purecode/no-global-process-runtime": "off" },
       },
       {
-        // The `purecode` npm launcher is published as plain, dependency-free Node.
-        files: ["scripts/npm-launcher/**"],
-        rules: {
-          "purecode/no-global-process-runtime": "off",
-          "purecode/namespace-node-imports": "off",
-        },
-      },
-      {
         files: ["apps/server/src/mcp/McpHttpServer.ts"],
         rules: { "purecode/no-raw-mcp-registration": "off" },
       },

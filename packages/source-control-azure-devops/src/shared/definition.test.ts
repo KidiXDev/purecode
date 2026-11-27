@@ -144,7 +144,7 @@ describe("Azure DevOps repository keys", () => {
       "https://PureCodeTools@dev.azure.com/PureCodeTools/Platform/_git/PureCode",
     ]) {
       expect(registry.repositoryKeyFromRemote(remote), remote).toBe(
-        "dev.azure.com/t3tools/platform/_git/purecode",
+        "dev.azure.com/purecodetools/platform/_git/purecode",
       );
     }
   });
@@ -214,7 +214,7 @@ describe("Azure DevOps repository keys", () => {
       "https://PureCodeTools.visualstudio.com/Platform/_git/PureCode",
     ]) {
       expect(registry.repositoryKeyFromRemote(remote), remote).toBe(
-        "t3tools.visualstudio.com/platform/_git/purecode",
+        "purecodetools.visualstudio.com/platform/_git/purecode",
       );
     }
   });

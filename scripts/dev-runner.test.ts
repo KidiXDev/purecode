@@ -124,8 +124,8 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
         const env = yield* createDevRunnerEnv({
           mode: "dev",
           baseEnv: {
-            PureCode_SERVICE_LAUNCHER_CONTEXT: '{"childVersion":"9.9.9"}',
-            PureCode_BOOT_SERVICE_UNIT: "purecode.service",
+            PURECODE_SERVICE_LAUNCHER_CONTEXT: '{"childVersion":"9.9.9"}',
+            PURECODE_BOOT_SERVICE_UNIT: "purecode.service",
           },
           serverOffset: 0,
           webOffset: 0,
@@ -138,8 +138,8 @@ it.layer(NodeServices.layer)("dev-runner", (it) => {
           devUrl: undefined,
         });
 
-        assert.equal(env.PureCode_SERVICE_LAUNCHER_CONTEXT, undefined);
-        assert.equal(env.PureCode_BOOT_SERVICE_UNIT, undefined);
+        assert.equal(env.PURECODE_SERVICE_LAUNCHER_CONTEXT, undefined);
+        assert.equal(env.PURECODE_BOOT_SERVICE_UNIT, undefined);
       }),
     );
 

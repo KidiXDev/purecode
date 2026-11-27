@@ -16,17 +16,17 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
   it("reads a GitHub pull request, lower-casing the repository", () => {
     expect(parse("https://github.com/PureCodeTools/PureCode/pull/123")).toEqual({
       host: "github.com",
-      repository: "t3tools/purecode",
+      repository: "purecodetools/purecode",
       number: 123,
     });
   });
 
   it("reads a GitCafe pull request at its canonical /pull/ path and the older /pulls/ path", () => {
     for (const path of ["pull", "pulls"]) {
-      const url = `https://git.cafe/PingDotGG/PureCode/${path}/23897`;
+      const url = `https://git.cafe/KidiXDev/PureCode/${path}/23897`;
       expect(parse(url), path).toEqual({
         host: "git.cafe",
-        repository: "KidiXDev/purecode",
+        repository: "kidixdev/purecode",
         number: 23897,
       });
       expect(kindOf(url), path).toBe("gitcafe");
@@ -96,11 +96,13 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
   });
 
   it("reads a GitLab merge request on any host, nested groups and all", () => {
-    expect(parse("https://gitlab.com/t3tools/platform/purecode/-/merge_requests/42")).toEqual({
-      host: "gitlab.com",
-      repository: "t3tools/platform/purecode",
-      number: 42,
-    });
+    expect(parse("https://gitlab.com/purecodetools/platform/purecode/-/merge_requests/42")).toEqual(
+      {
+        host: "gitlab.com",
+        repository: "purecodetools/platform/purecode",
+        number: 42,
+      },
+    );
     expect(parse("https://code.acme.test/team/project/-/merge_requests/9")).toEqual({
       host: "code.acme.test",
       repository: "team/project",
@@ -165,28 +167,28 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
   });
 
   it("survives trailing segments, a trailing slash and a query string", () => {
-    expect(parse("https://github.com/t3tools/purecode/pull/123/files?w=1")).toEqual({
+    expect(parse("https://github.com/purecodetools/purecode/pull/123/files?w=1")).toEqual({
       host: "github.com",
-      repository: "t3tools/purecode",
+      repository: "purecodetools/purecode",
       number: 123,
     });
-    expect(parse("https://github.com/t3tools/purecode/pull/123/")).toEqual({
+    expect(parse("https://github.com/purecodetools/purecode/pull/123/")).toEqual({
       host: "github.com",
-      repository: "t3tools/purecode",
+      repository: "purecodetools/purecode",
       number: 123,
     });
   });
 
   it("claims nothing it cannot be sure of", () => {
     for (const link of [
-      "https://github.com/t3tools/purecode/issues/123",
+      "https://github.com/purecodetools/purecode/issues/123",
       "https://git.cafe/KidiXDev/purecode/issues/23897",
       "https://git.cafe/KidiXDev/purecode/pull/abc",
       "https://git.cafe/KidiXDev/purecode",
-      "https://github.com/t3tools/purecode/commit/0a1b2c3",
-      "https://github.com/t3tools/purecode",
-      "https://github.com/t3tools/purecode/pull/abc",
-      "https://gitlab.com/t3tools/purecode/-/issues/12",
+      "https://github.com/purecodetools/purecode/commit/0a1b2c3",
+      "https://github.com/purecodetools/purecode",
+      "https://github.com/purecodetools/purecode/pull/abc",
+      "https://gitlab.com/purecodetools/purecode/-/issues/12",
       "https://blog.example.test/2026/updates/archive/pull/3",
       "https://scm.example.test/tfs/Collection/Project/_git/Repo",
       "https://scm.example.test/tfs/Collection/Project/pullrequest/123",
@@ -194,7 +196,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
       "https://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/0",
       "https://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/9007199254740992",
       "ftp://scm.example.test/tfs/Collection/Project/_git/Repo/pullrequest/123",
-      "javascript:alert(1)//github.com/t3tools/purecode/pull/1",
+      "javascript:alert(1)//github.com/purecodetools/purecode/pull/1",
       "not a url",
     ]) {
       expect(parse(link), link).toBeNull();
@@ -209,7 +211,7 @@ describe("sourceControlClients.isSameChangeRequest", () => {
     expect(
       sourceControlClients.isSameChangeRequest(
         linked,
-        "https://github.com/PingDotGG/PureCode/pull/42/files",
+        "https://github.com/KidiXDev/PureCode/pull/42/files",
       ),
     ).toBe(true);
   });
@@ -316,19 +318,19 @@ describe("sourceControlClients.recognizeRemote", () => {
 describe("sourceControlClients repository keys", () => {
   // Persisted as `repositoryIdentity.canonicalKey` and in thread pull request keys.
   it.each([
-    ["git@github.com:PureCodeTools/PureCode.git", "github.com/t3tools/purecode"],
+    ["git@github.com:PureCodeTools/PureCode.git", "github.com/purecodetools/purecode"],
     ["ssh://git@gitlab.company.com:2222/team/project.git", "gitlab.company.com/team/project"],
     [
       "git@ssh.dev.azure.com:v3/PureCodeTools/Platform/PureCode",
-      "dev.azure.com/t3tools/platform/_git/purecode",
+      "dev.azure.com/purecodetools/platform/_git/purecode",
     ],
     [
       "PureCodeTools@vs-ssh.visualstudio.com:v3/PureCodeTools/Platform/PureCode",
-      "t3tools.visualstudio.com/platform/_git/purecode",
+      "purecodetools.visualstudio.com/platform/_git/purecode",
     ],
     [
       "https://PureCodeTools.visualstudio.com/DefaultCollection/Platform/_git/PureCode",
-      "t3tools.visualstudio.com/defaultcollection/platform/_git/purecode",
+      "purecodetools.visualstudio.com/defaultcollection/platform/_git/purecode",
     ],
     ["git@ssh.dev.azure.com:v3/o/p", "ssh.dev.azure.com/v3/o/p"],
     ["ssh.dev.azure.com/v3/o/p/r", "ssh.dev.azure.com/v3/o/p/r"],

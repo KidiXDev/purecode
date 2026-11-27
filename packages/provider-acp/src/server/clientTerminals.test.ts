@@ -111,27 +111,27 @@ describe("AcpClientTerminals", () => {
               },
       });
       yield* Effect.addFinalizer(() => terminals.disposeAll);
-      inheritedEnvironment.PureCode_TEST_INHERITED = "refreshed";
+      inheritedEnvironment.PURECODE_TEST_INHERITED = "refreshed";
 
       for (const [sessionId, expected] of [
-        ["session-a", "token-a||session-a|refreshed|PureCode_TEST_OVERRIDE=request"],
-        ["session-b", "token-b||session-b|refreshed|PureCode_TEST_OVERRIDE=request"],
-        ["unknown", "|||refreshed|PureCode_TEST_OVERRIDE=inherited"],
+        ["session-a", "token-a||session-a|refreshed|PURECODE_TEST_OVERRIDE=request"],
+        ["session-b", "token-b||session-b|refreshed|PURECODE_TEST_OVERRIDE=request"],
+        ["unknown", "|||refreshed|PURECODE_TEST_OVERRIDE=inherited"],
       ] as const) {
         const created = yield* terminals.create({
           sessionId,
           command: process.execPath,
           args: [
             "-e",
-            "const env = process.env; process.stdout.write([env.PureCode_ACP_MCP_AUTHORIZATION ?? '', env.t3_Acp_Mcp_Endpoint ?? '', env.PURECODE_THREAD_ID ?? '', env.PureCode_TEST_INHERITED, ...Object.keys(env).filter((name) => name.toUpperCase() === 'PureCode_TEST_OVERRIDE').map((name) => name + '=' + env[name])].join('|'))",
+            "const env = process.env; process.stdout.write([env.PureCode_ACP_MCP_AUTHORIZATION ?? '', env.purecode_Acp_Mcp_Endpoint ?? '', env.PURECODE_THREAD_ID ?? '', env.PURECODE_TEST_INHERITED, ...Object.keys(env).filter((name) => name.toUpperCase() === 'PURECODE_TEST_OVERRIDE').map((name) => name + '=' + env[name])].join('|'))",
           ],
           ...(sessionId === "unknown"
             ? {}
             : {
                 env: [
-                  { name: "PureCode_TEST_OVERRIDE", value: "first" },
-                  { name: "t3_Test_Override", value: "second" },
-                  { name: "PureCode_TEST_OVERRIDE", value: "request" },
+                  { name: "PURECODE_TEST_OVERRIDE", value: "first" },
+                  { name: "purecode_Test_Override", value: "second" },
+                  { name: "PURECODE_TEST_OVERRIDE", value: "request" },
                 ],
               }),
         });
@@ -143,10 +143,10 @@ describe("AcpClientTerminals", () => {
       Effect.provideService(HostProcess.Environment, {
         ...process.env,
         PureCode_ACP_MCP_AUTHORIZATION: "launching-thread-token",
-        t3_Acp_Mcp_Endpoint: "launching-thread-endpoint",
+        purecode_Acp_Mcp_Endpoint: "launching-thread-endpoint",
         PURECODE_THREAD_ID: "launching-thread",
-        PureCode_TEST_INHERITED: "kept",
-        PureCode_TEST_OVERRIDE: "inherited",
+        PURECODE_TEST_INHERITED: "kept",
+        PURECODE_TEST_OVERRIDE: "inherited",
       }),
       // Exercise Windows' case-insensitive variable names on every OS.
       Effect.provideService(HostProcess.Platform, "win32"),

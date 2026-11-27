@@ -217,8 +217,7 @@ export const FEEDBACK_SUBJECT_MESSAGE =
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
 // Codex also registers `purecode-direct` for PureCode tools it keeps out of Code Mode.
-const PureCode_PREFIX =
-  /^(?:mcp__t3[-_]?code(?:[-_]direct)?__|purecode[-_]?code(?:[-_]direct)?[.:/])/iu;
+const PureCode_PREFIX = /^(?:mcp__purecode(?:[-_]direct)?__|purecode(?:[-_]direct)?[.:/])/iu;
 
 /** The bare name of a registered PureCode tool however a provider prefixed it, else undefined. */
 export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>) => {
