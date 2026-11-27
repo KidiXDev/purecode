@@ -533,6 +533,19 @@ jobs:
           name: cli-linux-${{ inputs.arch }}
           path: wsl-runtime
 
+      # macos-15-intel defaults to Xcode 16, but the Apple Speech helper needs the macOS 26 SDK.
+      - name: Select Xcode 26
+        if: inputs.platform == 'mac'
+        shell: bash
+        run: |
+          set -euo pipefail
+          current="$(xcodebuild -version | awk 'NR == 1 { print $2 }')"
+          if [[ "${current%%.*}" -lt 26 ]]; then
+            xcode="$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -n 1)"
+            sudo xcode-select -s "$xcode"
+          fi
+          xcodebuild -version
+
       - name: Build desktop artifact
         shell: bash
         env:
