@@ -47,13 +47,6 @@ command it names and open the pairing URL to connect to that server. Stop it
 before starting a replacement, or use a different `--base-dir` for an
 independent server.
 
-To try PureCode once without installing it, run `npx @kidixdev/purecode@latest` instead (needs
-Node.js for `npx`). It offers to install the `purecode` command first. If you say no,
-it asks again at the next minor release, and `npx @kidixdev/purecode install` installs it later.
-`npx @kidixdev/purecode` always runs the version npm picked, even when a `purecode` is installed. On
-the nightly train, run your installed `purecode` (for example `purecode connect`), not
-`npx @kidixdev/purecode`, which runs the latest stable release.
-
 ### Intel Macs
 
 There is no `purecode` executable for Intel Macs (the desktop app is available). To
@@ -71,16 +64,7 @@ update it with `git pull` and a rebuild.
 
 ## Desktop app
 
-Download a release from [GitHub Releases](https://github.com/KidiXDev/purecode/releases),
-or use a package manager:
-
-| Platform        | Install                                                        |
-| --------------- | -------------------------------------------------------------- |
-| Windows         | `winget install KidiXDev.PureCode`                             |
-| Windows (Scoop) | `scoop install extras/purecode`                                |
-| macOS           | `brew install --cask purecode`                                 |
-| Debian, Ubuntu  | `sudo apt install ./PureCode-Code-*.deb`                       |
-| Nix             | `nix profile add github:NixOS/nixpkgs/nixos-unstable#purecode` |
+Download a release from [GitHub Releases](https://github.com/KidiXDev/purecode/releases).
 
 ### Linux
 
@@ -90,38 +74,17 @@ architecture with `uname -m`: for `x86_64`, choose a file ending in
 `arm64.deb`.
 
 To launch an AppImage, open a terminal in its download folder. Replace
-`PureCode-Code.AppImage` below with the exact filename you downloaded:
+`PureCode-x86_64.AppImage` below with the exact filename you downloaded:
 
 ```bash
-chmod +x ./PureCode-Code.AppImage
-./PureCode-Code.AppImage
+chmod +x ./PureCode-x86_64.AppImage
+./PureCode-x86_64.AppImage
 ```
 
-The `.deb` updates itself like the other desktop builds. It asks for your
+Install a `.deb` with `sudo apt install ./PureCode-*-amd64.deb` (or `-arm64.deb`).
+It updates itself like the other desktop builds. It asks for your
 password to install each update. If your desktop has no password prompt, the
 update fails. Download the new `.deb` and install it the same way.
-
-### Nix (nixpkgs)
-
-PureCode is maintained in [nixpkgs](https://github.com/NixOS/nixpkgs/tree/nixos-unstable/pkgs/by-name/purecode/purecode).
-The command above installs from `nixos-unstable` and requires Nix 2.30 or later with
-`nix-command` and `flakes` enabled. Launch the desktop app with `purecode-desktop`;
-the package also includes the `purecode` command.
-
-On NixOS, you can instead add the package to your system configuration, using
-a nixpkgs revision that includes `purecode`:
-
-```nix
-environment.systemPackages = [ pkgs.purecode ];
-```
-
-Apply the change with `sudo nixos-rebuild switch`. For Home Manager, add
-`pkgs.purecode` to `home.packages` and run `home-manager switch`.
-
-Update a profile installation with `nix profile upgrade purecode`. For NixOS or
-Home Manager, update your configuration's nixpkgs input or channel and rebuild.
-Nix manages both the desktop app and the bundled
-`purecode` command; use Nix to update them instead of the in-app updater or `purecode update`.
 
 ### The `purecode` command
 
