@@ -11,9 +11,18 @@ import {
 
 describe("PureCode device instructions", () => {
   it("route device work through device_open and give Claude the line that loads the tools", () => {
-    for (const intent of ["`device_list`", "`device_open`", "`agent-device`", "ssh", "`hostId`"]) {
+    for (const intent of [
+      "`device_list`",
+      "`device_open`",
+      "`agent-device`",
+      "ssh",
+      "`hostId`",
+      "`deviceId`",
+    ]) {
       assert.include(PureCode_CODE_DEVICE_TOOL_INSTRUCTIONS, intent);
     }
+    // device_open rejects `id`, which is only device_list's field for the device.
+    assert.notInclude(PureCode_CODE_DEVICE_TOOL_INSTRUCTIONS, "`id`");
     assert.notInclude(PureCode_CODE_DEVICE_TOOL_INSTRUCTIONS, "ToolSearch");
     const loadLine =
       " Load them with ToolSearch `select:mcp__purecode__device_list,mcp__purecode__device_open,mcp__purecode__device_screenshot,mcp__purecode__device_close`.";
@@ -35,7 +44,7 @@ describe("PureCode device instructions", () => {
     // agent-device's DEVICE_IN_USE advice is to rerun with the owner's --session or close it first.
     assert.include(
       PureCode_CODE_DEVICE_TOOL_INSTRUCTIONS,
-      "follow its advice once, but never reuse or close another session; if it still fails,",
+      "follow its advice once, but never reuse or close another session unless the user explicitly asked; if it still fails,",
     );
   });
 
@@ -96,5 +105,12 @@ describe("PureCode device instructions", () => {
       "Again.",
     );
     assert.notInclude(t3AcpPromptWithInstructions({ prompt: "Hi.", state }), "## PureCode devices");
+    const withProxy = t3AcpPromptWithInstructions({
+      prompt: "Render a chart.",
+      state: { ...state, toolExposure: "deferred-proxy" },
+    });
+    assert.include(withProxy, "including `delegate_task`");
+    assert.include(withProxy, "tool_call({ name, arguments })");
+    assert.notInclude(t3AcpPromptWithInstructions({ prompt: "Hi.", state }), "tool_call(");
   });
 });

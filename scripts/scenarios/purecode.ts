@@ -61,6 +61,8 @@ export interface PureCodeThread {
 }
 
 export interface PureCode extends PureCodeState {
+  /** Registers a project created through the UI for deletion during fixture teardown. */
+  readonly trackProject: (id: string) => void;
   /**
    * Opens the app, signed in, at a path or on a thread `purecode.thread` returned. Opening the thread
    * by its link is the reliable way to reach it: a sidebar row covers its own title text.
@@ -215,6 +217,9 @@ export function makeState(home: string, env: NodeJS.ProcessEnv = {}) {
 
   return {
     cli,
+    trackProject: (id: string) => {
+      projects.push(ProjectId.make(id));
+    },
     state: {
       project: (title, files = {}) => runPromise(project(title, files)),
       thread: (input) => runPromise(thread(input)),
@@ -333,9 +338,10 @@ export const rpcClient: (
 
 export const test = base.extend<{ purecode: PureCode }>({
   purecode: async ({ app, browser }, use) => {
-    const { state, cleanup } = makeState(PureCode_HOME);
+    const { state, cleanup, trackProject } = makeState(PureCode_HOME);
     await use({
       ...state,
+      trackProject,
       open: async (target = "/") => {
         const baseUrl = app.baseUrl ?? "";
         await browser.setCookies(await runPromise(signIn(baseUrl)));

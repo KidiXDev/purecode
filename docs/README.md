@@ -7,8 +7,11 @@
 - [Working with threads](./user/thread-sidebar.md)
 - [Permission modes](./user/permission-modes.md)
 - [Terminal history](./user/terminal.md)
+- [Diffs and workspace files](./user/diffs.md)
 - [Source control](./user/source-control.md)
+- [Subagents and delegation](./user/subagents.md)
 - [Project settings](./user/project-settings.md)
+- [Project config (`purecode.json`)](./user/purecode-json.md)
 - [Projects with several repositories](./user/multi-repo-projects.md)
 - [Appearance and themes](./user/appearance.md)
 - [Keyboard shortcuts](./user/keybindings.md)
@@ -16,6 +19,7 @@
 - [Text generation models](./user/text-generation.md)
 - [SnapShots](./user/snap-shot.md)
 - [Visual replies](./user/html-renders.md)
+- [Built-in browser](./user/browser.md)
 - [Import browser sessions](./user/browser-import.md)
 - [Use PureCode as your default browser](./user/default-browser.md)
 - [Devices](./user/devices.md)
@@ -23,10 +27,12 @@
 - [Secrets](./user/secrets.md)
 - [Remote access](./user/remote-access.md)
 - [Outside agents (MCP)](./user/outside-agents.md)
+- [MCP servers and skills](./user/tools.md)
 - [Running in the background](./user/background-service.md)
 - [Updating PureCode](./user/updating.md)
+- [Maintenance and diagnostics](./user/diagnostics.md)
 - [Triage an issue](./user/triage.md)
-- Provider guides: [Codex](./user/providers-codex.md) · [Claude](./user/providers-claude.md) · [OpenCode](./user/providers-opencode.md) · [Antigravity](./user/providers-antigravity.md) · [Kiro](./user/providers-kiro.md) · [Pi](./user/providers-pi.md) · [Muse Code](./user/providers-muse.md) · [fx](./user/providers-fx.md)
+- Provider guides: [Codex](./user/providers-codex.md) · [Claude](./user/providers-claude.md) · [Grok Build](./user/providers-grok.md) · [OpenCode](./user/providers-opencode.md) · [Antigravity](./user/providers-antigravity.md) · [Kiro](./user/providers-kiro.md) · [Pi](./user/providers-pi.md) · [Muse Code](./user/providers-muse.md) · [fx](./user/providers-fx.md)
 
 ---
 
