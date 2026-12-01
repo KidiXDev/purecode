@@ -1173,7 +1173,7 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
           { path: plain, git: null, threadCount: 1 },
           {
             path: repo,
-            git: { remoteKey: "github.com/KidiXDev/purecode", repository: "KidiXDev/purecode" },
+            git: { remoteKey: "github.com/kidixdev/purecode", repository: "KidiXDev/purecode" },
             threadCount: 2,
           },
         ]);
@@ -1235,7 +1235,7 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
           const input = { claudeHomePath, codexHomePath, configBaseDir };
           const result = yield* runScan(input);
           const git = {
-            remoteKey: "github.com/KidiXDev/purecode",
+            remoteKey: "github.com/kidixdev/purecode",
             repository: "KidiXDev/purecode",
           };
           expect(
