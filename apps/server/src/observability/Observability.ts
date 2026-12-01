@@ -3,6 +3,7 @@ import { makeLocalFileTracer, makeTraceSink } from "@purecode/shared/observabili
 import * as OtelEnvironment from "@purecode/shared/otelEnvironment";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as LogLevel from "effect/LogLevel";
 import * as References from "effect/References";
 import * as Tracer from "effect/Tracer";
 import * as Statement from "effect/sql/Statement";
@@ -48,6 +49,9 @@ export const layer = Layer.unwrap(
           maxFiles: config.traceMaxFiles,
           batchWindowMs: config.traceBatchWindowMs,
           sink,
+          sampleRoutineSpans:
+            config.traceTimingEnabled &&
+            LogLevel.isGreaterThanOrEqualTo(config.traceMinLevel, "Info"),
         });
 
         const heapAttribution = yield* HeapAttribution.make(tracer);

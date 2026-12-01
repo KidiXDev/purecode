@@ -18,7 +18,6 @@ import {
 import { acpRegistryClient } from "@purecode/provider-acp-registry/client";
 import { cursorClient } from "@purecode/provider-cursor/client";
 import { fxClient } from "@purecode/provider-fx/client";
-import { grokClient } from "@purecode/provider-grok/client";
 import { kiroClient } from "@purecode/provider-kiro/client";
 import { museClient } from "@purecode/provider-muse/client";
 import { openCodeClient } from "@purecode/provider-opencode/client";
@@ -44,7 +43,6 @@ const known = (
 
 const PACKAGED_CLIENTS: ReadonlyArray<ProviderClientDefinition> = [
   cursorClient,
-  grokClient,
   fxClient,
   kiroClient,
   museClient,
@@ -312,12 +310,14 @@ export function makeManagedProviders(
   // Windows reads a variable name without regard to case, so there a lock covers every spelling.
   const variableKey = (name: string) => (platform === "win32" ? name.toUpperCase() : name);
   for (const driver of limits.allowedDrivers ?? []) {
-    if (!KNOWN_DRIVERS.has(driver)) {
+    if (driver !== "grok" && !KNOWN_DRIVERS.has(driver)) {
       return { _tag: "Invalid", reason: `"${driver}" in allowedDrivers is not a known provider` };
     }
   }
   const pins = new Map<ProviderDriverKind, ManagedProviderInstance>();
   for (const [rawDriver, pin] of Object.entries(limits.instances ?? {})) {
+    // A policy from before the ACP driver was retired must still enforce its allowlist.
+    if (rawDriver === "grok") continue;
     const driver = ProviderDriverKind.make(rawDriver);
     const known = KNOWN_DRIVERS.get(driver);
     if (known === undefined) {

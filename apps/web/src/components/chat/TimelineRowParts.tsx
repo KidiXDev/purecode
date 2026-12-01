@@ -19,7 +19,7 @@ export function markTimelineReveal() {
 export function useTimelineRevealClassName() {
   const [revealing] = useState(() => performance.now() - revealedAt < REVEAL_WINDOW_MS);
   return revealing
-    ? "transition-[opacity,translate] duration-200 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none"
+    ? "transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none"
     : undefined;
 }
 
@@ -41,6 +41,7 @@ export function TimelineRowTimestamp({
   const m = useMessages();
   return (
     <SharedTooltipTrigger
+      holdPositionOnExit={!alwaysVisible}
       render={
         <span
           className={cn(

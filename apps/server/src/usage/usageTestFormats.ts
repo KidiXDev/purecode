@@ -1,7 +1,7 @@
 import type { UsageProviderKind } from "@purecode/contracts";
 import type { TranscriptUsageFormat } from "@purecode/provider-core/server/usage";
 import { piUsageFormat } from "@purecode/provider-pi/server/usage";
-import { grokUsageFormat } from "@purecode/provider-grok/server/usage";
+import { grokUsageFormat } from "./grokTranscriptUsage.ts";
 import { museUsageFormat } from "@purecode/provider-muse/server/usage";
 
 import { claudeUsageFormat } from "../provider/Drivers/claudeUsage.ts";

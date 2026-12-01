@@ -77,6 +77,7 @@ export type PureCodeMcpToolSummaryAction =
   | "list-thread-issues"
   | "read-pr"
   | "list-repo-prs"
+  | "search-repo-prs"
   | "create-pr"
   | "update-pr"
   | "respond-pr"
@@ -114,6 +115,12 @@ const PureCode_MCP_SERVER_ALIASES = new Set([
   "purecode-direct",
   "purecode_direct",
 ]);
+
+const PULL_REQUEST_SEARCH = tool(
+  ["Search", "Searching", "Searched", "pull requests"],
+  "search-repo-prs",
+  "pull-request",
+);
 
 const PureCode_MCP_TOOLS: Readonly<Record<string, PureCodeMcpToolDefinition>> = {
   link_pull_request: tool(
@@ -441,6 +448,10 @@ const PureCode_MCP_TOOLS: Readonly<Record<string, PureCodeMcpToolDefinition>> = 
     ["Read", "Reading", "Read", "environment preferences"],
     "environment-read",
   ),
+  purecode_thread_handoff: tool(
+    ["Ask", "Asking", "Asked", "to move this thread to another environment"],
+    "thread-update",
+  ),
   purecode_environment_links: tool(
     ["List", "Listing", "Listed", "linked environments"],
     "environment-links",
@@ -461,6 +472,10 @@ const PureCode_MCP_TOOLS: Readonly<Record<string, PureCodeMcpToolDefinition>> = 
   purecode_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
   purecode_thread_launch: tool(
     ["Launch", "Launching", "Launched", "a project thread"],
+    "thread-create",
+  ),
+  purecode_thread_import: tool(
+    ["Import", "Importing", "Imported", "a thread from another environment"],
     "thread-create",
   ),
   purecode_project_list: tool(["List", "Listing", "Listed", "projects"], "project-list"),
@@ -576,7 +591,12 @@ export function resolvePureCodeMcpToolDefinition(
 ): PureCodeMcpToolDefinition | null {
   const name = toolName == null ? null : resolvePureCodeMcpToolName(toolName);
   if (name === null || !Object.hasOwn(PureCode_MCP_TOOLS, name)) return null;
-  const action = asSummaryInput(input)?.action;
+  const fields = asSummaryInput(input);
+  if (name === "pull_request_list") {
+    const query = fields?.query ?? asSummaryInput(fields?.args)?.query;
+    if (typeof query === "string" && query.trim() !== "") return PULL_REQUEST_SEARCH;
+  }
+  const action = fields?.action;
   const actionTool = typeof action === "string" ? ACTION_TOOLS[name]?.(action) : undefined;
   return actionTool !== undefined && Object.hasOwn(PureCode_MCP_TOOLS, actionTool)
     ? PureCode_MCP_TOOLS[actionTool]!
